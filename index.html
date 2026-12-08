@@ -340,6 +340,22 @@
             cursor: pointer;
         }
 
+        .note-item-card {
+            background: #f4fbf6;
+            border: 1px solid #81c784;
+            border-bottom: 3px solid #2e7d32;
+            border-left: 5px solid #0288d1;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
         /* Smart Top Alerts */
         .smart-alert {
             padding: 9px 12px;
@@ -578,7 +594,7 @@
     </div>
 </div>
 
-<!-- Fast 3D Top Navigation Buttons -->
+<!-- Fast 3D Top Navigation Buttons (1 to 10) -->
 <div class="menu-box" id="topMenu">
     <button type="button" class="menu-btn active" data-target="sec-dash">1. இன்றைய வேலைகள்</button>
     <button type="button" class="menu-btn" data-target="sec-plant">2. நடவு & க்ளோஸ்</button>
@@ -589,6 +605,7 @@
     <button type="button" class="menu-btn" data-target="sec-harv">7. அறுவடை</button>
     <button type="button" class="menu-btn" data-target="sec-exp">8. வரவு செலவு</button>
     <button type="button" class="menu-btn" data-target="sec-chart">9. நிலை & சார்ட்</button>
+    <button type="button" class="menu-btn" data-target="sec-notes">10. நாளை வேலை நோட்ஸ்</button>
 </div>
 
 <div class="wrap">
@@ -1042,14 +1059,57 @@
         <div class="box-grid" id="colorBoxesGrid"></div>
     </div>
 
+    <!-- 10. DEDICATED TOMORROW / SCHEDULED WORK NOTES PAGE -->
+    <div id="sec-notes" class="section">
+        <div class="sec-header">
+            <h3>10. நாளை வேலை நோட்ஸ் (அந்தத் தேதியில் முதல் பேஜ் அலர்ட்ல வரும்)</h3>
+            <button type="button" class="btn-print" onclick="window.print()">Print</button>
+        </div>
+
+        <form id="formWorkNote">
+            <div class="row">
+                <div class="field">
+                    <label>வேலை செய்ய வேண்டிய தேதி</label>
+                    <input type="date" id="nTargetDate" required>
+                </div>
+                <div class="field">
+                    <label>வேலை வகை (+ ஆட் பட்டன்)</label>
+                    <div class="input-group">
+                        <select id="nWorkType"></select>
+                        <button type="button" class="btn-add-mini" title="புது வேலை வகை சேர்" onclick="addOpt('noteWorks','nWorkType')">+</button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>பயிர் / பாத்தி (விருப்பம்)</label>
+                    <input type="text" id="nCropBed" placeholder="உதா: சிறுகீரை பாத்தி 2 / பாவக்காய்">
+                </div>
+                <div class="field" style="flex: 2 1 240px;">
+                    <label>கூடுதல் விவரம் / குறிப்பு (விருப்பம்)</label>
+                    <input type="text" id="nWorkText" placeholder="உதா: வேப்ப எண்ணெய் 30ml / காலை தண்ணி">
+                </div>
+            </div>
+            <button type="submit" class="btn-save">வேலை நோட்ஸ் சேமி (Save Note)</button>
+        </form>
+
+        <div id="workNotesList" style="margin-top: 12px;"></div>
+    </div>
+
 </div>
 
 <script>
 (function() {
-    var today = new Date().toISOString().slice(0, 10);
-    var tmrDate = new Date();
-    tmrDate.setDate(tmrDate.getDate() + 1);
-    var tomorrow = tmrDate.toISOString().slice(0, 10);
+    function getLocalDateStr(offsetDays) {
+        var dt = new Date();
+        dt.setHours(0, 0, 0, 0);
+        if (offsetDays) dt.setDate(dt.getDate() + offsetDays);
+        var y = dt.getFullYear();
+        var m = String(dt.getMonth() + 1).padStart(2, "0");
+        var d = String(dt.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+    }
+
+    var today = getLocalDateStr(0);
+    var tomorrow = getLocalDateStr(1);
 
     var pendingReasonCtx = null;
 
@@ -1061,24 +1121,24 @@
             modes: ["மோட்டார் (Motor)", "டீசல் (Diesel)"],
             sprays: ["வேப்ப எண்ணெய்", "மீன் அமிலம்", "முருங்கை இலை சாறு"],
             basals: ["மண்புழு உரம்", "ஆட்டு எரு கரைசல்", "சூடோமோனாஸ்"],
-            weeds: ["களை வெட்டுதல்", "பாத்தி பிடித்தல்", "மண் அணைத்தல்"]
+            weeds: ["களை வெட்டுதல்", "பாத்தி பிடித்தல்", "மண் அணைத்தல்"],
+            noteWorks: ["நடவு", "புதிய செடி நடவு", "மருந்து", "அடி உரம் போடுதல்", "களை எடுத்தல்", "பாத்தி பிடித்தல்", "தண்ணி பாசனம்"]
         },
         plantings: [
-            { id: 1, crop: "கத்தரிக்காய்", cat: "காய்கறி", bed: "பாத்தி 1", date: today, closeDate: "", closed: false, wDays: 2, sDays: 5, bDays: 10, growth: "புதிய நடவு", nextW: today, nextS: today, nextB: tomorrow, wPend: false, sPend: false, bPend: false },
-            { id: 2, crop: "சிறுகீரை", cat: "கீரை", bed: "பாத்தி 2", date: today, closeDate: "", closed: false, wDays: 1, sDays: 4, bDays: 7, growth: "புதிய நடவு", nextW: today, nextS: tomorrow, nextB: today, wPend: false, sPend: false, bPend: false }
+            { id: 1, crop: "கத்தரிக்காய்", cat: "காய்கறி", bed: "பாத்தி 1", date: today, closeDate: "", closed: false, wDays: 2, sDays: 5, bDays: 10, growth: "புதிய நடவு", nextW: plusDays(today, 2), nextS: plusDays(today, 5), nextB: plusDays(today, 10), wPend: false, sPend: false, bPend: false },
+            { id: 2, crop: "சிறுகீரை", cat: "கீரை", bed: "பாத்தி 2", date: today, closeDate: "", closed: false, wDays: 1, sDays: 4, bDays: 7, growth: "புதிய நடவு", nextW: plusDays(today, 1), nextS: plusDays(today, 4), nextB: plusDays(today, 7), wPend: false, sPend: false, bPend: false }
         ],
         waters: [],
         sprays: [],
         basals: [],
-        weeds: [
-            { id: 11, crop: "கத்தரிக்காய்", bed: "பாத்தி 1", type: "களை வெட்டுதல்", date: today, nextDate: today, pend: false }
-        ],
+        weeds: [],
         harvests: [],
         expenses: [],
-        taskLogs: []
+        taskLogs: [],
+        workNotes: []
     };
 
-    var LOCAL_KEY = "skGreensFarmFinalV9";
+    var LOCAL_KEY = "skGreensFarmFinalV11";
     var PENDING_SYNC_KEY = "skGreensFarmPendingSyncV1";
 
     var db;
@@ -1088,6 +1148,9 @@
         db = JSON.parse(JSON.stringify(defaultData));
     }
     if (!db.updatedAt) db.updatedAt = 0;
+    if (!db.opts) db.opts = JSON.parse(JSON.stringify(defaultData.opts));
+    if (!Array.isArray(db.opts.noteWorks)) db.opts.noteWorks = JSON.parse(JSON.stringify(defaultData.opts.noteWorks));
+    if (!Array.isArray(db.workNotes)) db.workNotes = [];
 
     var hasPendingCloudSync = localStorage.getItem(PENDING_SYNC_KEY) === "1";
 
@@ -1131,6 +1194,9 @@
         var localTs = db.updatedAt || 0;
         if (cloudTs > localTs && !hasPendingCloudSync) {
             db = Object.assign({}, JSON.parse(JSON.stringify(defaultData)), cloudData);
+            if (!db.opts) db.opts = JSON.parse(JSON.stringify(defaultData.opts));
+            if (!Array.isArray(db.opts.noteWorks)) db.opts.noteWorks = JSON.parse(JSON.stringify(defaultData.opts.noteWorks));
+            if (!Array.isArray(db.workNotes)) db.workNotes = [];
             db.updatedAt = cloudTs;
             localStorage.setItem(LOCAL_KEY, JSON.stringify(db));
             refreshAll();
@@ -1182,15 +1248,21 @@
     });
 
     function plusDays(dStr, n) {
-        var dt = new Date(dStr + "T00:00:00");
+        var parts = String(dStr).split("-");
+        var dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
         dt.setDate(dt.getDate() + parseInt(n || 1, 10));
-        return dt.toISOString().slice(0, 10);
+        var y = dt.getFullYear();
+        var m = String(dt.getMonth() + 1).padStart(2, "0");
+        var d = String(dt.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
     }
 
     function daysBetween(startDate, endDate) {
         if (!startDate || !endDate) return null;
-        var d1 = new Date(startDate + "T00:00:00");
-        var d2 = new Date(endDate + "T00:00:00");
+        var p1 = String(startDate).split("-");
+        var p2 = String(endDate).split("-");
+        var d1 = new Date(parseInt(p1[0], 10), parseInt(p1[1], 10) - 1, parseInt(p1[2], 10));
+        var d2 = new Date(parseInt(p2[0], 10), parseInt(p2[1], 10) - 1, parseInt(p2[2], 10));
         var diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
         return diff < 0 ? 0 : diff;
     }
@@ -1281,6 +1353,7 @@
             if (targetSec) targetSec.classList.add("active");
             if (targetId === "sec-chart") renderColorBoxes();
             if (targetId === "sec-harv") updateHarvBanner();
+            if (targetId === "sec-notes") renderWorkNotesList();
             window.scrollTo(0, 0);
         });
     }
@@ -1288,9 +1361,12 @@
     window.addOpt = function(key, selectId) {
         var name = prompt("புதிய பெயர் எழுதவும்:");
         if (name && name.trim() !== "") {
-            db.opts[key].push(name.trim());
+            if (!Array.isArray(db.opts[key])) db.opts[key] = [];
+            var trimmed = name.trim();
+            db.opts[key].push(trimmed);
             save();
-            document.getElementById(selectId).value = name.trim();
+            var selEl = document.getElementById(selectId);
+            if (selEl) selEl.value = trimmed;
             if (selectId === "hCrop") updateHarvBanner();
         }
     };
@@ -1304,7 +1380,11 @@
             html += '<option value="' + list[i] + '">' + list[i] + '</option>';
         }
         el.innerHTML = html;
-        if (prev) el.value = prev;
+        if (prev && list.indexOf(prev) > -1) {
+            el.value = prev;
+        } else if (includeAll) {
+            el.value = "ALL";
+        }
     }
 
     function fillPlantSelects() {
@@ -1339,7 +1419,7 @@
             sDays: sd,
             bDays: bd,
             growth: "புதிய நடவு",
-            nextW: dt,
+            nextW: plusDays(dt, wd),
             nextS: plusDays(dt, sd),
             nextB: plusDays(dt, bd),
             wPend: false,
@@ -1349,7 +1429,7 @@
         this.reset();
         resetDates();
         save();
-        alert("புதிய நடவு சேமிக்கப்பட்டது!");
+        alert("புதிய நடவு சேமிக்கப்பட்டது! நாளை முதல் வேலை அலர்ட் வரும்.");
     });
 
     document.getElementById("formWater").addEventListener("submit", function(e) {
@@ -1420,13 +1500,18 @@
 
     document.getElementById("formWeed").addEventListener("submit", function(e) {
         e.preventDefault();
+        var wdDt = document.getElementById("wdDate").value;
+        var nextDt = document.getElementById("wdNext").value;
+        if (!nextDt || nextDt <= wdDt) {
+            nextDt = plusDays(wdDt, 15);
+        }
         db.weeds.push({
             id: Date.now(),
             crop: document.getElementById("wdCrop").value,
             bed: document.getElementById("wdBed").value,
             type: document.getElementById("wdType").value,
-            date: document.getElementById("wdDate").value,
-            nextDate: document.getElementById("wdNext").value,
+            date: wdDt,
+            nextDate: nextDt,
             pend: false
         });
         this.reset();
@@ -1462,6 +1547,29 @@
         this.reset();
         resetDates();
         save();
+    });
+
+    // Dedicated Page 10: Tomorrow / Scheduled Work Note Form
+    document.getElementById("formWorkNote").addEventListener("submit", function(e) {
+        e.preventDefault();
+        var tDate = document.getElementById("nTargetDate").value;
+        var wType = document.getElementById("nWorkType").value || "வேலை";
+        var cBed = document.getElementById("nCropBed").value.trim();
+        var wTxt = document.getElementById("nWorkText").value.trim();
+        if (!tDate) return;
+        var fullWork = wTxt ? (wType + " - " + wTxt) : wType;
+        db.workNotes.push({
+            id: Date.now(),
+            targetDate: tDate,
+            workType: wType,
+            cropBed: cBed || "பொதுவானது",
+            workText: fullWork,
+            pend: false
+        });
+        document.getElementById("nCropBed").value = "";
+        document.getElementById("nWorkText").value = "";
+        save();
+        alert(tDate + " தேதிக்கான '" + fullWork + "' நோட்ஸ் சேமிக்கப்பட்டது! அந்தத் தேதியில் முதல் பேஜ் அலர்ட்ல வரும்.");
     });
 
     function getCropExpense(cropName) {
@@ -1546,6 +1654,27 @@
         save();
     }
 
+    function applyNoteAction(nid, action, reasonText) {
+        for (var i = 0; i < db.workNotes.length; i++) {
+            var wn = db.workNotes[i];
+            if (wn.id === nid) {
+                if (action === "yes") {
+                    db.taskLogs.push({ id: Date.now() + 1, date: today, work: wn.workText, crop: wn.cropBed, status: "ஆம் (முடிந்தது)", reason: "-" });
+                    db.workNotes.splice(i, 1);
+                } else if (action === "pend") {
+                    wn.pend = true;
+                    wn.targetDate = tomorrow;
+                    db.taskLogs.push({ id: Date.now() + 1, date: today, work: wn.workText, crop: wn.cropBed, status: "நிலுவை (தள்ளிவைப்பு)", reason: reasonText || "காரணம் குறிப்பிடப்படவில்லை" });
+                } else if (action === "rej") {
+                    db.taskLogs.push({ id: Date.now() + 1, date: today, work: wn.workText, crop: wn.cropBed, status: "இல்லை (ரிஜெக்ட்)", reason: reasonText || "காரணம் குறிப்பிடப்படவில்லை" });
+                    db.workNotes.splice(i, 1);
+                }
+                break;
+            }
+        }
+        save();
+    }
+
     window.handleTask = function(pid, kind, action) {
         if (action === "yes") {
             cancelReasonBar();
@@ -1574,6 +1703,26 @@
         document.getElementById("reasonInput").focus();
     };
 
+    window.handleNoteTask = function(nid, action) {
+        if (action === "yes") {
+            cancelReasonBar();
+            applyNoteAction(nid, "yes", "");
+            return;
+        }
+        var actLabel = action === "pend" ? "நிலுவை / தள்ளிப்போடுதல்" : "இல்லை / ரிஜெக்ட்";
+        pendingReasonCtx = { type: "note", nid: nid, action: action };
+        document.getElementById("reasonBarTitle").innerText = actLabel + " — ஏன் தள்ளிப்போடுகிறோம் / ரிஜெக்ட் செய்கிறோம்? (காரணம் எழுதவும்):";
+        document.getElementById("reasonInput").value = "";
+        document.getElementById("reasonBar").classList.add("active");
+        document.getElementById("reasonInput").focus();
+    };
+
+    window.deleteWorkNote = function(nid) {
+        if (!confirm("இந்த வேலை நோட்ஸை நீக்கலாமா?")) return;
+        db.workNotes = db.workNotes.filter(function(item) { return item.id !== nid; });
+        save();
+    };
+
     window.confirmReasonTask = function() {
         if (!pendingReasonCtx) return;
         var rTxt = document.getElementById("reasonInput").value.trim();
@@ -1584,6 +1733,8 @@
             applyPlantAction(ctx.pid, ctx.kind, ctx.action, rTxt);
         } else if (ctx.type === "weed") {
             applyWeedAction(ctx.wid, ctx.action, rTxt);
+        } else if (ctx.type === "note") {
+            applyNoteAction(ctx.nid, ctx.action, rTxt);
         }
     };
 
@@ -1661,7 +1812,29 @@
         document.getElementById("smartAlertsBox").innerHTML = html;
     }
 
+    function renderWorkNotesList() {
+        var box = document.getElementById("workNotesList");
+        if (!box) return;
+        if (!db.workNotes.length) {
+            box.innerHTML = "<p style='font-size:12px; color:#444; margin-top:8px;'>இன்னும் தேதி வாரியான வேலை நோட்ஸ் எதுவும் சேர்க்கப்படவில்லை.</p>";
+            return;
+        }
+        var html = "";
+        for (var i = 0; i < db.workNotes.length; i++) {
+            var wn = db.workNotes[i];
+            var tag = wn.targetDate <= today ? '<span class="badge-done">இன்றைய அலர்ட்ல இருக்கு</span>' : '<span class="badge-pend">தேதி: ' + wn.targetDate + '</span>';
+            html += '<div class="note-item-card">' +
+                '<div><b>[' + wn.targetDate + ']</b> ' + tag + '<br><b>' + wn.cropBed + ':</b> ' + wn.workText + '</div>' +
+                '<button type="button" class="btn-del" onclick="deleteWorkNote(' + wn.id + ')">X</button>' +
+                '</div>';
+        }
+        box.innerHTML = html;
+    }
+
     function refreshAll() {
+        today = getLocalDateStr(0);
+        tomorrow = getLocalDateStr(1);
+
         document.getElementById("lblToday").innerText = today;
         fillSelect("pCrop", db.opts.crops, false);
         fillSelect("wdCrop", db.opts.crops, false);
@@ -1675,9 +1848,11 @@
         fillSelect("sName", db.opts.sprays, false);
         fillSelect("bName", db.opts.basals, false);
         fillSelect("wdType", db.opts.weeds, false);
+        fillSelect("nWorkType", db.opts.noteWorks, false);
         fillPlantSelects();
         renderSmartAlerts();
         updateHarvBanner();
+        renderWorkNotesList();
 
         var tHtml = "";
         var mHtml = "";
@@ -1715,6 +1890,15 @@
                 tHtml += '<div class="alert-card' + (isPW ? ' pending-card' : '') + '"><div><b>' + w.type + ':</b> ' + (w.crop ? w.crop + ' - ' : '') + w.bed + (isPW ? ' <b style="color:#e65100;">[நிலுவை]</b>' : '') + '</div>' + buildMiniButtons("handleWeedTask(" + w.id) + '</div>';
             } else if (w.nextDate === tomorrow) {
                 mHtml += '<div class="alert-card tmr"><div><b>நாளை ' + w.type + ':</b> ' + w.bed + '</div></div>';
+            }
+        }
+
+        for (var n = 0; n < db.workNotes.length; n++) {
+            var wn = db.workNotes[n];
+            if (wn.targetDate <= today) {
+                tHtml += '<div class="alert-card' + (wn.pend ? ' pending-card' : '') + '"><div><b>📌 நாளை குறிப்பு வேலை (' + wn.cropBed + '):</b> ' + wn.workText + (wn.pend ? ' <b style="color:#e65100;">[நிலுவை]</b>' : '') + '</div>' + buildMiniButtons("handleNoteTask(" + wn.id) + '</div>';
+            } else if (wn.targetDate === tomorrow) {
+                mHtml += '<div class="alert-card tmr"><div><b>📌 நாளை குறிப்பு (' + wn.cropBed + '):</b> ' + wn.workText + '</div></div>';
             }
         }
 
@@ -1797,6 +1981,13 @@
         var isAll = (sel === "ALL");
         var scopeLbl = isAll ? "ஓவர் ஆல்" : sel;
 
+        var plantActiveCnt = 0;
+        for (var pIdx = 0; pIdx < db.plantings.length; pIdx++) {
+            if ((isAll || db.plantings[pIdx].crop === sel) && !db.plantings[pIdx].closed) {
+                plantActiveCnt++;
+            }
+        }
+
         var harvTrips = 0, harvKg = 0, harvKattu = 0;
         for (var i = 0; i < db.harvests.length; i++) {
             if (isAll || db.harvests[i].crop === sel) {
@@ -1877,14 +2068,15 @@
         var growthColor = growthTxt.indexOf("சிவப்பு") > -1 ? "bg-red" : (growthTxt.indexOf("மஞ்சள்") > -1 ? "bg-yellow" : "bg-green");
 
         var cardsHtml = '' +
+            '<div class="stat-box bg-blue"><div class="s-title">🌱 புதிய நடவு (' + scopeLbl + ')</div><div class="s-val">' + plantActiveCnt + ' நடவு</div><div class="s-sub">நடப்பில் உள்ள நடவு</div></div>' +
             '<div class="stat-box ' + harvColor + '"><div class="s-title">🌾 அறுவடை (' + scopeLbl + ')</div><div class="s-val">' + harvTrips + ' வாட்டி | ' + harvQtyText + '</div><div class="s-sub">அறுவடை எண்ணிக்கை & அளவு</div></div>' +
             '<div class="stat-box ' + profitColor + '"><div class="s-title">💰 வரவு & ' + profitLabel + '</div><div class="s-val">₹' + netProfit + '</div><div class="s-sub">வரவு: ₹' + totInc + ' | செலவு: ₹' + totExp + '</div></div>' +
             '<div class="stat-box bg-teal"><div class="s-title">⏱️ முதல் அறுவடை</div><div class="s-val">' + harvDaysVal + '</div><div class="s-sub">' + harvDaysSub + '</div></div>' +
             '<div class="stat-box bg-brown"><div class="s-title">📅 பயிர் மொத்தக் காலம்</div><div class="s-val">' + durVal + '</div><div class="s-sub">' + durSub + '</div></div>' +
-            '<div class="stat-box ' + growthColor + '"><div class="s-title">🌱 வளர்ச்சி நிலை</div><div class="s-val">' + growthTxt + '</div><div class="s-sub">தற்போதைய நிலை</div></div>' +
+            '<div class="stat-box ' + growthColor + '"><div class="s-title">🌿 வளர்ச்சி நிலை</div><div class="s-val">' + growthTxt + '</div><div class="s-sub">தற்போதைய நிலை</div></div>' +
             '<div class="stat-box ' + sprayColor + '"><div class="s-title">🧪 மருந்து அடித்தது</div><div class="s-val">' + sprayCnt + ' வாட்டி</div><div class="s-sub">' + (sprayCnt >= 3 ? "அதிக மருந்து (Red)" : "மருந்து எண்ணிக்கை") + '</div></div>' +
             '<div class="stat-box bg-blue"><div class="s-title">💧 தண்ணி வச்சது</div><div class="s-val">' + waterCnt + ' வாட்டி</div><div class="s-sub">பாசன எண்ணிக்கை</div></div>' +
-            '<div class="stat-box ' + weedColor + '"><div class="s-title">🌿 களை & பாத்தி</div><div class="s-val">' + weedCnt + ' வாட்டி</div><div class="s-sub">' + (weedCnt >= 3 ? "அதிக களை (Red)" : "களை/பாத்தி எண்ணிக்கை") + '</div></div>' +
+            '<div class="stat-box ' + weedColor + '"><div class="s-title">🌾 களை & பாத்தி</div><div class="s-val">' + weedCnt + ' வாட்டி</div><div class="s-sub">' + (weedCnt >= 3 ? "அதிக களை (Red)" : "களை/பாத்தி எண்ணிக்கை") + '</div></div>' +
             '<div class="stat-box ' + basalColor + '"><div class="s-title">💩 அடி உரம் போட்டது</div><div class="s-val">' + basalCnt + ' வாட்டி</div><div class="s-sub">அடி உரம் எண்ணிக்கை</div></div>' +
             '<div class="stat-box bg-purple"><div class="s-title">📊 அதிக செலவுப் பிரிவு</div><div class="s-val">' + topExpCat + '</div><div class="s-sub">₹' + topExpVal + '</div></div>';
 
@@ -1911,6 +2103,8 @@
     };
 
     function resetDates() {
+        today = getLocalDateStr(0);
+        tomorrow = getLocalDateStr(1);
         var ids = ["pDate", "wDate", "sDate", "bDate", "wdDate", "hDate", "eDate"];
         for (var i = 0; i < ids.length; i++) {
             var el = document.getElementById(ids[i]);
@@ -1918,12 +2112,25 @@
         }
         var wn = document.getElementById("wdNext");
         if (wn) wn.value = plusDays(today, 15);
+        var nt = document.getElementById("nTargetDate");
+        if (nt) nt.value = tomorrow;
     }
 
     resetDates();
     refreshAll();
     renderColorBoxes();
     updateNetworkUI(null, null);
+
+    document.addEventListener("visibilitychange", function() {
+        if (!document.hidden) {
+            var newToday = getLocalDateStr(0);
+            if (newToday !== today) {
+                resetDates();
+                refreshAll();
+                renderColorBoxes();
+            }
+        }
+    });
 })();
 </script>
 
@@ -1956,7 +2163,7 @@
 
     function getLocalSnapshot() {
         try {
-            return JSON.parse(localStorage.getItem("skGreensFarmFinalV9")) || null;
+            return JSON.parse(localStorage.getItem("skGreensFarmFinalV11")) || null;
         } catch (e) {
             return null;
         }
