@@ -1,2232 +1,2506 @@
 <!DOCTYPE html>
 <html lang="ta">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SK GREENS FARM - Sri Karthikeya Agro Foods & Service</title>
-    <style>
-        * { box-sizing: border-box; font-family: Arial, sans-serif; }
-        body { margin: 0; background: #eef3ef; color: #111; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SK GREENS FARM - பண்ணை மேலாண்மை</title>
+  <meta name="theme-color" content="#1b5e20" />
+  <style>
+    :root {
+      --green-dark: #1b5e20;
+      --green-main: #2e7d32;
+      --green-light: #e8f5e9;
+      --bg-page: #eef3ef;
+      --card-bg: #ffffff;
+      --text-dark: #1f2937;
+      --text-muted: #5f6b7a;
+      --border-soft: #d9e2dc;
+    }
 
-        .header {
-            background: linear-gradient(180deg, #2e7d32 0%, #1b5e20 100%);
-            color: #fff;
-            padding: 12px 10px;
-            text-align: center;
-            border-bottom: 4px solid #0d3b12;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
-        }
-        .header h2 { margin: 0; font-size: 19px; letter-spacing: 0.5px; text-shadow: 0 2px 3px rgba(0,0,0,0.35); }
-        .header p { margin: 3px 0 0; font-size: 12px; opacity: 0.96; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        .sync-bar {
-            margin-top: 8px;
-            display: inline-flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: rgba(0,0,0,0.22);
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 11.5px;
-            font-weight: bold;
-        }
-        .sync-pill {
-            padding: 2px 8px;
-            border-radius: 12px;
-            background: #c8e6c9;
-            color: #1b5e20;
-        }
-        .sync-pill.offline {
-            background: #ffcdd2;
-            color: #b71c1c;
-        }
-        .sync-pill.syncing {
-            background: #fff9c4;
-            color: #e65100;
-        }
-        .btn-sync-now {
-            background: linear-gradient(180deg, #ffffff 0%, #e0f2f1 100%);
-            color: #1b5e20;
-            border: none;
-            border-bottom: 2px solid #0d3b12;
-            padding: 3px 9px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .btn-sync-now:active { transform: translateY(1px); }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Tamil", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-dark);
+      padding-bottom: 40px;
+    }
 
-        /* Fast 3D Top Navigation Menu */
-        .menu-box {
-            background: #ffffff;
-            padding: 8px 10px;
-            border-bottom: 2px solid #c8e6c9;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
-        }
-        .menu-btn {
-            background: linear-gradient(180deg, #f5fbf6 0%, #dcefdc 100%);
-            color: #1b5e20;
-            border: 1px solid #81c784;
-            border-bottom: 3px solid #2e7d32;
-            padding: 7px 10px;
-            font-size: 12px;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-            box-shadow: 0 2px 3px rgba(0,0,0,0.12);
-            transition: transform 0.06s ease, box-shadow 0.06s ease;
-        }
-        .menu-btn:active {
-            transform: translateY(2px);
-            border-bottom-width: 1px;
-            box-shadow: 0 1px 1px rgba(0,0,0,0.12);
-        }
-        .menu-btn.active {
-            background: linear-gradient(180deg, #2e7d32 0%, #1b5e20 100%);
-            color: #ffffff;
-            border-color: #1b5e20;
-            border-bottom: 3px solid #0b330f;
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 2px 4px rgba(0,0,0,0.2);
-        }
+    .app-header {
+      background: linear-gradient(135deg, #144d18, #246e29);
+      color: #ffffff;
+      padding: 16px 14px 18px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
 
-        .wrap {
-            padding: 10px;
-            max-width: 1180px;
-            margin: auto;
-        }
+    .app-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
 
-        .section {
-            display: none;
-            background: #ffffff;
-            padding: 14px;
-            border-radius: 8px;
-            border: 1px solid #d5ded7;
-            border-bottom: 4px solid #c5d1c8;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            margin-bottom: 14px;
-        }
-        .section.active {
-            display: block;
-        }
+    .app-subtitle {
+      margin: 5px 0 8px;
+      font-size: 13px;
+      opacity: 0.95;
+    }
 
-        .sec-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #e8f5e9;
-            padding-bottom: 7px;
-            margin-bottom: 12px;
-            gap: 6px;
-        }
-        .sec-header h3 { margin: 0; color: #1b5e20; font-size: 16px; }
+    .live-clock-bar {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
 
-        .row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        .field {
-            flex: 1 1 200px;
-            display: flex;
-            flex-direction: column;
-        }
-        label { font-size: 12px; font-weight: bold; margin-bottom: 4px; color: #222; }
-        .input-group {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .input-group select, .input-group input {
-            flex: 1;
-            min-width: 0;
-        }
-        input, select {
-            padding: 8px;
-            border: 1px solid #999;
-            border-radius: 5px;
-            font-size: 14px;
-            background: #fff;
-            box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
-        }
+    .sync-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
 
-        /* Compact 3D Square Add Button */
-        .btn-add-mini {
-            width: 32px;
-            height: 32px;
-            min-width: 32px;
-            background: linear-gradient(180deg, #039be5 0%, #0277bd 100%);
-            color: #fff;
-            border: 1px solid #0277bd;
-            border-bottom: 3px solid #01436b;
-            border-radius: 7px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-            line-height: 1;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.22);
-        }
-        .btn-add-mini:active {
-            transform: translateY(2px);
-            border-bottom-width: 1px;
-        }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
 
-        .btn-save {
-            background: linear-gradient(180deg, #388e3c 0%, #1b5e20 100%);
-            color: #fff;
-            border: 1px solid #1b5e20;
-            border-bottom: 4px solid #0b330f;
-            padding: 9px 16px;
-            font-size: 13px;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
-        }
-        .btn-save:active {
-            transform: translateY(2px);
-            border-bottom-width: 2px;
-        }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #69f0ae;
+      display: inline-block;
+    }
 
-        .btn-close-crop {
-            background: linear-gradient(180deg, #fb8c00 0%, #e65100 100%);
-            color: #fff;
-            border: none;
-            border-bottom: 3px solid #9a3400;
-            padding: 4px 8px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 11px;
-            font-weight: bold;
-            margin-top: 3px;
-            box-shadow: 0 2px 3px rgba(0,0,0,0.18);
-        }
-        .btn-close-crop:active { transform: translateY(1px); }
+    .dot.offline {
+      background: #ff8a80;
+    }
 
-        .btn-reopen-crop {
-            background: linear-gradient(180deg, #039be5 0%, #01579b 100%);
-            color: #fff;
-            border: none;
-            border-bottom: 3px solid #00335c;
-            padding: 4px 8px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 11px;
-            font-weight: bold;
-            margin-top: 3px;
-            box-shadow: 0 2px 3px rgba(0,0,0,0.18);
-        }
-        .btn-excel {
-            background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%);
-            color: #fff;
-            border: none;
-            border-bottom: 3px solid #1b5e20;
-            padding: 5px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
-            box-shadow: 0 2px 3px rgba(0,0,0,0.18);
-        }
-        .btn-excel:active { transform: translateY(1px); }
+    .sync-btn {
+      border: none;
+      background: #ffffff;
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #c5d6c7;
+    }
 
-        .btn-print {
-            background: linear-gradient(180deg, #607d8b 0%, #37474f 100%);
-            color: #fff;
-            border: none;
-            border-bottom: 3px solid #1c262b;
-            padding: 5px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
-            box-shadow: 0 2px 3px rgba(0,0,0,0.18);
-        }
-        .btn-print:active { transform: translateY(1px); }
+    .sync-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #c5d6c7;
+    }
 
-        .btn-del-all {
-            background: linear-gradient(180deg, #e53935 0%, #b71c1c 100%);
-            color: #fff;
-            border: none;
-            border-bottom: 3px solid #6d0d0d;
-            padding: 5px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
-            box-shadow: 0 2px 3px rgba(0,0,0,0.18);
-        }
-        .btn-del-all:active { transform: translateY(1px); }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px;
+    }
 
-        .btn-del {
-            background: linear-gradient(180deg, #ef5350 0%, #c62828 100%);
-            color: #fff;
-            border: none;
-            border-bottom: 2px solid #7f1515;
-            width: 24px;
-            height: 24px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .btn-del:active { transform: translateY(1px); }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
 
-        /* Reason Bar for Pending / Reject */
-        .reason-bar {
-            display: none;
-            background: #fff8e1;
-            border: 2px solid #fbc02d;
-            border-bottom: 4px solid #f57f17;
-            border-radius: 8px;
-            padding: 10px;
-            margin-bottom: 10px;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.12);
-        }
-        .reason-bar.active {
-            display: block;
-        }
-        .reason-bar-title {
-            font-size: 13px;
-            font-weight: bold;
-            color: #bf360c;
-            margin-bottom: 6px;
-        }
-        .reason-controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            align-items: center;
-        }
-        .reason-controls input {
-            flex: 1 1 220px;
-            padding: 7px 9px;
-            font-size: 13px;
-        }
-        .btn-reason-ok {
-            background: linear-gradient(180deg, #2e7d32 0%, #1b5e20 100%);
-            color: #fff;
-            border: none;
-            border-bottom: 3px solid #0b330f;
-            padding: 7px 12px;
-            border-radius: 5px;
-            font-size: 12px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .btn-reason-cancel {
-            background: linear-gradient(180deg, #8e8e8e 0%, #616161 100%);
-            color: #fff;
-            border: none;
-            border-bottom: 3px solid #383838;
-            padding: 7px 10px;
-            border-radius: 5px;
-            font-size: 12px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+    @media (min-width: 600px) {
+      .nav-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
 
-        .note-item-card {
-            background: #f4fbf6;
-            border: 1px solid #81c784;
-            border-bottom: 3px solid #2e7d32;
-            border-left: 5px solid #0288d1;
-            border-radius: 6px;
-            padding: 8px 10px;
-            margin-top: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            font-size: 12.5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-        }
+    .nav-btn {
+      background: #ffffff;
+      color: var(--green-dark);
+      border: 1.5px solid #9ccc9e;
+      border-bottom: 4px solid var(--green-main);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(27, 94, 32, 0.08);
+      transition: all 0.14s ease;
+    }
 
-        /* Smart Top Alerts */
-        .smart-alert {
-            padding: 9px 12px;
-            border-radius: 6px;
-            margin-bottom: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .smart-red {
-            background: #ffebee;
-            border: 1px solid #ef5350;
-            border-bottom: 3px solid #c62828;
-            border-left: 5px solid #c62828;
-            color: #b71c1c;
-        }
-        .smart-green {
-            background: #e8f5e9;
-            border: 1px solid #66bb6a;
-            border-bottom: 3px solid #2e7d32;
-            border-left: 5px solid #2e7d32;
-            color: #1b5e20;
-        }
+    .nav-btn.active {
+      background: linear-gradient(180deg, #2e7d32, #1b5e20);
+      color: #ffffff;
+      border-color: #1b5e20;
+      border-bottom: 4px solid #0d3b11;
+      transform: translateY(-1px);
+    }
 
-        /* 3D Notification Cards & Compact 3D Colored Action Buttons */
-        .alert-card {
-            background: #ffffff;
-            border: 1px solid #cfd8dc;
-            border-bottom: 3px solid #90a4ae;
-            border-left: 5px solid #1b5e20;
-            padding: 8px 10px;
-            margin-bottom: 8px;
-            border-radius: 6px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
-        }
-        .alert-card.pending-card {
-            background: #fffde7;
-            border-color: #fbc02d;
-            border-bottom: 3px solid #f57f17;
-            border-left-color: #f57f17;
-        }
-        .alert-card.tmr {
-            background: #e1f5fe;
-            border-color: #29b6f6;
-            border-bottom: 3px solid #0277bd;
-            border-left-color: #0277bd;
-        }
-        .alert-actions {
-            display: flex;
-            gap: 5px;
-            flex-shrink: 0;
-        }
-        .btn-mini-yes {
-            background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%);
-            color: #fff;
-            border: none;
-            border-bottom: 3px solid #164419;
-            padding: 5px 8px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 11px;
-            box-shadow: 0 2px 3px rgba(0,0,0,0.2);
-        }
-        .btn-mini-yes:active { transform: translateY(1px); border-bottom-width: 1px; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border-soft);
+    }
 
-        .btn-mini-pend {
-            background: linear-gradient(180deg, #fdd835 0%, #fbc02d 100%);
-            color: #111;
-            border: none;
-            border-bottom: 3px solid #c48e00;
-            padding: 5px 8px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 11px;
-            box-shadow: 0 2px 3px rgba(0,0,0,0.2);
-        }
-        .btn-mini-pend:active { transform: translateY(1px); border-bottom-width: 1px; }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
 
-        .btn-mini-rej {
-            background: linear-gradient(180deg, #ef5350 0%, #d32f2f 100%);
-            color: #fff;
-            border: none;
-            border-bottom: 3px solid #861515;
-            padding: 5px 8px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 11px;
-            box-shadow: 0 2px 3px rgba(0,0,0,0.2);
-        }
-        .btn-mini-rej:active { transform: translateY(1px); border-bottom-width: 1px; }
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
 
-        .badge-done { background: #c8e6c9; color: #1b5e20; padding: 3px 7px; border-radius: 4px; font-weight: bold; font-size: 11px; }
-        .badge-rej { background: #ffcdd2; color: #b71c1c; padding: 3px 7px; border-radius: 4px; font-weight: bold; font-size: 11px; }
-        .badge-pend { background: #fff9c4; color: #f57f17; padding: 3px 7px; border-radius: 4px; font-weight: bold; font-size: 11px; }
-        .badge-closed { background: #ffe0b2; color: #e65100; padding: 3px 7px; border-radius: 4px; font-weight: bold; font-size: 11px; }
+    .sub-title {
+      margin: 16px 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
 
-        /* Side-by-Side 2-Column Extruded 3D Buttons / Summary Boxes */
-        .box-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            margin-top: 12px;
-        }
-        .stat-box {
-            padding: 12px 10px;
-            border-radius: 10px;
-            color: #fff;
-            border-top: 2px solid rgba(255,255,255,0.45);
-            border-left: 1px solid rgba(255,255,255,0.25);
-            border-right: 1px solid rgba(0,0,0,0.2);
-            box-shadow: 0 5px 8px rgba(0,0,0,0.22);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 108px;
-            cursor: pointer;
-            transition: transform 0.08s ease, box-shadow 0.08s ease;
-        }
-        .stat-box:active {
-            transform: translateY(3px);
-            box-shadow: 0 1px 2px rgba(0,0,0,0.25);
-        }
-        .stat-box .s-title {
-            font-size: 12px;
-            font-weight: bold;
-            opacity: 0.98;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.35);
-        }
-        .stat-box .s-val {
-            font-size: 16px;
-            font-weight: bold;
-            margin: 6px 0;
-            text-shadow: 0 2px 3px rgba(0,0,0,0.35);
-            word-break: break-word;
-        }
-        .stat-box .s-sub {
-            font-size: 10.5px;
-            font-weight: bold;
-            background: rgba(0,0,0,0.25);
-            padding: 3px 6px;
-            border-radius: 5px;
-            align-self: flex-start;
-            box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
-        }
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
 
-        .bg-green {
-            background: linear-gradient(180deg, #43a047 0%, #2e7d32 65%, #1b5e20 100%);
-            border-bottom: 5px solid #0d3b12;
-        }
-        .bg-yellow {
-            background: linear-gradient(180deg, #fbc02d 0%, #f57c00 65%, #e65100 100%);
-            border-bottom: 5px solid #8a2c00;
-        }
-        .bg-red {
-            background: linear-gradient(180deg, #ef5350 0%, #d32f2f 65%, #b71c1c 100%);
-            border-bottom: 5px solid #690b0b;
-        }
-        .bg-blue {
-            background: linear-gradient(180deg, #29b6f6 0%, #0288d1 65%, #01579b 100%);
-            border-bottom: 5px solid #002f54;
-        }
-        .bg-purple {
-            background: linear-gradient(180deg, #ab47bc 0%, #8e24aa 65%, #4a148c 100%);
-            border-bottom: 5px solid #26084a;
-        }
-        .bg-teal {
-            background: linear-gradient(180deg, #26a69a 0%, #00897b 65%, #004d40 100%);
-            border-bottom: 5px solid #002620;
-        }
-        .bg-brown {
-            background: linear-gradient(180deg, #8d6e63 0%, #6d4c41 65%, #3e2723 100%);
-            border-bottom: 5px solid #1f120f;
-        }
-        .bg-profit {
-            background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 65%, #1b5e20 100%);
-            border-bottom: 5px solid #0d3b12;
-        }
-        .bg-loss {
-            background: linear-gradient(180deg, #ff7043 0%, #e64a19 65%, #bf360c 100%);
-            border-bottom: 5px solid #6d1b03;
-        }
+    .form-group {
+      margin-bottom: 12px;
+    }
 
-        .expense-banner {
-            background: #e8f5e9;
-            border: 1px solid #a5d6a7;
-            border-bottom: 3px solid #66bb6a;
-            padding: 10px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-            font-size: 13px;
-            font-weight: bold;
-            color: #1b5e20;
-        }
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-dark);
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            font-size: 13px;
-        }
-        th, td {
-            border: 1px solid #ccc;
-            padding: 7px;
-            text-align: left;
-        }
-        th { background: #e8f5e9; color: #1b5e20; }
-        .tbl-box { overflow-x: auto; }
+    .input-plus-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
 
-        @media print {
-            .menu-box, .sync-bar, .btn-save, .btn-add-mini, .btn-close-crop, .btn-reopen-crop, .btn-excel, .btn-print, .btn-del-all, .btn-del, .alert-actions, .reason-bar, form { display: none !important; }
-            .section.active { display: block !important; border: none; box-shadow: none; }
-            body { background: #fff; }
-        }
-    </style>
+    .compact-dual-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      max-width: 420px;
+    }
+
+    .compact-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .compact-mini-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .compact-input {
+      padding: 7px 9px !important;
+      font-size: 13px !important;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-dark);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--green-main);
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
+    }
+
+    .plus-btn {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 10px;
+      background: #1565c0;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #0d47a1;
+    }
+
+    .plus-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0d47a1;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-primary {
+      background: var(--green-main);
+      color: #fff;
+      box-shadow: 0 3px 0 #1b5e20;
+    }
+
+    .btn-green {
+      background: #2e7d32;
+      color: #fff;
+      box-shadow: 0 3px 0 #1b5e20;
+    }
+
+    .btn-amber {
+      background: #f9a825;
+      color: #1f2937;
+      box-shadow: 0 3px 0 #c17900;
+    }
+
+    .btn-red {
+      background: #c62828;
+      color: #fff;
+      box-shadow: 0 3px 0 #8e0000;
+    }
+
+    .btn-slate {
+      background: #475569;
+      color: #fff;
+      box-shadow: 0 3px 0 #1e293b;
+    }
+
+    .btn-blue {
+      background: #1565c0;
+      color: #fff;
+      box-shadow: 0 3px 0 #0d47a1;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .alert-box {
+      background: #ffebee;
+      border: 1.5px solid #ef9a9a;
+      border-left: 6px solid #c62828;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .alert-text {
+      color: #8e0000;
+      font-weight: 700;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .task-card {
+      background: #fffdf7;
+      border: 1.5px solid #ffe082;
+      border-left: 6px solid #f57c00;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .task-info {
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .task-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .empty-note {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin-bottom: 10px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #ffffff;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f1f8f2;
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    /* 9. நிலை & சார்ட் — 2-Column Side-by-Side காம்பாக்ட் வெள்ளை 3D கார்டு + கீழே கலர் பார்டர் */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .stat-box-3d {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
+      border-bottom-width: 4px;
+      border-bottom-style: solid;
+    }
+
+    .stat-value {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 2px;
+    }
+
+    .stat-sub {
+      font-size: 10.5px;
+      color: #64748b;
+      line-height: 1.25;
+    }
+
+    .c-green { color: #2e7d32; border-bottom-color: #2e7d32; }
+    .c-blue { color: #1565c0; border-bottom-color: #1565c0; }
+    .c-purple { color: #6a1b9a; border-bottom-color: #6a1b9a; }
+    .c-red { color: #c62828; border-bottom-color: #c62828; }
+    .c-orange { color: #ef6c00; border-bottom-color: #ef6c00; }
+    .c-teal { color: #00695c; border-bottom-color: #00695c; }
+    .c-amber { color: #b26a00; border-bottom-color: #b26a00; }
+
+    .banner-info {
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #1b5e20;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .over-spray-log-card {
+      background: #fff5f5;
+      border: 1px solid #feb2b2;
+      border-left: 5px solid #c62828;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #7f1d1d;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      .nav-grid, .sync-btn, .btn, .plus-btn, .input-plus-row, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+      .tab-panel:not(.active-print-panel) {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<div class="header">
-    <h2>SK GREENS FARM</h2>
-    <p>SRI KARTHIKEYA AGRO FOODS & SERVICE | பண்ணை மேலாண்மை</p>
+  <header class="app-header">
+    <h1 class="app-title">SK GREENS FARM</h1>
+    <p class="app-subtitle">SRI KARTHIKEYA AGRO FOODS &amp; SERVICE | பண்ணை மேலாண்மை</p>
+    <div id="liveDateTimeDisplay" class="live-clock-bar">தேதி &amp; நேரம் ஏற்றப்படுகிறது...</div>
     <div class="sync-bar">
-        <span id="netBadge" class="sync-pill">🟢 Online</span>
-        <span id="syncStatusText">Cloud Ready</span>
-        <button type="button" class="btn-sync-now" onclick="window.forceCloudSync()">Sync Now</button>
+      <span id="onlineBadge" class="status-pill">
+        <span id="onlineDot" class="dot"></span>
+        <span id="onlineText">Online</span>
+      </span>
+      <span id="syncStatusText" class="status-pill">Firestore தயார்</span>
+      <button id="syncNowBtn" class="sync-btn" type="button" onclick="syncNow()">Sync Now</button>
+      <button class="sync-btn no-print" type="button" onclick="exportFullBackupJSON()">Backup சேவ்</button>
+      <button class="sync-btn no-print" type="button" onclick="document.getElementById('restoreFileInput').click()">Restore</button>
+      <input type="file" id="restoreFileInput" accept=".json,application/json" class="hidden" onchange="restoreBackupJSON(event)" />
     </div>
-</div>
+  </header>
 
-<!-- Fast 3D Top Navigation Buttons (1 to 10) -->
-<div class="menu-box" id="topMenu">
-    <button type="button" class="menu-btn active" data-target="sec-dash">1. இன்றைய வேலைகள்</button>
-    <button type="button" class="menu-btn" data-target="sec-plant">2. நடவு & க்ளோஸ்</button>
-    <button type="button" class="menu-btn" data-target="sec-water">3. தண்ணி</button>
-    <button type="button" class="menu-btn" data-target="sec-spray">4. மருந்து</button>
-    <button type="button" class="menu-btn" data-target="sec-basal">5. அடி உரம்</button>
-    <button type="button" class="menu-btn" data-target="sec-weed">6. களை & பாத்தி</button>
-    <button type="button" class="menu-btn" data-target="sec-harv">7. அறுவடை</button>
-    <button type="button" class="menu-btn" data-target="sec-exp">8. வரவு செலவு</button>
-    <button type="button" class="menu-btn" data-target="sec-chart">9. நிலை & சார்ட்</button>
-    <button type="button" class="menu-btn" data-target="sec-notes">10. நாளை வேலை நோட்ஸ்</button>
-</div>
+  <main class="container">
+    <nav class="nav-grid no-print" aria-label="பிரிவுகள்">
+      <button class="nav-btn active" data-tab="tab1" onclick="switchTab('tab1')">1. இன்றைய வேலைகள்</button>
+      <button class="nav-btn" data-tab="tab2" onclick="switchTab('tab2')">2. நடவு &amp; க்ளோஸ்</button>
+      <button class="nav-btn" data-tab="tab3" onclick="switchTab('tab3')">3. தண்ணி</button>
+      <button class="nav-btn" data-tab="tab4" onclick="switchTab('tab4')">4. மருந்து</button>
+      <button class="nav-btn" data-tab="tab5" onclick="switchTab('tab5')">5. அடி உரம்</button>
+      <button class="nav-btn" data-tab="tab6" onclick="switchTab('tab6')">6. களை &amp; பாத்தி</button>
+      <button class="nav-btn" data-tab="tab7" onclick="switchTab('tab7')">7. அறுவடை</button>
+      <button class="nav-btn" data-tab="tab8" onclick="switchTab('tab8')">8. வரவு செலவு</button>
+      <button class="nav-btn" data-tab="tab9" onclick="switchTab('tab9')">9. நிலை &amp; சார்ட்</button>
+      <button class="nav-btn" data-tab="tab10" onclick="switchTab('tab10')">10. நாளை வேலை நோட்ஸ்</button>
+    </nav>
 
-<div class="wrap">
+    <!-- 1. இன்றைய வேலைகள் -->
+    <section id="tab1" class="card tab-panel active-print-panel">
+      <div class="section-header-row">
+        <h2 class="section-title">இன்றைய வேலைகள் &amp; அலர்ட் (<span id="todayDateLabel"></span>)</h2>
+        <button class="btn btn-slate btn-sm no-print" type="button" onclick="printCurrentSection('tab1')">Print</button>
+      </div>
 
-    <!-- 1. DASHBOARD & NOTIFICATIONS -->
-    <div id="sec-dash" class="section active">
-        <div class="sec-header">
-            <h3>இன்றைய வேலைகள் & அலர்ட் (<span id="lblToday"></span>)</h3>
-            <button type="button" class="btn-print" onclick="window.print()">Print</button>
+      <div id="overSprayAlertsContainer"></div>
+
+      <div id="reasonBar" class="card hidden" style="background:#fff8e1; border-color:#ffe082;">
+        <label id="reasonLabel" for="actionReasonInput">காரணம் உள்ளிடவும்:</label>
+        <div class="input-plus-row">
+          <input type="text" id="actionReasonInput" placeholder="காரணம் எழுதவும் (விரும்பினால்)..." />
+          <button class="btn btn-primary" type="button" onclick="confirmTaskAction()">உறுதி செய்</button>
+          <button class="btn btn-slate" type="button" onclick="cancelTaskAction()">ரத்து</button>
+        </div>
+      </div>
+
+      <h3 class="sub-title">இன்றைய / நிலுவை வேலைகள்</h3>
+      <div id="todayTasksContainer"></div>
+
+      <h3 class="sub-title">நாளைக்கான வேலைகள் (<span id="tomorrowDateLabel"></span>)</h3>
+      <div id="tomorrowTasksContainer"></div>
+
+      <h3 class="sub-title">வேலை வரலாறு (Task History)</h3>
+      <div class="row-actions no-print">
+        <button class="btn btn-green btn-sm" type="button" onclick="exportTaskHistoryCSV()">Excel / CSV</button>
+        <button class="btn btn-red btn-sm" type="button" onclick="deleteAllTaskHistory()">Delete All</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>தேதி</th>
+              <th>பயிர் / பாத்தி</th>
+              <th>வேலை</th>
+              <th>நிலை</th>
+              <th>காரணம்</th>
+              <th>நீக்கு</th>
+            </tr>
+          </thead>
+          <tbody id="taskHistoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. நடவு & க்ளோஸ் -->
+    <section id="tab2" class="card tab-panel hidden">
+      <div class="section-header-row">
+        <h2 class="section-title">புதிய நடவு &amp; க்ளோஸ்</h2>
+        <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-green btn-sm" type="button" onclick="exportPlantingsCSV()">Excel / CSV</button>
+          <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab2')">Print</button>
+        </div>
+      </div>
+
+      <form id="plantingForm" onsubmit="addPlanting(event)">
+        <div class="form-group">
+          <label for="plantCropSelect">பயிர் பெயர்</label>
+          <div class="input-plus-row">
+            <select id="plantCropSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomCrop()" title="புதிய பயிர் சேர்">+</button>
+          </div>
         </div>
 
-        <div id="smartAlertsBox"></div>
+        <div class="form-group">
+          <label for="plantBedSelect">பாத்தி / குரோ பேக்</label>
+          <div class="input-plus-row">
+            <select id="plantBedSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomBed()" title="புதிய பாத்தி சேர்">+</button>
+          </div>
+        </div>
 
-        <!-- Reason Input Bar (Opens when Pending or Reject is clicked) -->
-        <div id="reasonBar" class="reason-bar">
-            <div class="reason-bar-title" id="reasonBarTitle">காரணம் பதிவு செய்யவும்:</div>
-            <div class="reason-controls">
-                <input type="text" id="reasonInput" placeholder="உதா: மழை பெய்யுது / ஈரம் அதிகமா இருக்கு / நாளைக்கு பார்க்கலாம்...">
-                <button type="button" class="btn-reason-ok" onclick="confirmReasonTask()">சேமி (Save)</button>
-                <button type="button" class="btn-reason-cancel" onclick="cancelReasonBar()">ரத்து செய்</button>
+        <div class="form-group">
+          <label for="plantDateInput">நடவு தேதி</label>
+          <input type="date" id="plantDateInput" required />
+        </div>
+
+        <div class="form-group">
+          <label>தண்ணி (நாட்கள் அல்லது தேதி)</label>
+          <div class="compact-dual-row">
+            <div class="compact-field">
+              <span class="compact-mini-label">நாட்கள் (உதா: 1, 2, 3)</span>
+              <input type="number" id="plantWaterDays" class="compact-input" min="1" placeholder="நாட்கள்" />
             </div>
-        </div>
-
-        <div id="todayBox"></div>
-
-        <div class="sec-header" style="margin-top:18px;">
-            <h3>நாளைக்கான வேலைகள் (Tomorrow)</h3>
-        </div>
-        <div id="tomorrowBox"></div>
-
-        <div class="sec-header" style="margin-top:18px;">
-            <h3>முடிந்த & ரிஜெக்ட் செய்யப்பட்ட வேலைகள் (Task History)</h3>
-            <div>
-                <button type="button" class="btn-excel" onclick="dlCSV('taskLogs','வேலை_வரலாறு')">Excel</button>
-                <button type="button" class="btn-del-all" onclick="clearAll('taskLogs')">Delete All</button>
+            <div class="compact-field">
+              <span class="compact-mini-label">அல்லது தேதி</span>
+              <input type="date" id="plantWaterDate" class="compact-input" />
             </div>
+          </div>
         </div>
-        <div class="tbl-box">
-            <table>
-                <thead>
-                    <tr>
-                        <th>தேதி</th>
-                        <th>வேலை</th>
-                        <th>பயிர் & பாத்தி</th>
-                        <th>நிலை</th>
-                        <th>காரணம்</th>
-                        <th>நீக்கு</th>
-                    </tr>
-                </thead>
-                <tbody id="tblTaskLog"></tbody>
-            </table>
-        </div>
-    </div>
 
-    <!-- 2. PLANTING & CLOSE DATE -->
-    <div id="sec-plant" class="section">
-        <div class="sec-header">
-            <h3>புதிய நடவு & பயிர் க்ளோசிங் (Planting & Close)</h3>
-            <div>
-                <button type="button" class="btn-excel" onclick="dlCSV('plantings','நடவு')">Excel</button>
-                <button type="button" class="btn-print" onclick="window.print()">Print</button>
-                <button type="button" class="btn-del-all" onclick="clearAll('plantings')">Delete All</button>
+        <div class="form-group">
+          <label>மருந்து (நாட்கள் அல்லது தேதி)</label>
+          <div class="compact-dual-row">
+            <div class="compact-field">
+              <span class="compact-mini-label">நாட்கள் (உதா: 7, 10)</span>
+              <input type="number" id="plantSprayDays" class="compact-input" min="1" placeholder="நாட்கள்" />
             </div>
-        </div>
-        <form id="formPlant">
-            <div class="row">
-                <div class="field">
-                    <label>பயிர் பெயர்</label>
-                    <div class="input-group">
-                        <select id="pCrop"></select>
-                        <button type="button" class="btn-add-mini" title="புது பயிர் சேர்" onclick="addOpt('crops','pCrop')">+</button>
-                    </div>
-                </div>
-                <div class="field">
-                    <label>வகை (Category)</label>
-                    <select id="pCat">
-                        <option value="கீரை">கீரை</option>
-                        <option value="காய்கறி">காய்கறி</option>
-                        <option value="பூ">பூ</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label>பாத்தி / பேக் எண்</label>
-                    <div class="input-group">
-                        <select id="pBed"></select>
-                        <button type="button" class="btn-add-mini" title="புது பாத்தி சேர்" onclick="addOpt('beds','pBed')">+</button>
-                    </div>
-                </div>
-                <div class="field">
-                    <label>நடவு தேதி (தொடக்கம்)</label>
-                    <input type="date" id="pDate" required>
-                </div>
+            <div class="compact-field">
+              <span class="compact-mini-label">அல்லது தேதி</span>
+              <input type="date" id="plantSprayDate" class="compact-input" />
             </div>
-            <div class="row">
-                <div class="field">
-                    <label>தண்ணி இடைவெளி (நாட்கள்)</label>
-                    <input type="number" id="pWaterDays" value="2" min="1" required>
-                </div>
-                <div class="field">
-                    <label>மருந்து இடைவெளி (நாட்கள்)</label>
-                    <input type="number" id="pSprayDays" value="5" min="1" required>
-                </div>
-                <div class="field">
-                    <label>அடி உரம் இடைவெளி (நாட்கள்)</label>
-                    <input type="number" id="pBasalDays" value="10" min="1" required>
-                </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>அடி உரம் (நாட்கள் அல்லது தேதி)</label>
+          <div class="compact-dual-row">
+            <div class="compact-field">
+              <span class="compact-mini-label">நாட்கள் (உதா: 15, 30)</span>
+              <input type="number" id="plantBasalDays" class="compact-input" min="1" placeholder="நாட்கள்" />
             </div>
-            <button type="submit" class="btn-save">புதிய நடவு சேமி (Save)</button>
-        </form>
-
-        <div class="tbl-box">
-            <table>
-                <thead>
-                    <tr>
-                        <th>பயிர்</th>
-                        <th>பாத்தி</th>
-                        <th>தொடக்க தேதி</th>
-                        <th>க்ளோஸ் தேதி</th>
-                        <th>மொத்த நாட்கள்</th>
-                        <th>நிலை</th>
-                        <th>க்ளோஸ் செய்</th>
-                        <th>நீக்கு</th>
-                    </tr>
-                </thead>
-                <tbody id="tblPlant"></tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- 3. WATER / IRRIGATION -->
-    <div id="sec-water" class="section">
-        <div class="sec-header">
-            <h3>தண்ணி பாசனம் (Irrigation)</h3>
-            <div>
-                <button type="button" class="btn-excel" onclick="dlCSV('waters','தண்ணி')">Excel</button>
-                <button type="button" class="btn-print" onclick="window.print()">Print</button>
-                <button type="button" class="btn-del-all" onclick="clearAll('waters')">Delete All</button>
+            <div class="compact-field">
+              <span class="compact-mini-label">அல்லது தேதி</span>
+              <input type="date" id="plantBasalDate" class="compact-input" />
             </div>
+          </div>
         </div>
-        <form id="formWater">
-            <div class="row">
-                <div class="field">
-                    <label>பயிர் & பாத்தி</label>
-                    <select id="wPlant"></select>
-                </div>
-                <div class="field">
-                    <label>மோட்டார் / டீசல்</label>
-                    <div class="input-group">
-                        <select id="wMode"></select>
-                        <button type="button" class="btn-add-mini" title="புது வகை சேர்" onclick="addOpt('modes','wMode')">+</button>
-                    </div>
-                </div>
-                <div class="field">
-                    <label>தேதி</label>
-                    <input type="date" id="wDate" required>
-                </div>
-                <div class="field">
-                    <label>குறிப்பு</label>
-                    <input type="text" id="wNote" placeholder="நேரம் / விவரம்">
-                </div>
+
+        <div class="form-group">
+          <label for="plantNoteInput">குறிப்பு</label>
+          <input type="text" id="plantNoteInput" placeholder="நடவு குறிப்பு..." />
+        </div>
+
+        <button type="submit" class="btn btn-primary">நடவு சேமி</button>
+      </form>
+
+      <h3 class="sub-title">நடவு பட்டியல்</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>பயிர்</th>
+              <th>பாத்தி</th>
+              <th>நடவு தேதி</th>
+              <th>தண்ணி/மருந்து/உரம்</th>
+              <th>நிலை</th>
+              <th>செயல்</th>
+            </tr>
+          </thead>
+          <tbody id="plantingsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. தண்ணி -->
+    <section id="tab3" class="card tab-panel hidden">
+      <div class="section-header-row">
+        <h2 class="section-title">தண்ணி பாசனப் பதிவு</h2>
+        <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-green btn-sm" type="button" onclick="exportWaterCSV()">Excel / CSV</button>
+          <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab3')">Print</button>
+        </div>
+      </div>
+
+      <form id="waterForm" onsubmit="addWaterLog(event)">
+        <div class="form-group">
+          <label for="waterTargetSelect">பயிர் / பாத்தி</label>
+          <div class="input-plus-row">
+            <select id="waterTargetSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomTarget('waterTargetSelect')" title="புதிய பயிர்/பாத்தி சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="waterDateInput">தேதி</label>
+          <input type="date" id="waterDateInput" required />
+        </div>
+
+        <div class="form-group">
+          <label>அடுத்த தண்ணி (நாட்கள் அல்லது தேதி)</label>
+          <div class="compact-dual-row">
+            <div class="compact-field">
+              <span class="compact-mini-label">எத்தனை நாள் கழிச்சு (3, 4, 5, 10...)</span>
+              <input type="number" id="waterNextDaysInput" class="compact-input" min="1" placeholder="நாட்கள்" />
             </div>
-            <button type="submit" class="btn-save">தண்ணி பதிவு சேமி</button>
-        </form>
-        <div class="tbl-box">
-            <table>
-                <thead><tr><th>தேதி</th><th>பயிர் & பாத்தி</th><th>மோட்டார்/டீசல்</th><th>குறிப்பு</th><th>நீக்கு</th></tr></thead>
-                <tbody id="tblWater"></tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- 4. SPRAY -->
-    <div id="sec-spray" class="section">
-        <div class="sec-header">
-            <h3>மருந்து தெளிப்பு & வளர்ச்சி நிலை (Spray & Growth)</h3>
-            <div>
-                <button type="button" class="btn-excel" onclick="dlCSV('sprays','மருந்து')">Excel</button>
-                <button type="button" class="btn-print" onclick="window.print()">Print</button>
-                <button type="button" class="btn-del-all" onclick="clearAll('sprays')">Delete All</button>
+            <div class="compact-field">
+              <span class="compact-mini-label">அல்லது தேதி செலக்ட்</span>
+              <input type="date" id="waterNextDateInput" class="compact-input" />
             </div>
+          </div>
         </div>
-        <form id="formSpray">
-            <div class="row">
-                <div class="field">
-                    <label>பயிர் & பாத்தி</label>
-                    <select id="sPlant"></select>
-                </div>
-                <div class="field">
-                    <label>மருந்து பெயர்</label>
-                    <div class="input-group">
-                        <select id="sName"></select>
-                        <button type="button" class="btn-add-mini" title="புது மருந்து சேர்" onclick="addOpt('sprays','sName')">+</button>
-                    </div>
-                </div>
-                <div class="field">
-                    <label>தற்போதைய வளர்ச்சி நிலை</label>
-                    <select id="sGrowth">
-                        <option value="அதிக வளர்ச்சி (பச்சை)">🟢 அதிக வளர்ச்சி (நல்ல நிலை)</option>
-                        <option value="சாதாரணம் (மஞ்சள்)">🟡 சாதாரணம் (கவனம் தேவை)</option>
-                        <option value="டிராப் / குறைவு (சிவப்பு)">🔴 டிராப் / குறைவு (ஆபத்து)</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label>தேதி</label>
-                    <input type="date" id="sDate" required>
-                </div>
-                <div class="field">
-                    <label>அளவு / குறிப்பு</label>
-                    <input type="text" id="sNote" placeholder="ml / பூச்சி விவரம்">
-                </div>
+
+        <div class="form-group">
+          <label for="waterNoteInput">குறிப்பு</label>
+          <input type="text" id="waterNoteInput" placeholder="தண்ணி விவரம்..." />
+        </div>
+
+        <button type="submit" class="btn btn-primary">தண்ணி பதிவு சேமி</button>
+      </form>
+
+      <h3 class="sub-title">தண்ணி வரலாறு</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>தேதி</th>
+              <th>பயிர் / பாத்தி</th>
+              <th>அடுத்த தேதி</th>
+              <th>குறிப்பு</th>
+              <th>நீக்கு</th>
+            </tr>
+          </thead>
+          <tbody id="waterTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. மருந்து -->
+    <section id="tab4" class="card tab-panel hidden">
+      <div class="section-header-row">
+        <h2 class="section-title">மருந்து &amp; வளர்ச்சி நிலை</h2>
+        <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-green btn-sm" type="button" onclick="exportSprayCSV()">Excel / CSV</button>
+          <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab4')">Print</button>
+        </div>
+      </div>
+
+      <h3 class="sub-title">அதிக மருந்து நோட்டிபிகேஷன் வரலாறு</h3>
+      <div id="sprayOverHistoryContainer"></div>
+
+      <form id="sprayForm" onsubmit="addSprayLog(event)">
+        <div class="form-group">
+          <label for="sprayTargetSelect">பயிர் / பாத்தி</label>
+          <div class="input-plus-row">
+            <select id="sprayTargetSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomTarget('sprayTargetSelect')" title="புதிய பயிர்/பாத்தி சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="sprayNameSelect">மருந்து பெயர்</label>
+          <div class="input-plus-row">
+            <select id="sprayNameSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomSprayName()" title="புதிய மருந்து பெயர் சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="sprayGrowthSelect">வளர்ச்சி நிலை</label>
+          <select id="sprayGrowthSelect">
+            <option value="நல்ல வளர்ச்சி">நல்ல வளர்ச்சி</option>
+            <option value="சாதாரணம்">சாதாரணம்</option>
+            <option value="பூச்சி / நோய் தாக்குதல்">பூச்சி / நோய் தாக்குதல்</option>
+            <option value="அறுவடைக்கு தயார்">அறுவடைக்கு தயார்</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sprayDateInput">தேதி</label>
+          <input type="date" id="sprayDateInput" required />
+        </div>
+
+        <div class="form-group">
+          <label>அடுத்த மருந்து (நாட்கள் அல்லது தேதி)</label>
+          <div class="compact-dual-row">
+            <div class="compact-field">
+              <span class="compact-mini-label">எத்தனை நாள் கழிச்சு (5, 7, 10, 20...)</span>
+              <input type="number" id="sprayNextDaysInput" class="compact-input" min="1" placeholder="நாட்கள்" />
             </div>
-            <button type="submit" class="btn-save">மருந்து & வளர்ச்சி சேமி</button>
-        </form>
-        <div class="tbl-box">
-            <table>
-                <thead><tr><th>தேதி</th><th>பயிர் & பாத்தி</th><th>மருந்து</th><th>வளர்ச்சி நிலை</th><th>குறிப்பு</th><th>நீக்கு</th></tr></thead>
-                <tbody id="tblSpray"></tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- 5. BASAL FERTILIZER -->
-    <div id="sec-basal" class="section">
-        <div class="sec-header">
-            <h3>அடி உரம் (Basal Fertilizer)</h3>
-            <div>
-                <button type="button" class="btn-excel" onclick="dlCSV('basals','அடி_உரம்')">Excel</button>
-                <button type="button" class="btn-print" onclick="window.print()">Print</button>
-                <button type="button" class="btn-del-all" onclick="clearAll('basals')">Delete All</button>
+            <div class="compact-field">
+              <span class="compact-mini-label">அல்லது தேதி செலக்ட்</span>
+              <input type="date" id="sprayNextDateInput" class="compact-input" />
             </div>
+          </div>
         </div>
-        <form id="formBasal">
-            <div class="row">
-                <div class="field">
-                    <label>பயிர் & பாத்தி</label>
-                    <select id="bPlant"></select>
-                </div>
-                <div class="field">
-                    <label>அடி உரம் பெயர்</label>
-                    <div class="input-group">
-                        <select id="bName"></select>
-                        <button type="button" class="btn-add-mini" title="புது உரம் சேர்" onclick="addOpt('basals','bName')">+</button>
-                    </div>
-                </div>
-                <div class="field">
-                    <label>அளவு நிலை</label>
-                    <select id="bLevel">
-                        <option value="மைல்டு (பச்சை)">🟢 மைல்டு (சரியான அளவு)</option>
-                        <option value="நடுத்தரம் (மஞ்சள்)">🟡 நடுத்தரம்</option>
-                        <option value="அதிகம் (சிவப்பு)">🔴 அதிகம்</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label>தேதி</label>
-                    <input type="date" id="bDate" required>
-                </div>
-                <div class="field">
-                    <label>குறிப்பு</label>
-                    <input type="text" id="bNote" placeholder="கிலோ / விவரம்">
-                </div>
+
+        <div class="form-group">
+          <label for="sprayNoteInput">குறிப்பு</label>
+          <input type="text" id="sprayNoteInput" placeholder="மருந்து அளவு / குறிப்பு..." />
+        </div>
+
+        <button type="submit" class="btn btn-primary">மருந்து பதிவு சேமி</button>
+      </form>
+
+      <h3 class="sub-title">மருந்து வரலாறு</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>தேதி</th>
+              <th>பயிர் / பாத்தி</th>
+              <th>மருந்து</th>
+              <th>வளர்ச்சி</th>
+              <th>அடுத்த தேதி</th>
+              <th>குறிப்பு</th>
+              <th>நீக்கு</th>
+            </tr>
+          </thead>
+          <tbody id="sprayTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. அடி உரம் -->
+    <section id="tab5" class="card tab-panel hidden">
+      <div class="section-header-row">
+        <h2 class="section-title">அடி உரம் பதிவு</h2>
+        <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-green btn-sm" type="button" onclick="exportBasalCSV()">Excel / CSV</button>
+          <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab5')">Print</button>
+        </div>
+      </div>
+
+      <form id="basalForm" onsubmit="addBasalLog(event)">
+        <div class="form-group">
+          <label for="basalTargetSelect">பயிர் / பாத்தி</label>
+          <div class="input-plus-row">
+            <select id="basalTargetSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomTarget('basalTargetSelect')" title="புதிய பயிர்/பாத்தி சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="basalNameSelect">உரம் பெயர்</label>
+          <div class="input-plus-row">
+            <select id="basalNameSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomBasalName()" title="புதிய உரம் பெயர் சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="basalLevelInput">அளவு / நிலை</label>
+          <input type="text" id="basalLevelInput" placeholder="உதா: 2 kg / 500g" />
+        </div>
+
+        <div class="form-group">
+          <label for="basalDateInput">தேதி</label>
+          <input type="date" id="basalDateInput" required />
+        </div>
+
+        <div class="form-group">
+          <label>அடுத்த உரம் (நாட்கள் அல்லது தேதி)</label>
+          <div class="compact-dual-row">
+            <div class="compact-field">
+              <span class="compact-mini-label">எத்தனை நாள் கழிச்சு (10, 15, 20...)</span>
+              <input type="number" id="basalNextDaysInput" class="compact-input" min="1" placeholder="நாட்கள்" />
             </div>
-            <button type="submit" class="btn-save">அடி உரம் சேமி</button>
-        </form>
-        <div class="tbl-box">
-            <table>
-                <thead><tr><th>தேதி</th><th>பயிர் & பாத்தி</th><th>அடி உரம்</th><th>அளவு நிலை</th><th>குறிப்பு</th><th>நீக்கு</th></tr></thead>
-                <tbody id="tblBasal"></tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- 6. WEEDING & BED PREP -->
-    <div id="sec-weed" class="section">
-        <div class="sec-header">
-            <h3>களை வெட்டுதல் & பாத்தி பிடித்தல்</h3>
-            <div>
-                <button type="button" class="btn-excel" onclick="dlCSV('weeds','களை_பாத்தி')">Excel</button>
-                <button type="button" class="btn-print" onclick="window.print()">Print</button>
-                <button type="button" class="btn-del-all" onclick="clearAll('weeds')">Delete All</button>
+            <div class="compact-field">
+              <span class="compact-mini-label">அல்லது தேதி செலக்ட்</span>
+              <input type="date" id="basalNextDateInput" class="compact-input" />
             </div>
+          </div>
         </div>
-        <form id="formWeed">
-            <div class="row">
-                <div class="field">
-                    <label>பயிர் பெயர்</label>
-                    <select id="wdCrop"></select>
-                </div>
-                <div class="field">
-                    <label>பாத்தி / பேக்</label>
-                    <div class="input-group">
-                        <select id="wdBed"></select>
-                        <button type="button" class="btn-add-mini" title="புது பாத்தி சேர்" onclick="addOpt('beds','wdBed')">+</button>
-                    </div>
-                </div>
-                <div class="field">
-                    <label>வேலை வகை</label>
-                    <div class="input-group">
-                        <select id="wdType"></select>
-                        <button type="button" class="btn-add-mini" title="புது வேலை சேர்" onclick="addOpt('weeds','wdType')">+</button>
-                    </div>
-                </div>
-                <div class="field">
-                    <label>செய்த தேதி</label>
-                    <input type="date" id="wdDate" required>
-                </div>
-                <div class="field">
-                    <label>அடுத்த தேதி</label>
-                    <input type="date" id="wdNext" required>
-                </div>
+
+        <div class="form-group">
+          <label for="basalNoteInput">குறிப்பு</label>
+          <input type="text" id="basalNoteInput" placeholder="உரம் குறிப்பு..." />
+        </div>
+
+        <button type="submit" class="btn btn-primary">அடி உரம் சேமி</button>
+      </form>
+
+      <h3 class="sub-title">அடி உரம் வரலாறு</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>தேதி</th>
+              <th>பயிர் / பாத்தி</th>
+              <th>உரம்</th>
+              <th>அளவு</th>
+              <th>அடுத்த தேதி</th>
+              <th>குறிப்பு</th>
+              <th>நீக்கு</th>
+            </tr>
+          </thead>
+          <tbody id="basalTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. களை & பாத்தி -->
+    <section id="tab6" class="card tab-panel hidden">
+      <div class="section-header-row">
+        <h2 class="section-title">களை &amp; பாத்தி பராமரிப்பு</h2>
+        <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-green btn-sm" type="button" onclick="exportWeedCSV()">Excel / CSV</button>
+          <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab6')">Print</button>
+        </div>
+      </div>
+
+      <form id="weedForm" onsubmit="addWeedLog(event)">
+        <div class="form-group">
+          <label for="weedBedSelect">பாத்தி / பயிர்</label>
+          <div class="input-plus-row">
+            <select id="weedBedSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomTarget('weedBedSelect')" title="புதிய பாத்தி/பயிர் சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="weedWorkSelect">வேலை வகை</label>
+          <div class="input-plus-row">
+            <select id="weedWorkSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomWeedWork()" title="புதிய வேலை வகை சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="weedDateInput">தேதி</label>
+          <input type="date" id="weedDateInput" required />
+        </div>
+
+        <div class="form-group">
+          <label>அடுத்த களை / பாத்தி (நாட்கள் அல்லது தேதி)</label>
+          <div class="compact-dual-row">
+            <div class="compact-field">
+              <span class="compact-mini-label">எத்தனை நாள் கழிச்சு (5, 10, 15...)</span>
+              <input type="number" id="weedNextDaysInput" class="compact-input" min="1" placeholder="நாட்கள்" />
             </div>
-            <button type="submit" class="btn-save">வேலை பதிவு சேமி</button>
-        </form>
-        <div class="tbl-box">
-            <table>
-                <thead><tr><th>தேதி</th><th>பயிர்</th><th>பாத்தி</th><th>வேலை</th><th>அடுத்த தேதி</th><th>நீக்கு</th></tr></thead>
-                <tbody id="tblWeed"></tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- 7. HARVEST -->
-    <div id="sec-harv" class="section">
-        <div class="sec-header">
-            <h3>அறுவடை கணக்கு (Harvest)</h3>
-            <div>
-                <button type="button" class="btn-excel" onclick="dlCSV('harvests','அறுவடை')">Excel</button>
-                <button type="button" class="btn-print" onclick="window.print()">Print</button>
-                <button type="button" class="btn-del-all" onclick="clearAll('harvests')">Delete All</button>
+            <div class="compact-field">
+              <span class="compact-mini-label">அல்லது தேதி செலக்ட்</span>
+              <input type="date" id="weedNextDateInput" class="compact-input" />
             </div>
-        </div>
-        <div id="harvExpBanner" class="expense-banner"></div>
-        <form id="formHarv">
-            <div class="row">
-                <div class="field">
-                    <label>பயிர் பெயர்</label>
-                    <div class="input-group">
-                        <select id="hCrop" onchange="updateHarvBanner()"></select>
-                        <button type="button" class="btn-add-mini" title="புது பயிர் சேர்" onclick="addOpt('crops','hCrop')">+</button>
-                    </div>
-                </div>
-                <div class="field">
-                    <label>அறுவடை அளவு</label>
-                    <input type="number" step="0.1" id="hQty" placeholder="உதா: 10" required>
-                </div>
-                <div class="field">
-                    <label>அலகு (கட்டு / கிலோ)</label>
-                    <select id="hUnit">
-                        <option value="கிலோ">கிலோ (kg)</option>
-                        <option value="கட்டு">கட்டு</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label>அறுவடை தேதி</label>
-                    <input type="date" id="hDate" required>
-                </div>
-            </div>
-            <button type="submit" class="btn-save">அறுவடை சேமி</button>
-        </form>
-        <div class="tbl-box">
-            <table>
-                <thead>
-                    <tr>
-                        <th>அறுவடை தேதி</th>
-                        <th>பயிர்</th>
-                        <th>அளவு</th>
-                        <th>அலகு</th>
-                        <th>முதல் அறுவடை நாட்கள்</th>
-                        <th>மொத்தச் செலவு (₹)</th>
-                        <th>நீக்கு</th>
-                    </tr>
-                </thead>
-                <tbody id="tblHarv"></tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- 8. SEPARATE EXPENSE & INCOME PAGE -->
-    <div id="sec-exp" class="section">
-        <div class="sec-header">
-            <h3>வரவு செலவு கணக்கு (Expense & Income)</h3>
-            <div>
-                <button type="button" class="btn-excel" onclick="dlCSV('expenses','வரவு_செலவு')">Excel</button>
-                <button type="button" class="btn-print" onclick="window.print()">Print</button>
-                <button type="button" class="btn-del-all" onclick="clearAll('expenses')">Delete All</button>
-            </div>
-        </div>
-        <form id="formExp">
-            <div class="row">
-                <div class="field">
-                    <label>பயிர் பெயர்</label>
-                    <div class="input-group">
-                        <select id="eCrop"></select>
-                        <button type="button" class="btn-add-mini" title="புது பயிர் சேர்" onclick="addOpt('crops','eCrop')">+</button>
-                    </div>
-                </div>
-                <div class="field">
-                    <label>வகை (வரவு / செலவு)</label>
-                    <select id="eType">
-                        <option value="செலவு">செலவு (Expense)</option>
-                        <option value="வரவு">வரவு / விற்பனை (Income)</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label>எதற்கான செலவு / வரவு</label>
-                    <select id="eCat">
-                        <option value="நடவு / விதை">நடவு / விதை</option>
-                        <option value="மருந்து தெளிப்பு">மருந்து தெளிப்பு (Spray)</option>
-                        <option value="அடி உரம்">அடி உரம்</option>
-                        <option value="களை & பாத்தி">களை & பாத்தி</option>
-                        <option value="தண்ணி / டீசல்">தண்ணி / டீசல்</option>
-                        <option value="அறுவடை விற்பனை">அறுவடை விற்பனை</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label>தொகை (₹)</label>
-                    <input type="number" id="eAmt" placeholder="உதா: 250" required>
-                </div>
-                <div class="field">
-                    <label>தேதி</label>
-                    <input type="date" id="eDate" required>
-                </div>
-                <div class="field">
-                    <label>குறிப்பு</label>
-                    <input type="text" id="eNote" placeholder="விவரம்">
-                </div>
-            </div>
-            <button type="submit" class="btn-save">வரவு செலவு சேமி</button>
-        </form>
-        <div class="tbl-box">
-            <table>
-                <thead><tr><th>தேதி</th><th>பயிர்</th><th>வகை</th><th>பிரிவு</th><th>தொகை (₹)</th><th>குறிப்பு</th><th>நீக்கு</th></tr></thead>
-                <tbody id="tblExp"></tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- 9. 2-COLUMN RAISED 3D BUTTONS / SUMMARY BOXES -->
-    <div id="sec-chart" class="section">
-        <div class="sec-header">
-            <h3>ஓவர் ஆல் & பயிர் வாரியான 3D விவரப் பொட்டிகள்</h3>
-            <button type="button" class="btn-print" onclick="window.print()">Print</button>
+          </div>
         </div>
 
-        <div class="row">
-            <div class="field" style="max-width: 340px;">
-                <label>ஓவர் ஆல் / பயிர் தேர்ந்தெடுக்கவும் (கீரை, காய், பூ):</label>
-                <select id="filterCropBox" onchange="renderColorBoxes()"></select>
-            </div>
+        <div class="form-group">
+          <label for="weedNoteInput">குறிப்பு</label>
+          <input type="text" id="weedNoteInput" placeholder="பராமரிப்பு குறிப்பு..." />
         </div>
 
-        <div class="box-grid" id="colorBoxesGrid"></div>
-    </div>
+        <button type="submit" class="btn btn-primary">பராமரிப்பு சேமி</button>
+      </form>
 
-    <!-- 10. DEDICATED TOMORROW / SCHEDULED WORK NOTES PAGE -->
-    <div id="sec-notes" class="section">
-        <div class="sec-header">
-            <h3>10. நாளை வேலை நோட்ஸ் (அந்தத் தேதியில் முதல் பேஜ் அலர்ட்ல வரும்)</h3>
-            <button type="button" class="btn-print" onclick="window.print()">Print</button>
+      <h3 class="sub-title">களை &amp; பாத்தி வரலாறு</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>தேதி</th>
+              <th>பாத்தி / பயிர்</th>
+              <th>வேலை</th>
+              <th>அடுத்த தேதி</th>
+              <th>குறிப்பு</th>
+              <th>நீக்கு</th>
+            </tr>
+          </thead>
+          <tbody id="weedTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. அறுவடை -->
+    <section id="tab7" class="card tab-panel hidden">
+      <div class="section-header-row">
+        <h2 class="section-title">அறுவடை பதிவு</h2>
+        <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-green btn-sm" type="button" onclick="exportHarvestCSV()">Excel / CSV</button>
+          <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab7')">Print</button>
+        </div>
+      </div>
+
+      <div id="harvestBanner" class="banner-info">முதல் அறுவடை நாட்கள் &amp; மொத்த செலவு விவரம் இங்கு காட்டப்படும்.</div>
+
+      <form id="harvestForm" onsubmit="addHarvestLog(event)">
+        <div class="form-group">
+          <label for="harvestCropSelect">பயிர் பெயர்</label>
+          <div class="input-plus-row">
+            <select id="harvestCropSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomCrop()" title="புதிய பயிர் சேர்">+</button>
+          </div>
         </div>
 
-        <form id="formWorkNote">
-            <div class="row">
-                <div class="field">
-                    <label>வேலை செய்ய வேண்டிய தேதி</label>
-                    <input type="date" id="nTargetDate" required>
-                </div>
-                <div class="field">
-                    <label>வேலை வகை (+ ஆட் பட்டன்)</label>
-                    <div class="input-group">
-                        <select id="nWorkType"></select>
-                        <button type="button" class="btn-add-mini" title="புது வேலை வகை சேர்" onclick="addOpt('noteWorks','nWorkType')">+</button>
-                    </div>
-                </div>
-                <div class="field">
-                    <label>பயிர் / பாத்தி (விருப்பம்)</label>
-                    <input type="text" id="nCropBed" placeholder="உதா: சிறுகீரை பாத்தி 2 / பாவக்காய்">
-                </div>
-                <div class="field" style="flex: 2 1 240px;">
-                    <label>கூடுதல் விவரம் / குறிப்பு (விருப்பம்)</label>
-                    <input type="text" id="nWorkText" placeholder="உதா: வேப்ப எண்ணெய் 30ml / காலை தண்ணி">
-                </div>
-            </div>
-            <button type="submit" class="btn-save">வேலை நோட்ஸ் சேமி (Save Note)</button>
-        </form>
+        <div class="form-group">
+          <label for="harvestQtyInput">அளவு</label>
+          <input type="number" id="harvestQtyInput" step="0.01" min="0" required placeholder="உதா: 25" />
+        </div>
 
-        <div id="workNotesList" style="margin-top: 12px;"></div>
-    </div>
+        <div class="form-group">
+          <label for="harvestUnitSelect">அலகு</label>
+          <select id="harvestUnitSelect">
+            <option value="kg">kg</option>
+            <option value="கட்டு">கட்டு</option>
+          </select>
+        </div>
 
-</div>
+        <div class="form-group">
+          <label for="harvestDateInput">அறுவடை தேதி</label>
+          <input type="date" id="harvestDateInput" required />
+        </div>
 
-<script>
-(function() {
-    function getLocalDateStr(offsetDays) {
-        var dt = new Date();
-        dt.setHours(0, 0, 0, 0);
-        if (offsetDays) dt.setDate(dt.getDate() + offsetDays);
-        var y = dt.getFullYear();
-        var m = String(dt.getMonth() + 1).padStart(2, "0");
-        var d = String(dt.getDate()).padStart(2, "0");
-        return y + "-" + m + "-" + d;
+        <div class="form-group">
+          <label for="harvestNoteInput">குறிப்பு</label>
+          <input type="text" id="harvestNoteInput" placeholder="அறுவடை குறிப்பு..." />
+        </div>
+
+        <button type="submit" class="btn btn-primary">அறுவடை சேமி</button>
+      </form>
+
+      <h3 class="sub-title">அறுவடை வரலாறு</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>தேதி</th>
+              <th>பயிர்</th>
+              <th>அளவு</th>
+              <th>குறிப்பு</th>
+              <th>நீக்கு</th>
+            </tr>
+          </thead>
+          <tbody id="harvestTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. வரவு செலவு -->
+    <section id="tab8" class="card tab-panel hidden">
+      <div class="section-header-row">
+        <h2 class="section-title">வரவு செலவு கணக்கு (Expense &amp; Income)</h2>
+        <button class="btn btn-slate btn-sm no-print" type="button" onclick="printCurrentSection('tab8')">Print</button>
+      </div>
+
+      <div class="row-actions no-print">
+        <button class="btn btn-green btn-sm" type="button" onclick="exportFinanceCSV()">Excel / CSV</button>
+        <button class="btn btn-red btn-sm" type="button" onclick="deleteAllFinance()">Delete All</button>
+      </div>
+
+      <form id="financeForm" onsubmit="addFinanceLog(event)">
+        <div class="form-group">
+          <label for="finCropSelect">பயிர் பெயர்</label>
+          <div class="input-plus-row">
+            <select id="finCropSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomCrop()" title="புதிய பயிர் சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="finTypeSelect">வகை (வரவு / செலவு)</label>
+          <select id="finTypeSelect">
+            <option value="செலவு">செலவு (Expense)</option>
+            <option value="வரவு">வரவு (Income)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="finCategorySelect">எதற்கான செலவு / வரவு</label>
+          <div class="input-plus-row">
+            <select id="finCategorySelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomCategory()" title="புதிய செலவு/வரவு பிரிவு சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="finAmountInput">தொகை (₹)</label>
+          <input type="number" id="finAmountInput" step="0.01" min="0" required placeholder="உதா: 250" />
+        </div>
+
+        <div class="form-group">
+          <label for="finDateInput">தேதி</label>
+          <input type="date" id="finDateInput" required />
+        </div>
+
+        <div class="form-group">
+          <label for="finNoteInput">குறிப்பு</label>
+          <input type="text" id="finNoteInput" placeholder="விவரம்..." />
+        </div>
+
+        <button type="submit" class="btn btn-primary">கணக்கு சேமி</button>
+      </form>
+
+      <h3 class="sub-title">வரவு செலவு பட்டியல்</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>தேதி</th>
+              <th>பயிர்</th>
+              <th>வகை</th>
+              <th>பிரிவு</th>
+              <th>தொகை (₹)</th>
+              <th>குறிப்பு</th>
+              <th>நீக்கு</th>
+            </tr>
+          </thead>
+          <tbody id="financeTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. நிலை & சார்ட் -->
+    <section id="tab9" class="card tab-panel hidden">
+      <div class="section-header-row">
+        <h2 class="section-title">நிலை &amp; சார்ட்</h2>
+        <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-green btn-sm" type="button" onclick="exportSummaryCSV()">Excel / CSV</button>
+          <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab9')">Print</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="summaryCropFilter">பயிர் வடிகட்டி (Filter)</label>
+        <select id="summaryCropFilter" onchange="renderSummary()">
+          <option value="ALL">ஓவர் ஆல் (எல்லாப் பயிர்களும்)</option>
+        </select>
+      </div>
+      <div id="summaryGridContainer" class="summary-grid"></div>
+    </section>
+
+    <!-- 10. நாளை வேலை நோட்ஸ் -->
+    <section id="tab10" class="card tab-panel hidden">
+      <div class="section-header-row">
+        <h2 class="section-title">நாளை வேலை நோட்ஸ்</h2>
+        <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-green btn-sm" type="button" onclick="exportNotesCSV()">Excel / CSV</button>
+          <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab10')">Print</button>
+        </div>
+      </div>
+
+      <form id="notesForm" onsubmit="addWorkNote(event)">
+        <div class="form-group">
+          <label for="noteDateInput">வேலை தேதி</label>
+          <input type="date" id="noteDateInput" required />
+        </div>
+
+        <div class="form-group">
+          <label for="noteWorkTypeSelect">வேலை வகை</label>
+          <div class="input-plus-row">
+            <select id="noteWorkTypeSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomNoteWorkType()" title="புதிய வேலை வகை சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="noteTargetSelect">பயிர் / பாத்தி</label>
+          <div class="input-plus-row">
+            <select id="noteTargetSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomTarget('noteTargetSelect')" title="புதிய பயிர்/பாத்தி சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="noteTextInput">குறிப்பு</label>
+          <input type="text" id="noteTextInput" required placeholder="செய்ய வேண்டிய வேலை விவரம்..." />
+        </div>
+
+        <button type="submit" class="btn btn-primary">நோட்ஸ் சேமி</button>
+      </form>
+
+      <h3 class="sub-title">சேமிக்கப்பட்ட நோட்ஸ்</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>தேதி</th>
+              <th>வேலை</th>
+              <th>பயிர் / பாத்தி</th>
+              <th>குறிப்பு</th>
+              <th>நீக்கு</th>
+            </tr>
+          </thead>
+          <tbody id="notesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const LOCAL_KEY = "skGreensFarmFinalV12";
+
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
     }
 
-    var today = getLocalDateStr(0);
-    var tomorrow = getLocalDateStr(1);
-
-    var pendingReasonCtx = null;
-
-    var defaultData = {
-        updatedAt: 0,
-        opts: {
-            crops: ["கத்தரிக்காய்", "சிறுகீரை", "பொன்னாங்கண்ணி கீரை", "பருப்புக்கீரை", "தண்டுக்கீரை", "அரைக்கீரை", "புளிச்சக்கீரை", "மணத்தக்காளி கீரை", "முள்ளாங்கி", "வெண்டைக்காய்", "கனகாம்பரம்", "சண்டுமல்லி"],
-            beds: ["பாத்தி 1", "பாத்தி 2", "பாத்தி 3", "பாத்தி 4", "குரோ பேக் 1-50", "குரோ பேக் 51-100"],
-            modes: ["மோட்டார் (Motor)", "டீசல் (Diesel)"],
-            sprays: ["வேப்ப எண்ணெய்", "மீன் அமிலம்", "முருங்கை இலை சாறு"],
-            basals: ["மண்புழு உரம்", "ஆட்டு எரு கரைசல்", "சூடோமோனாஸ்"],
-            weeds: ["களை வெட்டுதல்", "பாத்தி பிடித்தல்", "மண் அணைத்தல்"],
-            noteWorks: ["நடவு", "புதிய செடி நடவு", "மருந்து", "அடி உரம் போடுதல்", "களை எடுத்தல்", "பாத்தி பிடித்தல்", "தண்ணி பாசனம்"]
-        },
-        plantings: [
-            { id: 1, crop: "கத்தரிக்காய்", cat: "காய்கறி", bed: "பாத்தி 1", date: today, closeDate: "", closed: false, wDays: 2, sDays: 5, bDays: 10, growth: "புதிய நடவு", nextW: plusDays(today, 2), nextS: plusDays(today, 5), nextB: plusDays(today, 10), wPend: false, sPend: false, bPend: false },
-            { id: 2, crop: "சிறுகீரை", cat: "கீரை", bed: "பாத்தி 2", date: today, closeDate: "", closed: false, wDays: 1, sDays: 4, bDays: 7, growth: "புதிய நடவு", nextW: plusDays(today, 1), nextS: plusDays(today, 4), nextB: plusDays(today, 7), wPend: false, sPend: false, bPend: false }
-        ],
-        waters: [],
-        sprays: [],
-        basals: [],
-        weeds: [],
-        harvests: [],
-        expenses: [],
-        taskLogs: [],
-        workNotes: []
-    };
-
-    var LOCAL_KEY = "skGreensFarmFinalV11";
-    var PENDING_SYNC_KEY = "skGreensFarmPendingSyncV1";
-
-    var db;
-    try {
-        db = JSON.parse(localStorage.getItem(LOCAL_KEY)) || JSON.parse(JSON.stringify(defaultData));
-    } catch (err) {
-        db = JSON.parse(JSON.stringify(defaultData));
-    }
-    if (!db.updatedAt) db.updatedAt = 0;
-    if (!db.opts) db.opts = JSON.parse(JSON.stringify(defaultData.opts));
-    if (!Array.isArray(db.opts.noteWorks)) db.opts.noteWorks = JSON.parse(JSON.stringify(defaultData.opts.noteWorks));
-    if (!Array.isArray(db.workNotes)) db.workNotes = [];
-
-    var hasPendingCloudSync = localStorage.getItem(PENDING_SYNC_KEY) === "1";
-
-    function updateNetworkUI(customMsg, modeClass) {
-        var badge = document.getElementById("netBadge");
-        var txt = document.getElementById("syncStatusText");
-        var online = navigator.onLine;
-        if (badge) {
-            badge.textContent = online ? "🟢 Online" : "🔴 Offline";
-            badge.className = "sync-pill" + (online ? (modeClass === "syncing" ? " syncing" : "") : " offline");
-        }
-        if (txt) {
-            if (customMsg) {
-                txt.textContent = customMsg;
-            } else if (!online) {
-                txt.textContent = "ஆஃப்லைன் சேமிப்பு (சிக்னல் வந்ததும் சிங்க் ஆகும்)";
-            } else if (hasPendingCloudSync) {
-                txt.textContent = "சிங்க் ஆக காத்திருக்கு...";
-            } else {
-                txt.textContent = "Firestore இணைக்கப்பட்டது";
-            }
-        }
+    function updateLiveDateTime() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("ta-IN", {
+        weekday: "short",
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
+      const timeStr = now.toLocaleTimeString("ta-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+      const el = document.getElementById("liveDateTimeDisplay");
+      if (el) el.textContent = `🕒 ${dateStr} | ${timeStr}`;
     }
 
-    function save() {
-        db.updatedAt = Date.now();
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(db));
-        hasPendingCloudSync = true;
-        localStorage.setItem(PENDING_SYNC_KEY, "1");
-        refreshAll();
-        if (navigator.onLine && typeof window.pushDbToFirestore === "function") {
-            window.pushDbToFirestore();
-        } else {
-            updateNetworkUI(null, null);
-        }
+    function addDaysISO(dateStr, days) {
+      if (!dateStr) return "";
+      const parts = dateStr.split("-").map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      dt.setDate(dt.getDate() + Number(days || 0));
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
-    window.applyCloudDb = function(cloudData) {
-        if (!cloudData || typeof cloudData !== "object") return;
-        var cloudTs = cloudData.updatedAt || 0;
-        var localTs = db.updatedAt || 0;
-        if (cloudTs > localTs && !hasPendingCloudSync) {
-            db = Object.assign({}, JSON.parse(JSON.stringify(defaultData)), cloudData);
-            if (!db.opts) db.opts = JSON.parse(JSON.stringify(defaultData.opts));
-            if (!Array.isArray(db.opts.noteWorks)) db.opts.noteWorks = JSON.parse(JSON.stringify(defaultData.opts.noteWorks));
-            if (!Array.isArray(db.workNotes)) db.workNotes = [];
-            db.updatedAt = cloudTs;
-            localStorage.setItem(LOCAL_KEY, JSON.stringify(db));
-            refreshAll();
-            renderColorBoxes();
-            updateNetworkUI("Cloud-லிருந்து அப்டேட் ஆனது", null);
-        } else if (hasPendingCloudSync && navigator.onLine && typeof window.pushDbToFirestore === "function") {
-            window.pushDbToFirestore();
-        }
-    };
-
-    window.markCloudSynced = function() {
-        hasPendingCloudSync = false;
-        localStorage.setItem(PENDING_SYNC_KEY, "0");
-        var t = new Date().toLocaleTimeString("ta-IN", { hour: "2-digit", minute: "2-digit" });
-        updateNetworkUI("சிங்க் முடிந்தது (" + t + ")", null);
-    };
-
-    window.markCloudSyncing = function() {
-        updateNetworkUI("Firestore-க்கு அனுப்புது...", "syncing");
-    };
-
-    window.markCloudOfflineOrError = function() {
-        updateNetworkUI(navigator.onLine ? "சிங்க் தாமதம் / மீண்டும் முயற்சிக்கும்" : "ஆஃப்லைன் சேமிப்பு (சிக்னல் வந்ததும் சிங்க் ஆகும்)", navigator.onLine ? "syncing" : null);
-    };
-
-    window.forceCloudSync = function() {
-        if (!navigator.onLine) {
-            alert("இப்போ இன்டர்நெட் / சிக்னல் இல்ல. சிக்னல் வந்ததும் ஆட்டோமேட்டிக்கா சிங்க் ஆகும்!");
-            return;
-        }
-        hasPendingCloudSync = true;
-        localStorage.setItem(PENDING_SYNC_KEY, "1");
-        if (typeof window.pushDbToFirestore === "function") {
-            window.pushDbToFirestore();
-        }
-    };
-
-    window.addEventListener("online", function() {
-        updateNetworkUI("சிக்னல் கிடைத்தது! சிங்க் ஆகுது...", "syncing");
-        if (hasPendingCloudSync && typeof window.pushDbToFirestore === "function") {
-            window.pushDbToFirestore();
-        } else if (typeof window.pullDbFromFirestore === "function") {
-            window.pullDbFromFirestore();
-        }
-    });
-
-    window.addEventListener("offline", function() {
-        updateNetworkUI(null, null);
-    });
-
-    function plusDays(dStr, n) {
-        var parts = String(dStr).split("-");
-        var dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-        dt.setDate(dt.getDate() + parseInt(n || 1, 10));
-        var y = dt.getFullYear();
-        var m = String(dt.getMonth() + 1).padStart(2, "0");
-        var d = String(dt.getDate()).padStart(2, "0");
-        return y + "-" + m + "-" + d;
+    function diffDaysISO(startDateStr, endDateStr) {
+      if (!startDateStr || !endDateStr) return 0;
+      const [y1, m1, d1] = startDateStr.split("-").map(Number);
+      const [y2, m2, d2] = endDateStr.split("-").map(Number);
+      const t1 = Date.UTC(y1, m1 - 1, d1);
+      const t2 = Date.UTC(y2, m2 - 1, d2);
+      return Math.round((t2 - t1) / (1000 * 60 * 60 * 24));
     }
 
-    function daysBetween(startDate, endDate) {
-        if (!startDate || !endDate) return null;
-        var p1 = String(startDate).split("-");
-        var p2 = String(endDate).split("-");
-        var d1 = new Date(parseInt(p1[0], 10), parseInt(p1[1], 10) - 1, parseInt(p1[2], 10));
-        var d2 = new Date(parseInt(p2[0], 10), parseInt(p2[1], 10) - 1, parseInt(p2[2], 10));
-        var diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
-        return diff < 0 ? 0 : diff;
+    function resolveNextDate(baseDate, daysVal, explicitDateVal) {
+      if (explicitDateVal && explicitDateVal.trim()) return explicitDateVal.trim();
+      const numDays = parseInt(daysVal, 10);
+      if (baseDate && !isNaN(numDays) && numDays > 0) {
+        return addDaysISO(baseDate, numDays);
+      }
+      return "";
     }
 
-    function getEarliestPlantDate(cropName) {
-        var earliest = null;
-        for (var i = 0; i < db.plantings.length; i++) {
-            if (cropName === "ALL" || db.plantings[i].crop === cropName) {
-                var dt = db.plantings[i].date;
-                if (!earliest || dt < earliest) earliest = dt;
-            }
-        }
-        return earliest;
+    function defaultState() {
+      return {
+        crops: ["சிறுகீரை", "அரைக்கீரை", "பொன்னாங்கண்ணி கீரை", "கத்தரிக்காய்", "வெண்டைக்காய்", "பாவக்காய்", "கொத்தவரங்காய்", "முருங்கக்காய்"],
+        beds: ["பாத்தி 1", "பாத்தி 2", "குரோ பேக் 1-50", "குரோ பேக் 51-100"],
+        sprayNames: ["வேப்ப எண்ணெய்", "பஞ்சகவ்யம்", "இயற்கை பூச்சிவிரட்டி"],
+        basalNames: ["மண்புழு உரம்", "தொழு உரம்", "அடி உரம்"],
+        weedWorks: ["களை எடுத்தல்", "பாத்தி சீரமைப்பு", "மண் அணைத்தல்"],
+        finCategories: ["நடவு / விதை", "தண்ணி / மின்சாரம்", "மருந்து / பூச்சிவிரட்டி", "உரம்", "கூலி / பராமரிப்பு", "விற்பனை / வரவு"],
+        noteWorkTypes: ["தண்ணி பாசனம்", "மருந்து தெளிப்பு", "களை எடுத்தல்", "அறுவடை", "உரம் இடுதல்"],
+        plantings: [],
+        waterLogs: [],
+        sprayLogs: [],
+        basalLogs: [],
+        weedLogs: [],
+        harvestLogs: [],
+        financeLogs: [],
+        workNotes: [],
+        taskHistory: [],
+        dismissedOverSprayIds: [],
+        overSprayHistory: [],
+        updatedAt: Date.now()
+      };
     }
 
-    function getFirstHarvestInfo(cropName) {
-        var plantDt = getEarliestPlantDate(cropName);
-        var firstHarvDt = null;
-        for (var i = 0; i < db.harvests.length; i++) {
-            if (cropName === "ALL" || db.harvests[i].crop === cropName) {
-                var hdt = db.harvests[i].date;
-                if (!firstHarvDt || hdt < firstHarvDt) firstHarvDt = hdt;
-            }
-        }
-        if (!firstHarvDt) {
-            return { firstHarvDate: null, daysTaken: null };
-        }
-        if (!plantDt) {
-            return { firstHarvDate: firstHarvDt, daysTaken: null };
-        }
-        return { firstHarvDate: firstHarvDt, daysTaken: daysBetween(plantDt, firstHarvDt) };
+    let state = loadState();
+    let pendingTaskAction = null;
+    let currentActiveTab = "tab1";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return {
+          ...base,
+          ...parsed,
+          crops: Array.isArray(parsed.crops) && parsed.crops.length ? parsed.crops : base.crops,
+          beds: Array.isArray(parsed.beds) && parsed.beds.length ? parsed.beds : base.beds,
+          sprayNames: Array.isArray(parsed.sprayNames) && parsed.sprayNames.length ? parsed.sprayNames : base.sprayNames,
+          basalNames: Array.isArray(parsed.basalNames) && parsed.basalNames.length ? parsed.basalNames : base.basalNames,
+          weedWorks: Array.isArray(parsed.weedWorks) && parsed.weedWorks.length ? parsed.weedWorks : base.weedWorks,
+          finCategories: Array.isArray(parsed.finCategories) && parsed.finCategories.length ? parsed.finCategories : base.finCategories,
+          noteWorkTypes: Array.isArray(parsed.noteWorkTypes) && parsed.noteWorkTypes.length ? parsed.noteWorkTypes : base.noteWorkTypes,
+          plantings: Array.isArray(parsed.plantings) ? parsed.plantings : [],
+          waterLogs: Array.isArray(parsed.waterLogs) ? parsed.waterLogs : [],
+          sprayLogs: Array.isArray(parsed.sprayLogs) ? parsed.sprayLogs : [],
+          basalLogs: Array.isArray(parsed.basalLogs) ? parsed.basalLogs : [],
+          weedLogs: Array.isArray(parsed.weedLogs) ? parsed.weedLogs : [],
+          harvestLogs: Array.isArray(parsed.harvestLogs) ? parsed.harvestLogs : [],
+          financeLogs: Array.isArray(parsed.financeLogs) ? parsed.financeLogs : [],
+          workNotes: Array.isArray(parsed.workNotes) ? parsed.workNotes : [],
+          taskHistory: Array.isArray(parsed.taskHistory) ? parsed.taskHistory : [],
+          dismissedOverSprayIds: Array.isArray(parsed.dismissedOverSprayIds) ? parsed.dismissedOverSprayIds : [],
+          overSprayHistory: Array.isArray(parsed.overSprayHistory) ? parsed.overSprayHistory : []
+        };
+      } catch (e) {
+        return defaultState();
+      }
     }
-
-    function getCropDurationInfo(cropName) {
-        for (var i = db.plantings.length - 1; i >= 0; i--) {
-            var p = db.plantings[i];
-            if (cropName === "ALL" || p.crop === cropName) {
-                if (p.closed && p.closeDate) {
-                    return {
-                        status: "க்ளோஸ் ஆனது",
-                        closeDate: p.closeDate,
-                        days: daysBetween(p.date, p.closeDate)
-                    };
-                }
-                return {
-                    status: "நடப்பில் உள்ளது",
-                    closeDate: "",
-                    days: daysBetween(p.date, today)
-                };
-            }
-        }
-        return { status: "நடவு இல்லை", closeDate: "", days: null };
-    }
-
-    window.closeCrop = function(pid) {
-        var dtInp = document.getElementById("closeDt_" + pid);
-        var cDate = dtInp ? dtInp.value : today;
-        if (!cDate) cDate = today;
-        for (var i = 0; i < db.plantings.length; i++) {
-            if (db.plantings[i].id === pid) {
-                db.plantings[i].closed = true;
-                db.plantings[i].closeDate = cDate;
-            }
-        }
-        save();
-        alert("பயிர் " + cDate + " தேதியில் க்ளோஸ் செய்யப்பட்டது!");
-    };
-
-    window.reopenCrop = function(pid) {
-        for (var i = 0; i < db.plantings.length; i++) {
-            if (db.plantings[i].id === pid) {
-                db.plantings[i].closed = false;
-                db.plantings[i].closeDate = "";
-            }
-        }
-        save();
-    };
-
-    var btns = document.querySelectorAll(".menu-btn");
-    var secs = document.querySelectorAll(".section");
-    for (var i = 0; i < btns.length; i++) {
-        btns[i].addEventListener("click", function() {
-            var targetId = this.getAttribute("data-target");
-            for (var j = 0; j < btns.length; j++) btns[j].classList.remove("active");
-            for (var k = 0; k < secs.length; k++) secs[k].classList.remove("active");
-            this.classList.add("active");
-            var targetSec = document.getElementById(targetId);
-            if (targetSec) targetSec.classList.add("active");
-            if (targetId === "sec-chart") renderColorBoxes();
-            if (targetId === "sec-harv") updateHarvBanner();
-            if (targetId === "sec-notes") renderWorkNotesList();
-            window.scrollTo(0, 0);
-        });
-    }
-
-    window.addOpt = function(key, selectId) {
-        var name = prompt("புதிய பெயர் எழுதவும்:");
-        if (name && name.trim() !== "") {
-            if (!Array.isArray(db.opts[key])) db.opts[key] = [];
-            var trimmed = name.trim();
-            db.opts[key].push(trimmed);
-            save();
-            var selEl = document.getElementById(selectId);
-            if (selEl) selEl.value = trimmed;
-            if (selectId === "hCrop") updateHarvBanner();
-        }
-    };
-
-    function fillSelect(id, list, includeAll) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        var prev = el.value;
-        var html = includeAll ? '<option value="ALL">ஓவர் ஆல் (எல்லாப் பயிர்களும்)</option>' : '';
-        for (var i = 0; i < list.length; i++) {
-            html += '<option value="' + list[i] + '">' + list[i] + '</option>';
-        }
-        el.innerHTML = html;
-        if (prev && list.indexOf(prev) > -1) {
-            el.value = prev;
-        } else if (includeAll) {
-            el.value = "ALL";
-        }
-    }
-
-    function fillPlantSelects() {
-        var html = "";
-        for (var i = 0; i < db.plantings.length; i++) {
-            var p = db.plantings[i];
-            if (!p.closed) {
-                html += '<option value="' + p.id + '">' + p.crop + ' (' + p.bed + ')</option>';
-            }
-        }
-        if (!html) html = '<option value="">செயலில் உள்ள நடவு இல்லை</option>';
-        document.getElementById("wPlant").innerHTML = html;
-        document.getElementById("sPlant").innerHTML = html;
-        document.getElementById("bPlant").innerHTML = html;
-    }
-
-    document.getElementById("formPlant").addEventListener("submit", function(e) {
-        e.preventDefault();
-        var dt = document.getElementById("pDate").value;
-        var wd = parseInt(document.getElementById("pWaterDays").value, 10) || 1;
-        var sd = parseInt(document.getElementById("pSprayDays").value, 10) || 5;
-        var bd = parseInt(document.getElementById("pBasalDays").value, 10) || 10;
-        db.plantings.push({
-            id: Date.now(),
-            crop: document.getElementById("pCrop").value,
-            cat: document.getElementById("pCat").value,
-            bed: document.getElementById("pBed").value,
-            date: dt,
-            closeDate: "",
-            closed: false,
-            wDays: wd,
-            sDays: sd,
-            bDays: bd,
-            growth: "புதிய நடவு",
-            nextW: plusDays(dt, wd),
-            nextS: plusDays(dt, sd),
-            nextB: plusDays(dt, bd),
-            wPend: false,
-            sPend: false,
-            bPend: false
-        });
-        this.reset();
-        resetDates();
-        save();
-        alert("புதிய நடவு சேமிக்கப்பட்டது! நாளை முதல் வேலை அலர்ட் வரும்.");
-    });
-
-    document.getElementById("formWater").addEventListener("submit", function(e) {
-        e.preventDefault();
-        var pid = parseInt(document.getElementById("wPlant").value, 10);
-        var dt = document.getElementById("wDate").value;
-        var mode = document.getElementById("wMode").value;
-        var note = document.getElementById("wNote").value;
-        var pName = "", cName = "";
-        for (var i = 0; i < db.plantings.length; i++) {
-            if (db.plantings[i].id === pid) {
-                cName = db.plantings[i].crop;
-                pName = cName + " (" + db.plantings[i].bed + ")";
-                db.plantings[i].nextW = plusDays(dt, db.plantings[i].wDays);
-                db.plantings[i].wPend = false;
-            }
-        }
-        db.waters.push({ id: Date.now(), date: dt, cropName: cName, crop: pName, mode: mode, note: note });
-        this.reset();
-        resetDates();
-        save();
-    });
-
-    document.getElementById("formSpray").addEventListener("submit", function(e) {
-        e.preventDefault();
-        var pid = parseInt(document.getElementById("sPlant").value, 10);
-        var dt = document.getElementById("sDate").value;
-        var name = document.getElementById("sName").value;
-        var growth = document.getElementById("sGrowth").value;
-        var note = document.getElementById("sNote").value;
-        var pName = "", cName = "";
-        for (var i = 0; i < db.plantings.length; i++) {
-            if (db.plantings[i].id === pid) {
-                cName = db.plantings[i].crop;
-                pName = cName + " (" + db.plantings[i].bed + ")";
-                db.plantings[i].growth = growth;
-                db.plantings[i].nextS = plusDays(dt, db.plantings[i].sDays);
-                db.plantings[i].sPend = false;
-            }
-        }
-        db.sprays.push({ id: Date.now(), date: dt, cropName: cName, crop: pName, name: name, growth: growth, note: note });
-        this.reset();
-        resetDates();
-        save();
-    });
-
-    document.getElementById("formBasal").addEventListener("submit", function(e) {
-        e.preventDefault();
-        var pid = parseInt(document.getElementById("bPlant").value, 10);
-        var dt = document.getElementById("bDate").value;
-        var name = document.getElementById("bName").value;
-        var level = document.getElementById("bLevel").value;
-        var note = document.getElementById("bNote").value;
-        var pName = "", cName = "";
-        for (var i = 0; i < db.plantings.length; i++) {
-            if (db.plantings[i].id === pid) {
-                cName = db.plantings[i].crop;
-                pName = cName + " (" + db.plantings[i].bed + ")";
-                db.plantings[i].nextB = plusDays(dt, db.plantings[i].bDays);
-                db.plantings[i].bPend = false;
-            }
-        }
-        db.basals.push({ id: Date.now(), date: dt, cropName: cName, crop: pName, name: name, level: level, note: note });
-        this.reset();
-        resetDates();
-        save();
-    });
-
-    document.getElementById("formWeed").addEventListener("submit", function(e) {
-        e.preventDefault();
-        var wdDt = document.getElementById("wdDate").value;
-        var nextDt = document.getElementById("wdNext").value;
-        if (!nextDt || nextDt <= wdDt) {
-            nextDt = plusDays(wdDt, 15);
-        }
-        db.weeds.push({
-            id: Date.now(),
-            crop: document.getElementById("wdCrop").value,
-            bed: document.getElementById("wdBed").value,
-            type: document.getElementById("wdType").value,
-            date: wdDt,
-            nextDate: nextDt,
-            pend: false
-        });
-        this.reset();
-        resetDates();
-        save();
-    });
-
-    document.getElementById("formHarv").addEventListener("submit", function(e) {
-        e.preventDefault();
-        db.harvests.push({
-            id: Date.now(),
-            crop: document.getElementById("hCrop").value,
-            qty: parseFloat(document.getElementById("hQty").value) || 0,
-            unit: document.getElementById("hUnit").value,
-            date: document.getElementById("hDate").value
-        });
-        this.reset();
-        resetDates();
-        save();
-    });
-
-    document.getElementById("formExp").addEventListener("submit", function(e) {
-        e.preventDefault();
-        db.expenses.push({
-            id: Date.now(),
-            crop: document.getElementById("eCrop").value,
-            type: document.getElementById("eType").value,
-            cat: document.getElementById("eCat").value,
-            amt: parseFloat(document.getElementById("eAmt").value) || 0,
-            date: document.getElementById("eDate").value,
-            note: document.getElementById("eNote").value
-        });
-        this.reset();
-        resetDates();
-        save();
-    });
-
-    // Dedicated Page 10: Tomorrow / Scheduled Work Note Form
-    document.getElementById("formWorkNote").addEventListener("submit", function(e) {
-        e.preventDefault();
-        var tDate = document.getElementById("nTargetDate").value;
-        var wType = document.getElementById("nWorkType").value || "வேலை";
-        var cBed = document.getElementById("nCropBed").value.trim();
-        var wTxt = document.getElementById("nWorkText").value.trim();
-        if (!tDate) return;
-        var fullWork = wTxt ? (wType + " - " + wTxt) : wType;
-        db.workNotes.push({
-            id: Date.now(),
-            targetDate: tDate,
-            workType: wType,
-            cropBed: cBed || "பொதுவானது",
-            workText: fullWork,
-            pend: false
-        });
-        document.getElementById("nCropBed").value = "";
-        document.getElementById("nWorkText").value = "";
-        save();
-        alert(tDate + " தேதிக்கான '" + fullWork + "' நோட்ஸ் சேமிக்கப்பட்டது! அந்தத் தேதியில் முதல் பேஜ் அலர்ட்ல வரும்.");
-    });
-
-    function getCropExpense(cropName) {
-        var total = 0;
-        for (var i = 0; i < db.expenses.length; i++) {
-            if (db.expenses[i].type === "செலவு" && (cropName === "ALL" || db.expenses[i].crop === cropName)) {
-                total += (db.expenses[i].amt || 0);
-            }
-        }
-        return total;
-    }
-
-    window.updateHarvBanner = function() {
-        var el = document.getElementById("hCrop");
-        if (!el) return;
-        var c = el.value;
-        var exp = getCropExpense(c);
-        var fh = getFirstHarvestInfo(c);
-        var fhText = fh.daysTaken !== null ? (fh.daysTaken + " நாட்கள் (" + fh.firstHarvDate + ")") : "இன்னும் பதிவு இல்லை";
-        document.getElementById("harvExpBanner").innerHTML =
-            "பயிர் (" + c + ") — மொத்தச் செலவு: <b>₹" + exp + "</b> | முதல் அறுவடை நாட்கள்: <b>" + fhText + "</b>";
-    };
-
-    function applyPlantAction(pid, kind, action, reasonText) {
-        for (var i = 0; i < db.plantings.length; i++) {
-            var p = db.plantings[i];
-            if (p.id === pid) {
-                var label = p.crop + " (" + p.bed + ")";
-                var workName = kind === "w" ? "தண்ணி பாசனம்" : kind === "s" ? "மருந்து தெளிப்பு" : "அடி உரம்";
-
-                if (action === "yes") {
-                    if (kind === "w") {
-                        db.waters.push({ id: Date.now(), date: today, cropName: p.crop, crop: label, mode: "மோட்டார்", note: "முடிந்தது" });
-                        p.nextW = plusDays(today, p.wDays);
-                        p.wPend = false;
-                    } else if (kind === "s") {
-                        db.sprays.push({ id: Date.now(), date: today, cropName: p.crop, crop: label, name: "தெளிப்பான்", growth: p.growth, note: "முடிந்தது" });
-                        p.nextS = plusDays(today, p.sDays);
-                        p.sPend = false;
-                    } else if (kind === "b") {
-                        db.basals.push({ id: Date.now(), date: today, cropName: p.crop, crop: label, name: "அடி உரம்", level: "மைல்டு (பச்சை)", note: "முடிந்தது" });
-                        p.nextB = plusDays(today, p.bDays);
-                        p.bPend = false;
-                    }
-                    db.taskLogs.push({ id: Date.now() + 1, date: today, work: workName, crop: label, status: "ஆம் (முடிந்தது)", reason: "-" });
-                } else if (action === "pend") {
-                    if (kind === "w") p.wPend = true;
-                    if (kind === "s") p.sPend = true;
-                    if (kind === "b") p.bPend = true;
-                    db.taskLogs.push({ id: Date.now() + 1, date: today, work: workName, crop: label, status: "நிலுவை (தள்ளிவைப்பு)", reason: reasonText || "காரணம் குறிப்பிடப்படவில்லை" });
-                } else if (action === "rej") {
-                    if (kind === "w") { p.nextW = plusDays(today, p.wDays); p.wPend = false; }
-                    if (kind === "s") { p.nextS = plusDays(today, p.sDays); p.sPend = false; }
-                    if (kind === "b") { p.nextB = plusDays(today, p.bDays); p.bPend = false; }
-                    db.taskLogs.push({ id: Date.now() + 1, date: today, work: workName, crop: label, status: "இல்லை (ரிஜெக்ட்)", reason: reasonText || "காரணம் குறிப்பிடப்படவில்லை" });
-                }
-            }
-        }
-        save();
-    }
-
-    function applyWeedAction(wid, action, reasonText) {
-        for (var i = 0; i < db.weeds.length; i++) {
-            var w = db.weeds[i];
-            if (w.id === wid) {
-                var lbl = (w.crop ? w.crop + " - " : "") + w.bed;
-                if (action === "yes") {
-                    w.date = today;
-                    w.nextDate = plusDays(today, 15);
-                    w.pend = false;
-                    db.taskLogs.push({ id: Date.now() + 1, date: today, work: w.type, crop: lbl, status: "ஆம் (முடிந்தது)", reason: "-" });
-                } else if (action === "pend") {
-                    w.pend = true;
-                    db.taskLogs.push({ id: Date.now() + 1, date: today, work: w.type, crop: lbl, status: "நிலுவை (தள்ளிவைப்பு)", reason: reasonText || "காரணம் குறிப்பிடப்படவில்லை" });
-                } else if (action === "rej") {
-                    w.nextDate = plusDays(today, 15);
-                    w.pend = false;
-                    db.taskLogs.push({ id: Date.now() + 1, date: today, work: w.type, crop: lbl, status: "இல்லை (ரிஜெக்ட்)", reason: reasonText || "காரணம் குறிப்பிடப்படவில்லை" });
-                }
-            }
-        }
-        save();
-    }
-
-    function applyNoteAction(nid, action, reasonText) {
-        for (var i = 0; i < db.workNotes.length; i++) {
-            var wn = db.workNotes[i];
-            if (wn.id === nid) {
-                if (action === "yes") {
-                    db.taskLogs.push({ id: Date.now() + 1, date: today, work: wn.workText, crop: wn.cropBed, status: "ஆம் (முடிந்தது)", reason: "-" });
-                    db.workNotes.splice(i, 1);
-                } else if (action === "pend") {
-                    wn.pend = true;
-                    wn.targetDate = tomorrow;
-                    db.taskLogs.push({ id: Date.now() + 1, date: today, work: wn.workText, crop: wn.cropBed, status: "நிலுவை (தள்ளிவைப்பு)", reason: reasonText || "காரணம் குறிப்பிடப்படவில்லை" });
-                } else if (action === "rej") {
-                    db.taskLogs.push({ id: Date.now() + 1, date: today, work: wn.workText, crop: wn.cropBed, status: "இல்லை (ரிஜெக்ட்)", reason: reasonText || "காரணம் குறிப்பிடப்படவில்லை" });
-                    db.workNotes.splice(i, 1);
-                }
-                break;
-            }
-        }
-        save();
-    }
-
-    window.handleTask = function(pid, kind, action) {
-        if (action === "yes") {
-            cancelReasonBar();
-            applyPlantAction(pid, kind, "yes", "");
-            return;
-        }
-        var actLabel = action === "pend" ? "நிலுவை / தள்ளிப்போடுதல்" : "இல்லை / ரிஜெக்ட்";
-        pendingReasonCtx = { type: "plant", pid: pid, kind: kind, action: action };
-        document.getElementById("reasonBarTitle").innerText = actLabel + " — ஏன் தள்ளிப்போடுகிறோம் / ரிஜெக்ட் செய்கிறோம்? (காரணம் எழுதவும்):";
-        document.getElementById("reasonInput").value = "";
-        document.getElementById("reasonBar").classList.add("active");
-        document.getElementById("reasonInput").focus();
-    };
-
-    window.handleWeedTask = function(wid, action) {
-        if (action === "yes") {
-            cancelReasonBar();
-            applyWeedAction(wid, "yes", "");
-            return;
-        }
-        var actLabel = action === "pend" ? "நிலுவை / தள்ளிப்போடுதல்" : "இல்லை / ரிஜெக்ட்";
-        pendingReasonCtx = { type: "weed", wid: wid, action: action };
-        document.getElementById("reasonBarTitle").innerText = actLabel + " — ஏன் தள்ளிப்போடுகிறோம் / ரிஜெக்ட் செய்கிறோம்? (காரணம் எழுதவும்):";
-        document.getElementById("reasonInput").value = "";
-        document.getElementById("reasonBar").classList.add("active");
-        document.getElementById("reasonInput").focus();
-    };
-
-    window.handleNoteTask = function(nid, action) {
-        if (action === "yes") {
-            cancelReasonBar();
-            applyNoteAction(nid, "yes", "");
-            return;
-        }
-        var actLabel = action === "pend" ? "நிலுவை / தள்ளிப்போடுதல்" : "இல்லை / ரிஜெக்ட்";
-        pendingReasonCtx = { type: "note", nid: nid, action: action };
-        document.getElementById("reasonBarTitle").innerText = actLabel + " — ஏன் தள்ளிப்போடுகிறோம் / ரிஜெக்ட் செய்கிறோம்? (காரணம் எழுதவும்):";
-        document.getElementById("reasonInput").value = "";
-        document.getElementById("reasonBar").classList.add("active");
-        document.getElementById("reasonInput").focus();
-    };
-
-    window.deleteWorkNote = function(nid) {
-        if (!confirm("இந்த வேலை நோட்ஸை நீக்கலாமா?")) return;
-        db.workNotes = db.workNotes.filter(function(item) { return item.id !== nid; });
-        save();
-    };
-
-    window.confirmReasonTask = function() {
-        if (!pendingReasonCtx) return;
-        var rTxt = document.getElementById("reasonInput").value.trim();
-        var ctx = pendingReasonCtx;
-        pendingReasonCtx = null;
-        document.getElementById("reasonBar").classList.remove("active");
-        if (ctx.type === "plant") {
-            applyPlantAction(ctx.pid, ctx.kind, ctx.action, rTxt);
-        } else if (ctx.type === "weed") {
-            applyWeedAction(ctx.wid, ctx.action, rTxt);
-        } else if (ctx.type === "note") {
-            applyNoteAction(ctx.nid, ctx.action, rTxt);
-        }
-    };
-
-    window.cancelReasonBar = function() {
-        pendingReasonCtx = null;
-        document.getElementById("reasonInput").value = "";
-        document.getElementById("reasonBar").classList.remove("active");
-    };
-
-    window.delRow = function(arrKey, id) {
-        if (!confirm("இந்தப் பதிவை நீக்கலாமா?")) return;
-        db[arrKey] = db[arrKey].filter(function(item) { return item.id !== id; });
-        save();
-    };
-
-    window.clearAll = function(arrKey) {
-        if (!confirm("இந்தப் பக்கத்தின் அனைத்துப் பதிவுகளையும் மொத்தமாக நீக்கலாமா?")) return;
-        db[arrKey] = [];
-        save();
-    };
-
-    function buildMiniButtons(fnCall) {
-        return '<div class="alert-actions">' +
-            '<button type="button" class="btn-mini-yes" onclick="' + fnCall + ',\'yes\')">ஆம்</button>' +
-            '<button type="button" class="btn-mini-pend" onclick="' + fnCall + ',\'pend\')">நிலுவை</button>' +
-            '<button type="button" class="btn-mini-rej" onclick="' + fnCall + ',\'rej\')">இல்லை</button>' +
-            '</div>';
-    }
-
-    function renderSmartAlerts() {
-        var html = "";
-        var sprayCount = {}, weedCount = {}, harvCount = {}, expCount = {};
-
-        for (var i = 0; i < db.sprays.length; i++) {
-            var c1 = db.sprays[i].cropName || db.sprays[i].crop;
-            sprayCount[c1] = (sprayCount[c1] || 0) + 1;
-        }
-        for (var j = 0; j < db.weeds.length; j++) {
-            var c2 = db.weeds[j].crop || db.weeds[j].bed;
-            weedCount[c2] = (weedCount[c2] || 0) + 1;
-        }
-        for (var h = 0; h < db.harvests.length; h++) {
-            var c3 = db.harvests[h].crop;
-            harvCount[c3] = (harvCount[c3] || 0) + (db.harvests[h].qty || 0);
-        }
-        for (var e = 0; e < db.expenses.length; e++) {
-            if (db.expenses[e].type === "செலவு") {
-                var c4 = db.expenses[e].crop;
-                expCount[c4] = (expCount[c4] || 0) + (db.expenses[e].amt || 0);
-            }
-        }
-
-        for (var k1 in sprayCount) {
-            if (sprayCount[k1] >= 2) {
-                html += '<div class="smart-alert smart-red">🔴 அதிக மருந்து எச்சரிக்கை: "' + k1 + '" பயிருக்கு அதிக முறை (' + sprayCount[k1] + ' முறை) மருந்து தெளிக்கப்பட்டுள்ளது!</div>';
-            }
-        }
-        for (var k2 in weedCount) {
-            if (weedCount[k2] >= 2) {
-                html += '<div class="smart-alert smart-red">🔴 அதிக களை வேலை எச்சரிக்கை: "' + k2 + '" அதிக முறை (' + weedCount[k2] + ' முறை) களை எடுக்கப்பட்டுள்ளது!</div>';
-            }
-        }
-        for (var k4 in expCount) {
-            if (expCount[k4] >= 500) {
-                html += '<div class="smart-alert smart-red">🔴 அதிக செலவு அலர்ட்: "' + k4 + '" பயிருக்கு இதுவரை ₹' + expCount[k4] + ' செலவாகியுள்ளது!</div>';
-            }
-        }
-        for (var k3 in harvCount) {
-            if (harvCount[k3] > 0) {
-                var fhInfo = getFirstHarvestInfo(k3);
-                var dayStr = fhInfo.daysTaken !== null ? (" — முதல் அறுவடை " + fhInfo.daysTaken + " நாள்ல வந்துச்சு!") : "";
-                html += '<div class="smart-alert smart-green">🟢 நல்ல மகசூல்: "' + k3 + '" பயிரில் மொத்தம் ' + harvCount[k3] + ' அறுவடை கிடைத்துள்ளது' + dayStr + '</div>';
-            }
-        }
-        document.getElementById("smartAlertsBox").innerHTML = html;
-    }
-
-    function renderWorkNotesList() {
-        var box = document.getElementById("workNotesList");
-        if (!box) return;
-        if (!db.workNotes.length) {
-            box.innerHTML = "<p style='font-size:12px; color:#444; margin-top:8px;'>இன்னும் தேதி வாரியான வேலை நோட்ஸ் எதுவும் சேர்க்கப்படவில்லை.</p>";
-            return;
-        }
-        var html = "";
-        for (var i = 0; i < db.workNotes.length; i++) {
-            var wn = db.workNotes[i];
-            var tag = wn.targetDate <= today ? '<span class="badge-done">இன்றைய அலர்ட்ல இருக்கு</span>' : '<span class="badge-pend">தேதி: ' + wn.targetDate + '</span>';
-            html += '<div class="note-item-card">' +
-                '<div><b>[' + wn.targetDate + ']</b> ' + tag + '<br><b>' + wn.cropBed + ':</b> ' + wn.workText + '</div>' +
-                '<button type="button" class="btn-del" onclick="deleteWorkNote(' + wn.id + ')">X</button>' +
-                '</div>';
-        }
-        box.innerHTML = html;
-    }
-
-    function refreshAll() {
-        today = getLocalDateStr(0);
-        tomorrow = getLocalDateStr(1);
-
-        document.getElementById("lblToday").innerText = today;
-        fillSelect("pCrop", db.opts.crops, false);
-        fillSelect("wdCrop", db.opts.crops, false);
-        fillSelect("hCrop", db.opts.crops, false);
-        fillSelect("eCrop", db.opts.crops, false);
-        fillSelect("filterCropBox", db.opts.crops, true);
-
-        fillSelect("pBed", db.opts.beds, false);
-        fillSelect("wdBed", db.opts.beds, false);
-        fillSelect("wMode", db.opts.modes, false);
-        fillSelect("sName", db.opts.sprays, false);
-        fillSelect("bName", db.opts.basals, false);
-        fillSelect("wdType", db.opts.weeds, false);
-        fillSelect("nWorkType", db.opts.noteWorks, false);
-        fillPlantSelects();
-        renderSmartAlerts();
-        updateHarvBanner();
-        renderWorkNotesList();
-
-        var tHtml = "";
-        var mHtml = "";
-
-        for (var i = 0; i < db.plantings.length; i++) {
-            var p = db.plantings[i];
-            if (p.closed) continue;
-
-            if (p.nextW <= today) {
-                var isP1 = p.wPend || p.nextW < today;
-                tHtml += '<div class="alert-card' + (isP1 ? ' pending-card' : '') + '"><div><b>தண்ணி:</b> ' + p.crop + ' (' + p.bed + ')' + (isP1 ? ' <b style="color:#e65100;">[நிலுவை]</b>' : '') + '</div>' + buildMiniButtons("handleTask(" + p.id + ",'w'") + '</div>';
-            } else if (p.nextW === tomorrow) {
-                mHtml += '<div class="alert-card tmr"><div><b>நாளை தண்ணி:</b> ' + p.crop + ' (' + p.bed + ')</div></div>';
-            }
-
-            if (p.nextS <= today) {
-                var isP2 = p.sPend || p.nextS < today;
-                tHtml += '<div class="alert-card' + (isP2 ? ' pending-card' : '') + '"><div><b>மருந்து:</b> ' + p.crop + ' (' + p.bed + ')' + (isP2 ? ' <b style="color:#e65100;">[நிலுவை]</b>' : '') + '</div>' + buildMiniButtons("handleTask(" + p.id + ",'s'") + '</div>';
-            } else if (p.nextS === tomorrow) {
-                mHtml += '<div class="alert-card tmr"><div><b>நாளை மருந்து:</b> ' + p.crop + ' (' + p.bed + ')</div></div>';
-            }
-
-            if (p.nextB <= today) {
-                var isP3 = p.bPend || p.nextB < today;
-                tHtml += '<div class="alert-card' + (isP3 ? ' pending-card' : '') + '"><div><b>அடி உரம்:</b> ' + p.crop + ' (' + p.bed + ')' + (isP3 ? ' <b style="color:#e65100;">[நிலுவை]</b>' : '') + '</div>' + buildMiniButtons("handleTask(" + p.id + ",'b'") + '</div>';
-            } else if (p.nextB === tomorrow) {
-                mHtml += '<div class="alert-card tmr"><div><b>நாளை அடி உரம்:</b> ' + p.crop + ' (' + p.bed + ')</div></div>';
-            }
-        }
-
-        for (var j = 0; j < db.weeds.length; j++) {
-            var w = db.weeds[j];
-            if (w.nextDate <= today) {
-                var isPW = w.pend || w.nextDate < today;
-                tHtml += '<div class="alert-card' + (isPW ? ' pending-card' : '') + '"><div><b>' + w.type + ':</b> ' + (w.crop ? w.crop + ' - ' : '') + w.bed + (isPW ? ' <b style="color:#e65100;">[நிலுவை]</b>' : '') + '</div>' + buildMiniButtons("handleWeedTask(" + w.id) + '</div>';
-            } else if (w.nextDate === tomorrow) {
-                mHtml += '<div class="alert-card tmr"><div><b>நாளை ' + w.type + ':</b> ' + w.bed + '</div></div>';
-            }
-        }
-
-        for (var n = 0; n < db.workNotes.length; n++) {
-            var wn = db.workNotes[n];
-            if (wn.targetDate <= today) {
-                tHtml += '<div class="alert-card' + (wn.pend ? ' pending-card' : '') + '"><div><b>📌 நாளை குறிப்பு வேலை (' + wn.cropBed + '):</b> ' + wn.workText + (wn.pend ? ' <b style="color:#e65100;">[நிலுவை]</b>' : '') + '</div>' + buildMiniButtons("handleNoteTask(" + wn.id) + '</div>';
-            } else if (wn.targetDate === tomorrow) {
-                mHtml += '<div class="alert-card tmr"><div><b>📌 நாளை குறிப்பு (' + wn.cropBed + '):</b> ' + wn.workText + '</div></div>';
-            }
-        }
-
-        document.getElementById("todayBox").innerHTML = tHtml || "<p style='color:#1b5e20; font-weight:bold; font-size:13px;'>இன்றைய வேலைகள் அனைத்தும் முடிந்துவிட்டன!</p>";
-        document.getElementById("tomorrowBox").innerHTML = mHtml || "<p style='font-size:13px;'>நாளைக்கு திட்டமிடப்பட்ட வேலைகள் இல்லை.</p>";
-
-        var tlRows = "";
-        for (var t = db.taskLogs.length - 1; t >= 0; t--) {
-            var lg = db.taskLogs[t];
-            var badge = lg.status.indexOf("ஆம்") > -1
-                ? '<span class="badge-done">' + lg.status + '</span>'
-                : (lg.status.indexOf("நிலுவை") > -1 ? '<span class="badge-pend">' + lg.status + '</span>' : '<span class="badge-rej">' + lg.status + '</span>');
-            tlRows += '<tr><td>' + lg.date + '</td><td>' + lg.work + '</td><td>' + lg.crop + '</td><td>' + badge + '</td><td>' + (lg.reason || "-") + '</td><td><button type="button" class="btn-del" onclick="delRow(\'taskLogs\',' + lg.id + ')">X</button></td></tr>';
-        }
-        document.getElementById("tblTaskLog").innerHTML = tlRows;
-
-        var pRows = "";
-        for (var k = 0; k < db.plantings.length; k++) {
-            var pl = db.plantings[k];
-            var endDt = pl.closed ? pl.closeDate : "-";
-            var totalDays = pl.closed ? (daysBetween(pl.date, pl.closeDate) + " நாள்") : (daysBetween(pl.date, today) + " நாள் (நடப்பில்)");
-            var stBadge = pl.closed ? '<span class="badge-closed">க்ளோஸ் ஆனது</span>' : '<span class="badge-done">' + pl.growth + '</span>';
-            var actCell = pl.closed
-                ? '<button type="button" class="btn-reopen-crop" onclick="reopenCrop(' + pl.id + ')">மீண்டும் திற</button>'
-                : '<input type="date" id="closeDt_' + pl.id + '" value="' + today + '" style="padding:3px; font-size:11px; width:115px;"><br><button type="button" class="btn-close-crop" onclick="closeCrop(' + pl.id + ')">க்ளோஸ் செய்</button>';
-
-            pRows += '<tr><td>' + pl.crop + '</td><td>' + pl.bed + '</td><td>' + pl.date + '</td><td><b>' + endDt + '</b></td><td><b>' + totalDays + '</b></td><td>' + stBadge + '</td><td>' + actCell + '</td><td><button type="button" class="btn-del" onclick="delRow(\'plantings\',' + pl.id + ')">X</button></td></tr>';
-        }
-        document.getElementById("tblPlant").innerHTML = pRows;
-
-        var wRows = "";
-        for (var a = db.waters.length - 1; a >= 0; a--) {
-            var wt = db.waters[a];
-            wRows += '<tr><td>' + wt.date + '</td><td>' + wt.crop + '</td><td>' + wt.mode + '</td><td>' + wt.note + '</td><td><button type="button" class="btn-del" onclick="delRow(\'waters\',' + wt.id + ')">X</button></td></tr>';
-        }
-        document.getElementById("tblWater").innerHTML = wRows;
-
-        var sRows = "";
-        for (var b = db.sprays.length - 1; b >= 0; b--) {
-            var sp = db.sprays[b];
-            sRows += '<tr><td>' + sp.date + '</td><td>' + sp.crop + '</td><td>' + sp.name + '</td><td>' + (sp.growth || "-") + '</td><td>' + sp.note + '</td><td><button type="button" class="btn-del" onclick="delRow(\'sprays\',' + sp.id + ')">X</button></td></tr>';
-        }
-        document.getElementById("tblSpray").innerHTML = sRows;
-
-        var bRows = "";
-        for (var c = db.basals.length - 1; c >= 0; c--) {
-            var bs = db.basals[c];
-            bRows += '<tr><td>' + bs.date + '</td><td>' + bs.crop + '</td><td>' + bs.name + '</td><td>' + (bs.level || "-") + '</td><td>' + bs.note + '</td><td><button type="button" class="btn-del" onclick="delRow(\'basals\',' + bs.id + ')">X</button></td></tr>';
-        }
-        document.getElementById("tblBasal").innerHTML = bRows;
-
-        var wdRows = "";
-        for (var d = db.weeds.length - 1; d >= 0; d--) {
-            var wd = db.weeds[d];
-            wdRows += '<tr><td>' + wd.date + '</td><td>' + (wd.crop || "-") + '</td><td>' + wd.bed + '</td><td>' + wd.type + '</td><td>' + wd.nextDate + '</td><td><button type="button" class="btn-del" onclick="delRow(\'weeds\',' + wd.id + ')">X</button></td></tr>';
-        }
-        document.getElementById("tblWeed").innerHTML = wdRows;
-
-        var hRows = "";
-        for (var f = db.harvests.length - 1; f >= 0; f--) {
-            var hv = db.harvests[f];
-            var cropTotExp = getCropExpense(hv.crop);
-            var pDate = getEarliestPlantDate(hv.crop);
-            var daysText = pDate ? (daysBetween(pDate, hv.date) + " நாள்") : "நடவு இல்லை";
-            hRows += '<tr><td>' + hv.date + '</td><td>' + hv.crop + '</td><td>' + hv.qty + '</td><td>' + hv.unit + '</td><td><b>' + daysText + '</b></td><td><b>₹' + cropTotExp + '</b></td><td><button type="button" class="btn-del" onclick="delRow(\'harvests\',' + hv.id + ')">X</button></td></tr>';
-        }
-        document.getElementById("tblHarv").innerHTML = hRows;
-
-        var eRows = "";
-        for (var g = db.expenses.length - 1; g >= 0; g--) {
-            var ex = db.expenses[g];
-            eRows += '<tr><td>' + ex.date + '</td><td>' + ex.crop + '</td><td>' + ex.type + '</td><td>' + ex.cat + '</td><td><b>₹' + ex.amt + '</b></td><td>' + ex.note + '</td><td><button type="button" class="btn-del" onclick="delRow(\'expenses\',' + ex.id + ')">X</button></td></tr>';
-        }
-        document.getElementById("tblExp").innerHTML = eRows;
-    }
-
-    // 9. Side-by-Side 2-Column 3D Buttons
-    window.renderColorBoxes = function() {
-        var sel = document.getElementById("filterCropBox").value || "ALL";
-        var isAll = (sel === "ALL");
-        var scopeLbl = isAll ? "ஓவர் ஆல்" : sel;
-
-        var plantActiveCnt = 0;
-        for (var pIdx = 0; pIdx < db.plantings.length; pIdx++) {
-            if ((isAll || db.plantings[pIdx].crop === sel) && !db.plantings[pIdx].closed) {
-                plantActiveCnt++;
-            }
-        }
-
-        var harvTrips = 0, harvKg = 0, harvKattu = 0;
-        for (var i = 0; i < db.harvests.length; i++) {
-            if (isAll || db.harvests[i].crop === sel) {
-                harvTrips++;
-                var q = db.harvests[i].qty || 0;
-                if (db.harvests[i].unit === "கட்டு") harvKattu += q;
-                else harvKg += q;
-            }
-        }
-        var harvQtyText = (harvKg + " kg") + (harvKattu > 0 ? (" / " + harvKattu + " கட்டு") : "");
-
-        var fh = getFirstHarvestInfo(sel);
-        var harvDaysVal = fh.daysTaken !== null ? (fh.daysTaken + " நாட்கள்") : "பதிவில்லை";
-        var harvDaysSub = fh.firstHarvDate ? ("முதல்: " + fh.firstHarvDate) : "அறுவடை தேதி இல்லை";
-
-        var dur = getCropDurationInfo(sel);
-        var durVal = dur.days !== null ? (dur.days + " நாட்கள்") : "பதிவில்லை";
-        var durSub = dur.closeDate ? ("க்ளோஸ்: " + dur.closeDate) : dur.status;
-
-        var sprayCnt = 0;
-        for (var s = 0; s < db.sprays.length; s++) {
-            var sc = db.sprays[s].cropName || db.sprays[s].crop;
-            if (isAll || sc === sel) sprayCnt++;
-        }
-
-        var basalCnt = 0;
-        for (var b = 0; b < db.basals.length; b++) {
-            var bc = db.basals[b].cropName || db.basals[b].crop;
-            if (isAll || bc === sel) basalCnt++;
-        }
-
-        var weedCnt = 0;
-        for (var w = 0; w < db.weeds.length; w++) {
-            if (isAll || db.weeds[w].crop === sel) weedCnt++;
-        }
-
-        var waterCnt = 0;
-        for (var wt = 0; wt < db.waters.length; wt++) {
-            var wc = db.waters[wt].cropName || db.waters[wt].crop;
-            if (isAll || wc === sel) waterCnt++;
-        }
-
-        var totExp = 0, totInc = 0, expByCat = {};
-        for (var e = 0; e < db.expenses.length; e++) {
-            var ex = db.expenses[e];
-            if (isAll || ex.crop === sel) {
-                if (ex.type === "செலவு") {
-                    totExp += (ex.amt || 0);
-                    expByCat[ex.cat] = (expByCat[ex.cat] || 0) + (ex.amt || 0);
-                } else {
-                    totInc += (ex.amt || 0);
-                }
-            }
-        }
-
-        var netProfit = totInc - totExp;
-        var profitColor = netProfit >= 0 ? "bg-profit" : "bg-loss";
-        var profitLabel = netProfit >= 0 ? "நிகர லாபம்" : "நிகர இழப்பு";
-
-        var topExpCat = "இல்லை", topExpVal = 0;
-        for (var k in expByCat) {
-            if (expByCat[k] > topExpVal) {
-                topExpVal = expByCat[k];
-                topExpCat = k;
-            }
-        }
-
-        var growthTxt = "புதிய நடவு";
-        for (var p = 0; p < db.plantings.length; p++) {
-            if (isAll || db.plantings[p].crop === sel) growthTxt = db.plantings[p].closed ? "க்ளோஸ் ஆனது" : db.plantings[p].growth;
-        }
-
-        var harvColor = (harvTrips > 0 || harvKg > 0 || harvKattu > 0) ? "bg-green" : "bg-yellow";
-        var sprayColor = sprayCnt >= 3 ? "bg-red" : (sprayCnt >= 1 ? "bg-yellow" : "bg-green");
-        var weedColor = weedCnt >= 3 ? "bg-red" : (weedCnt >= 1 ? "bg-yellow" : "bg-green");
-        var basalColor = basalCnt >= 3 ? "bg-yellow" : "bg-green";
-        var expColor = totExp >= 500 ? "bg-red" : (totExp > 0 ? "bg-yellow" : "bg-green");
-        var growthColor = growthTxt.indexOf("சிவப்பு") > -1 ? "bg-red" : (growthTxt.indexOf("மஞ்சள்") > -1 ? "bg-yellow" : "bg-green");
-
-        var cardsHtml = '' +
-            '<div class="stat-box bg-blue"><div class="s-title">🌱 புதிய நடவு (' + scopeLbl + ')</div><div class="s-val">' + plantActiveCnt + ' நடவு</div><div class="s-sub">நடப்பில் உள்ள நடவு</div></div>' +
-            '<div class="stat-box ' + harvColor + '"><div class="s-title">🌾 அறுவடை (' + scopeLbl + ')</div><div class="s-val">' + harvTrips + ' வாட்டி | ' + harvQtyText + '</div><div class="s-sub">அறுவடை எண்ணிக்கை & அளவு</div></div>' +
-            '<div class="stat-box ' + profitColor + '"><div class="s-title">💰 வரவு & ' + profitLabel + '</div><div class="s-val">₹' + netProfit + '</div><div class="s-sub">வரவு: ₹' + totInc + ' | செலவு: ₹' + totExp + '</div></div>' +
-            '<div class="stat-box bg-teal"><div class="s-title">⏱️ முதல் அறுவடை</div><div class="s-val">' + harvDaysVal + '</div><div class="s-sub">' + harvDaysSub + '</div></div>' +
-            '<div class="stat-box bg-brown"><div class="s-title">📅 பயிர் மொத்தக் காலம்</div><div class="s-val">' + durVal + '</div><div class="s-sub">' + durSub + '</div></div>' +
-            '<div class="stat-box ' + growthColor + '"><div class="s-title">🌿 வளர்ச்சி நிலை</div><div class="s-val">' + growthTxt + '</div><div class="s-sub">தற்போதைய நிலை</div></div>' +
-            '<div class="stat-box ' + sprayColor + '"><div class="s-title">🧪 மருந்து அடித்தது</div><div class="s-val">' + sprayCnt + ' வாட்டி</div><div class="s-sub">' + (sprayCnt >= 3 ? "அதிக மருந்து (Red)" : "மருந்து எண்ணிக்கை") + '</div></div>' +
-            '<div class="stat-box bg-blue"><div class="s-title">💧 தண்ணி வச்சது</div><div class="s-val">' + waterCnt + ' வாட்டி</div><div class="s-sub">பாசன எண்ணிக்கை</div></div>' +
-            '<div class="stat-box ' + weedColor + '"><div class="s-title">🌾 களை & பாத்தி</div><div class="s-val">' + weedCnt + ' வாட்டி</div><div class="s-sub">' + (weedCnt >= 3 ? "அதிக களை (Red)" : "களை/பாத்தி எண்ணிக்கை") + '</div></div>' +
-            '<div class="stat-box ' + basalColor + '"><div class="s-title">💩 அடி உரம் போட்டது</div><div class="s-val">' + basalCnt + ' வாட்டி</div><div class="s-sub">அடி உரம் எண்ணிக்கை</div></div>' +
-            '<div class="stat-box bg-purple"><div class="s-title">📊 அதிக செலவுப் பிரிவு</div><div class="s-val">' + topExpCat + '</div><div class="s-sub">₹' + topExpVal + '</div></div>';
-
-        document.getElementById("colorBoxesGrid").innerHTML = cardsHtml;
-    };
-
-    window.dlCSV = function(key, label) {
-        var arr = db[key];
-        if (!arr || !arr.length) {
-            alert("டவுன்லோட் செய்ய டேட்டா இல்லை!");
-            return;
-        }
-        var keys = Object.keys(arr[0]);
-        var csv = "\uFEFF" + keys.join(",") + "\n";
-        for (var i = 0; i < arr.length; i++) {
-            var line = keys.map(function(k) { return '"' + String(arr[i][k] || "").replace(/"/g, '""') + '"'; }).join(",");
-            csv += line + "\n";
-        }
-        var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "SK_Greens_" + label + "_" + today + ".csv";
-        a.click();
-    };
-
-    function resetDates() {
-        today = getLocalDateStr(0);
-        tomorrow = getLocalDateStr(1);
-        var ids = ["pDate", "wDate", "sDate", "bDate", "wdDate", "hDate", "eDate"];
-        for (var i = 0; i < ids.length; i++) {
-            var el = document.getElementById(ids[i]);
-            if (el) el.value = today;
-        }
-        var wn = document.getElementById("wdNext");
-        if (wn) wn.value = plusDays(today, 15);
-        var nt = document.getElementById("nTargetDate");
-        if (nt) nt.value = tomorrow;
-    }
-
-    resetDates();
-    refreshAll();
-    renderColorBoxes();
-    updateNetworkUI(null, null);
-
-    document.addEventListener("visibilitychange", function() {
-        if (!document.hidden) {
-            var newToday = getLocalDateStr(0);
-            if (newToday !== today) {
-                resetDates();
-                refreshAll();
-                renderColorBoxes();
-            }
-        }
-    });
-})();
-</script>
-
-<!-- Firebase Firestore Offline + Auto-Sync Integration (sk-greens-farm) -->
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-        getFirestore,
-        doc,
-        setDoc,
-        getDoc,
-        onSnapshot,
-        enableNetwork,
-        disableNetwork
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyClvLIM2_NIt18Z9bzaDWxC0_ihj7wZb3w",
-        authDomain: "sk-greens-farm.firebaseapp.com",
-        projectId: "sk-greens-farm",
-        storageBucket: "sk-greens-farm.firebasestorage.app",
-        messagingSenderId: "988868404248",
-        appId: "1:980868404248:web:12816fef64b21d25d11f6d",
-        measurementId: "G-FN33F5SMLC"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const firestoreDb = getFirestore(app);
-    const farmDocRef = doc(firestoreDb, "farm_records", "sk_greens_main");
 
     function getLocalSnapshot() {
-        try {
-            return JSON.parse(localStorage.getItem("skGreensFarmFinalV11")) || null;
-        } catch (e) {
-            return null;
-        }
+      return JSON.parse(JSON.stringify(state));
     }
 
-    window.pushDbToFirestore = async function() {
-        const current = getLocalSnapshot();
-        if (!current) return;
-        if (!navigator.onLine) {
-            if (typeof window.markCloudOfflineOrError === "function") window.markCloudOfflineOrError();
-            return;
-        }
-        try {
-            if (typeof window.markCloudSyncing === "function") window.markCloudSyncing();
-            await setDoc(farmDocRef, {
-                payload: JSON.stringify(current),
-                updatedAt: current.updatedAt || Date.now()
-            }, { merge: true });
-            if (typeof window.markCloudSynced === "function") window.markCloudSynced();
-        } catch (err) {
-            if (typeof window.markCloudOfflineOrError === "function") window.markCloudOfflineOrError();
-        }
-    };
+    function saveState() {
+      state.updatedAt = Date.now();
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+      renderAll();
+      if (navigator.onLine) {
+        updateSyncStatus("Local சேமிக்கப்பட்டது");
+      } else {
+        updateSyncStatus("Offline சேமிக்கப்பட்டது");
+      }
+    }
 
-    window.pullDbFromFirestore = async function() {
-        if (!navigator.onLine) return;
-        try {
-            const snap = await getDoc(farmDocRef);
-            if (snap.exists()) {
-                const raw = snap.data();
-                const parsed = raw.payload ? JSON.parse(raw.payload) : raw;
-                if (typeof window.applyCloudDb === "function") window.applyCloudDb(parsed);
-            }
-        } catch (err) {
-            if (typeof window.markCloudOfflineOrError === "function") window.markCloudOfflineOrError();
-        }
-    };
+    function updateSyncStatus(msg) {
+      const el = document.getElementById("syncStatusText");
+      if (el) el.textContent = msg;
+    }
 
-    onSnapshot(farmDocRef, (snap) => {
-        if (!snap.exists()) {
-            const localNow = getLocalSnapshot();
-            if (localNow && navigator.onLine) {
-                window.pushDbToFirestore();
-            }
-            return;
+    function updateOnlineBadge() {
+      const online = navigator.onLine;
+      const dot = document.getElementById("onlineDot");
+      const txt = document.getElementById("onlineText");
+      if (dot) dot.classList.toggle("offline", !online);
+      if (txt) txt.textContent = online ? "Online" : "Offline";
+    }
+
+    function syncNow() {
+      updateOnlineBadge();
+      saveState();
+      updateSyncStatus(navigator.onLine ? "Synced (" + LOCAL_KEY + ")" : "Offline Mode");
+    }
+
+    function printCurrentSection(sectionId) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active-print-panel"));
+      const target = document.getElementById(sectionId);
+      if (target) target.classList.add("active-print-panel");
+      window.print();
+    }
+
+    function switchTab(tabId) {
+      currentActiveTab = tabId;
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.add("hidden");
+        p.classList.remove("active-print-panel");
+      });
+      const activePanel = document.getElementById(tabId);
+      if (activePanel) {
+        activePanel.classList.remove("hidden");
+        activePanel.classList.add("active-print-panel");
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      renderAll();
+    }
+
+    function populateSelect(selectId, items, includeAllOption = false) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const currentVal = sel.value;
+      let html = "";
+      if (includeAllOption) {
+        html += `<option value="ALL">ஓவர் ஆல் (எல்லாப் பயிர்களும்)</option>`;
+      }
+      items.forEach(item => {
+        const escaped = escapeHTML(item);
+        html += `<option value="${escaped}">${escaped}</option>`;
+      });
+      sel.innerHTML = html;
+      if (currentVal && Array.from(sel.options).some(o => o.value === currentVal)) {
+        sel.value = currentVal;
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function addCustomCrop() {
+      const name = prompt("புதிய பயிர் பெயரை உள்ளிடவும்:");
+      if (!name || !name.trim()) return;
+      const trimmed = name.trim();
+      if (!state.crops.includes(trimmed)) state.crops.push(trimmed);
+      saveState();
+      ["plantCropSelect", "harvestCropSelect", "finCropSelect"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = trimmed;
+      });
+    }
+
+    function addCustomBed() {
+      const name = prompt("புதிய பாத்தி / குரோ பேக் பெயரை உள்ளிடவும்:");
+      if (!name || !name.trim()) return;
+      const trimmed = name.trim();
+      if (!state.beds.includes(trimmed)) state.beds.push(trimmed);
+      saveState();
+      const el = document.getElementById("plantBedSelect");
+      if (el) el.value = trimmed;
+    }
+
+    function addCustomTarget(targetSelectId) {
+      const name = prompt("புதிய பயிர் / பாத்தி பெயரை உள்ளிடவும்:");
+      if (!name || !name.trim()) return;
+      const trimmed = name.trim();
+      if (!state.beds.includes(trimmed)) state.beds.push(trimmed);
+      saveState();
+      const el = document.getElementById(targetSelectId);
+      if (el) el.value = trimmed;
+    }
+
+    function addCustomSprayName() {
+      const name = prompt("புதிய மருந்து பெயரை உள்ளிடவும்:");
+      if (!name || !name.trim()) return;
+      const trimmed = name.trim();
+      if (!state.sprayNames.includes(trimmed)) state.sprayNames.push(trimmed);
+      saveState();
+      const el = document.getElementById("sprayNameSelect");
+      if (el) el.value = trimmed;
+    }
+
+    function addCustomBasalName() {
+      const name = prompt("புதிய அடி உரம் பெயரை உள்ளிடவும்:");
+      if (!name || !name.trim()) return;
+      const trimmed = name.trim();
+      if (!state.basalNames.includes(trimmed)) state.basalNames.push(trimmed);
+      saveState();
+      const el = document.getElementById("basalNameSelect");
+      if (el) el.value = trimmed;
+    }
+
+    function addCustomWeedWork() {
+      const name = prompt("புதிய களை / பாத்தி வேலை வகையை உள்ளிடவும்:");
+      if (!name || !name.trim()) return;
+      const trimmed = name.trim();
+      if (!state.weedWorks.includes(trimmed)) state.weedWorks.push(trimmed);
+      saveState();
+      const el = document.getElementById("weedWorkSelect");
+      if (el) el.value = trimmed;
+    }
+
+    function addCustomCategory() {
+      const name = prompt("புதிய செலவு / வரவு பிரிவை உள்ளிடவும்:");
+      if (!name || !name.trim()) return;
+      const trimmed = name.trim();
+      if (!state.finCategories.includes(trimmed)) state.finCategories.push(trimmed);
+      saveState();
+      const el = document.getElementById("finCategorySelect");
+      if (el) el.value = trimmed;
+    }
+
+    function addCustomNoteWorkType() {
+      const name = prompt("புதிய வேலை வகையை உள்ளிடவும்:");
+      if (!name || !name.trim()) return;
+      const trimmed = name.trim();
+      if (!state.noteWorkTypes.includes(trimmed)) state.noteWorkTypes.push(trimmed);
+      saveState();
+      const el = document.getElementById("noteWorkTypeSelect");
+      if (el) el.value = trimmed;
+    }
+
+    /* 2. நடவு & க்ளோஸ் */
+    function addPlanting(e) {
+      e.preventDefault();
+      const crop = document.getElementById("plantCropSelect").value;
+      const bed = document.getElementById("plantBedSelect").value;
+      const date = document.getElementById("plantDateInput").value;
+      const waterDays = parseInt(document.getElementById("plantWaterDays").value, 10) || 0;
+      const waterDate = document.getElementById("plantWaterDate").value || "";
+      const sprayDays = parseInt(document.getElementById("plantSprayDays").value, 10) || 0;
+      const sprayDate = document.getElementById("plantSprayDate").value || "";
+      const basalDays = parseInt(document.getElementById("plantBasalDays").value, 10) || 0;
+      const basalDate = document.getElementById("plantBasalDate").value || "";
+      const note = document.getElementById("plantNoteInput").value.trim();
+
+      state.plantings.push({
+        id: "pl_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        crop,
+        bed,
+        date,
+        waterDays,
+        waterDate,
+        sprayDays,
+        sprayDate,
+        basalDays,
+        basalDate,
+        note,
+        closed: false
+      });
+
+      document.getElementById("plantingForm").reset();
+      document.getElementById("plantDateInput").value = getTodayISO();
+      saveState();
+    }
+
+    function toggleClosePlanting(id) {
+      const item = state.plantings.find(p => p.id === id);
+      if (!item) return;
+      item.closed = !item.closed;
+      saveState();
+    }
+
+    /* 3. தண்ணி */
+    function addWaterLog(e) {
+      e.preventDefault();
+      const target = document.getElementById("waterTargetSelect").value;
+      const date = document.getElementById("waterDateInput").value;
+      const nextDays = document.getElementById("waterNextDaysInput").value;
+      const explicitNextDate = document.getElementById("waterNextDateInput").value;
+      const nextDate = resolveNextDate(date, nextDays, explicitNextDate);
+      const note = document.getElementById("waterNoteInput").value.trim();
+
+      state.waterLogs.push({
+        id: "wt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        target,
+        date,
+        nextDate,
+        note
+      });
+
+      document.getElementById("waterForm").reset();
+      document.getElementById("waterDateInput").value = getTodayISO();
+      saveState();
+    }
+
+    function deleteWaterLog(id) {
+      state.waterLogs = state.waterLogs.filter(x => x.id !== id);
+      saveState();
+    }
+
+    /* 4. மருந்து + அதிக மருந்து கண்காணிப்பு */
+    function addSprayLog(e) {
+      e.preventDefault();
+      const target = document.getElementById("sprayTargetSelect").value;
+      const sprayName = document.getElementById("sprayNameSelect").value;
+      const growth = document.getElementById("sprayGrowthSelect").value;
+      const date = document.getElementById("sprayDateInput").value;
+      const nextDays = document.getElementById("sprayNextDaysInput").value;
+      const explicitNextDate = document.getElementById("sprayNextDateInput").value;
+      const nextDate = resolveNextDate(date, nextDays, explicitNextDate);
+      const note = document.getElementById("sprayNoteInput").value.trim();
+
+      state.sprayLogs.push({
+        id: "sp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        target,
+        sprayName,
+        growth,
+        date,
+        nextDate,
+        note
+      });
+
+      recalculateOverSprayHistory();
+      document.getElementById("sprayForm").reset();
+      document.getElementById("sprayDateInput").value = getTodayISO();
+      saveState();
+    }
+
+    function deleteSprayLog(id) {
+      state.sprayLogs = state.sprayLogs.filter(x => x.id !== id);
+      recalculateOverSprayHistory();
+      saveState();
+    }
+
+    function recalculateOverSprayHistory() {
+      const grouped = {};
+      state.sprayLogs.forEach(log => {
+        const key = `${log.target}__${log.date}`;
+        if (!grouped[key]) {
+          grouped[key] = {
+            id: `overspray_${log.target}_${log.date}`,
+            target: log.target,
+            date: log.date,
+            count: 0,
+            names: []
+          };
         }
+        grouped[key].count += 1;
+        if (log.sprayName && !grouped[key].names.includes(log.sprayName)) {
+          grouped[key].names.push(log.sprayName);
+        }
+      });
+
+      state.overSprayHistory = Object.values(grouped)
+        .filter(g => g.count >= 2)
+        .sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    function dismissOverSprayAlert(alertId) {
+      if (!state.dismissedOverSprayIds.includes(alertId)) {
+        state.dismissedOverSprayIds.push(alertId);
+      }
+      saveState();
+    }
+
+    /* 5. அடி உரம் */
+    function addBasalLog(e) {
+      e.preventDefault();
+      const target = document.getElementById("basalTargetSelect").value;
+      const basalName = document.getElementById("basalNameSelect").value;
+      const level = document.getElementById("basalLevelInput").value.trim();
+      const date = document.getElementById("basalDateInput").value;
+      const nextDays = document.getElementById("basalNextDaysInput").value;
+      const explicitNextDate = document.getElementById("basalNextDateInput").value;
+      const nextDate = resolveNextDate(date, nextDays, explicitNextDate);
+      const note = document.getElementById("basalNoteInput").value.trim();
+
+      state.basalLogs.push({
+        id: "bs_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        target,
+        basalName,
+        level,
+        date,
+        nextDate,
+        note
+      });
+
+      document.getElementById("basalForm").reset();
+      document.getElementById("basalDateInput").value = getTodayISO();
+      saveState();
+    }
+
+    function deleteBasalLog(id) {
+      state.basalLogs = state.basalLogs.filter(x => x.id !== id);
+      saveState();
+    }
+
+    /* 6. களை & பாத்தி */
+    function addWeedLog(e) {
+      e.preventDefault();
+      const target = document.getElementById("weedBedSelect").value;
+      const workType = document.getElementById("weedWorkSelect").value;
+      const date = document.getElementById("weedDateInput").value;
+      const nextDays = document.getElementById("weedNextDaysInput").value;
+      const explicitNextDate = document.getElementById("weedNextDateInput").value;
+      const nextDate = resolveNextDate(date, nextDays, explicitNextDate);
+      const note = document.getElementById("weedNoteInput").value.trim();
+
+      state.weedLogs.push({
+        id: "wd_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        target,
+        workType,
+        date,
+        nextDate,
+        note
+      });
+
+      document.getElementById("weedForm").reset();
+      document.getElementById("weedDateInput").value = getTodayISO();
+      saveState();
+    }
+
+    function deleteWeedLog(id) {
+      state.weedLogs = state.weedLogs.filter(x => x.id !== id);
+      saveState();
+    }
+
+    /* 7. அறுவடை */
+    function addHarvestLog(e) {
+      e.preventDefault();
+      const crop = document.getElementById("harvestCropSelect").value;
+      const qty = parseFloat(document.getElementById("harvestQtyInput").value) || 0;
+      const unit = document.getElementById("harvestUnitSelect").value;
+      const date = document.getElementById("harvestDateInput").value;
+      const note = document.getElementById("harvestNoteInput").value.trim();
+
+      state.harvestLogs.push({
+        id: "hv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        crop,
+        qty,
+        unit,
+        date,
+        note
+      });
+
+      document.getElementById("harvestForm").reset();
+      document.getElementById("harvestDateInput").value = getTodayISO();
+      saveState();
+    }
+
+    function deleteHarvestLog(id) {
+      state.harvestLogs = state.harvestLogs.filter(x => x.id !== id);
+      saveState();
+    }
+
+    /* 8. வரவு செலவு */
+    function addFinanceLog(e) {
+      e.preventDefault();
+      const crop = document.getElementById("finCropSelect").value;
+      const type = document.getElementById("finTypeSelect").value;
+      const category = document.getElementById("finCategorySelect").value;
+      const amount = parseFloat(document.getElementById("finAmountInput").value) || 0;
+      const date = document.getElementById("finDateInput").value;
+      const note = document.getElementById("finNoteInput").value.trim();
+
+      state.financeLogs.push({
+        id: "fn_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        crop,
+        type,
+        category,
+        amount,
+        date,
+        note
+      });
+
+      document.getElementById("financeForm").reset();
+      document.getElementById("finDateInput").value = getTodayISO();
+      saveState();
+    }
+
+    function deleteFinanceLog(id) {
+      state.financeLogs = state.financeLogs.filter(x => x.id !== id);
+      saveState();
+    }
+
+    function deleteAllFinance() {
+      if (!confirm("எல்லா வரவு செலவு கணக்குகளையும் அழிக்கவா?")) return;
+      state.financeLogs = [];
+      saveState();
+    }
+
+    /* 10. நாளை வேலை நோட்ஸ் */
+    function addWorkNote(e) {
+      e.preventDefault();
+      const date = document.getElementById("noteDateInput").value;
+      const workType = document.getElementById("noteWorkTypeSelect").value;
+      const target = document.getElementById("noteTargetSelect").value;
+      const note = document.getElementById("noteTextInput").value.trim();
+
+      state.workNotes.push({
+        id: "nt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date,
+        workType,
+        target,
+        note
+      });
+
+      document.getElementById("notesForm").reset();
+      document.getElementById("noteDateInput").value = addDaysISO(getTodayISO(), 1);
+      saveState();
+    }
+
+    function deleteWorkNote(id) {
+      state.workNotes = state.workNotes.filter(x => x.id !== id);
+      saveState();
+    }
+
+    /*
+     * கடுமையான தேதி விதி:
+     * குறிப்பிட்ட தேதி / இடைவெளி நாளில் வரும் தேதியில் மட்டுமே நோட்டிபிகேஷன் உருவாகும்.
+     * முன்னாடி தேதிகளில் காட்டாது.
+     * "ஆம் / நிலுவை / இல்லை" கொடுத்து க்ளோஸ் செய்யாத தேதி வந்த வேலைகள் மறுநாளும் தொடரும்.
+     */
+    function buildScheduledTasksForDate(targetDate, includeOverdueUnactioned = false) {
+      const todayISO = getTodayISO();
+      const tasks = [];
+
+      const isActioned = (taskKey) => {
+        return state.taskHistory.some(h => h.taskKey === taskKey);
+      };
+
+      const shouldIncludeOnDate = (scheduledDate) => {
+        if (!scheduledDate) return false;
+        if (scheduledDate === targetDate) return true;
+        if (includeOverdueUnactioned && targetDate === todayISO && scheduledDate < todayISO) {
+          return true;
+        }
+        return false;
+      };
+
+      state.plantings.forEach(pl => {
+        if (pl.closed || !pl.date) return;
+        const label = `${pl.crop} (${pl.bed})`;
+
+        const wDate = pl.waterDate ? pl.waterDate : (pl.waterDays > 0 ? addDaysISO(pl.date, pl.waterDays) : "");
+        if (wDate) {
+          const tKey = `plant_water_${pl.id}_${wDate}`;
+          if (!isActioned(tKey) && shouldIncludeOnDate(wDate)) {
+            tasks.push({
+              taskKey: tKey,
+              scheduledDate: wDate,
+              target: label,
+              workName: pl.waterDays > 0 ? `தண்ணி (${pl.waterDays} நாள் இடைவெளி)` : "தண்ணி பாசனம்"
+            });
+          }
+        }
+
+        const sDate = pl.sprayDate ? pl.sprayDate : (pl.sprayDays > 0 ? addDaysISO(pl.date, pl.sprayDays) : "");
+        if (sDate) {
+          const tKey = `plant_spray_${pl.id}_${sDate}`;
+          if (!isActioned(tKey) && shouldIncludeOnDate(sDate)) {
+            tasks.push({
+              taskKey: tKey,
+              scheduledDate: sDate,
+              target: label,
+              workName: pl.sprayDays > 0 ? `மருந்து (${pl.sprayDays} நாள் இடைவெளி)` : "மருந்து தெளிப்பு"
+            });
+          }
+        }
+
+        const bDate = pl.basalDate ? pl.basalDate : (pl.basalDays > 0 ? addDaysISO(pl.date, pl.basalDays) : "");
+        if (bDate) {
+          const tKey = `plant_basal_${pl.id}_${bDate}`;
+          if (!isActioned(tKey) && shouldIncludeOnDate(bDate)) {
+            tasks.push({
+              taskKey: tKey,
+              scheduledDate: bDate,
+              target: label,
+              workName: pl.basalDays > 0 ? `அடி உரம் (${pl.basalDays} நாள் இடைவெளி)` : "அடி உரம்"
+            });
+          }
+        }
+      });
+
+      state.waterLogs.forEach(w => {
+        if (!w.nextDate) return;
+        const tKey = `log_water_${w.id}_${w.nextDate}`;
+        if (!isActioned(tKey) && shouldIncludeOnDate(w.nextDate)) {
+          tasks.push({
+            taskKey: tKey,
+            scheduledDate: w.nextDate,
+            target: w.target,
+            workName: "தண்ணி பாசனம்"
+          });
+        }
+      });
+
+      state.sprayLogs.forEach(s => {
+        if (!s.nextDate) return;
+        const tKey = `log_spray_${s.id}_${s.nextDate}`;
+        if (!isActioned(tKey) && shouldIncludeOnDate(s.nextDate)) {
+          tasks.push({
+            taskKey: tKey,
+            scheduledDate: s.nextDate,
+            target: s.target,
+            workName: `மருந்து (${s.sprayName})`
+          });
+        }
+      });
+
+      state.basalLogs.forEach(b => {
+        if (!b.nextDate) return;
+        const tKey = `log_basal_${b.id}_${b.nextDate}`;
+        if (!isActioned(tKey) && shouldIncludeOnDate(b.nextDate)) {
+          tasks.push({
+            taskKey: tKey,
+            scheduledDate: b.nextDate,
+            target: b.target,
+            workName: `அடி உரம் (${b.basalName})`
+          });
+        }
+      });
+
+      state.weedLogs.forEach(wd => {
+        if (!wd.nextDate) return;
+        const tKey = `log_weed_${wd.id}_${wd.nextDate}`;
+        if (!isActioned(tKey) && shouldIncludeOnDate(wd.nextDate)) {
+          tasks.push({
+            taskKey: tKey,
+            scheduledDate: wd.nextDate,
+            target: wd.target,
+            workName: wd.workType
+          });
+        }
+      });
+
+      state.workNotes.forEach(nt => {
+        if (!nt.date) return;
+        const tKey = `note_${nt.id}_${nt.date}`;
+        if (!isActioned(tKey) && shouldIncludeOnDate(nt.date)) {
+          tasks.push({
+            taskKey: tKey,
+            scheduledDate: nt.date,
+            target: nt.target,
+            workName: `${nt.workType}${nt.note ? " - " + nt.note : ""}`
+          });
+        }
+      });
+
+      return tasks;
+    }
+
+    function promptTaskAction(taskKey, scheduledDate, target, workName, statusLabel) {
+      pendingTaskAction = { taskKey, scheduledDate, target, workName, statusLabel };
+      const bar = document.getElementById("reasonBar");
+      const lbl = document.getElementById("reasonLabel");
+      const inp = document.getElementById("actionReasonInput");
+      if (lbl) lbl.textContent = `"${workName}" (${target}) — ${statusLabel} காரணம்:`;
+      if (inp) inp.value = "";
+      if (bar) bar.classList.remove("hidden");
+      if (inp) inp.focus();
+    }
+
+    function confirmTaskAction() {
+      if (!pendingTaskAction) return;
+      const reason = document.getElementById("actionReasonInput").value.trim();
+      state.taskHistory.unshift({
+        id: "th_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        taskKey: pendingTaskAction.taskKey,
+        date: pendingTaskAction.scheduledDate || getTodayISO(),
+        target: pendingTaskAction.target,
+        workName: pendingTaskAction.workName,
+        status: pendingTaskAction.statusLabel,
+        reason: reason || "-"
+      });
+      pendingTaskAction = null;
+      document.getElementById("reasonBar").classList.add("hidden");
+      saveState();
+    }
+
+    function cancelTaskAction() {
+      pendingTaskAction = null;
+      document.getElementById("reasonBar").classList.add("hidden");
+    }
+
+    function deleteTaskHistoryItem(id) {
+      state.taskHistory = state.taskHistory.filter(h => h.id !== id);
+      saveState();
+    }
+
+    function deleteAllTaskHistory() {
+      if (!confirm("வேலை வரலாற்றை முழுமையாக அழிக்கவா?")) return;
+      state.taskHistory = [];
+      saveState();
+    }
+
+    function renderTab1() {
+      const todayISO = getTodayISO();
+      const tomorrowISO = addDaysISO(todayISO, 1);
+
+      document.getElementById("todayDateLabel").textContent = todayISO;
+      document.getElementById("tomorrowDateLabel").textContent = tomorrowISO;
+
+      recalculateOverSprayHistory();
+
+      const alertContainer = document.getElementById("overSprayAlertsContainer");
+      const activeAlerts = state.overSprayHistory.filter(
+        a => !state.dismissedOverSprayIds.includes(a.id)
+      );
+
+      if (activeAlerts.length === 0) {
+        alertContainer.innerHTML = "";
+      } else {
+        alertContainer.innerHTML = activeAlerts.map(a => `
+          <div class="alert-box">
+            <div class="alert-text">
+              ● அதிக மருந்து எச்சரிக்கை: "${escapeHTML(a.target)}" பயிருக்கு ${escapeHTML(a.date)} அன்று அதிக முறை (${a.count} முறை) மருந்து தெளிக்கப்பட்டுள்ளது!
+            </div>
+            <button type="button" class="btn btn-red btn-sm" onclick="dismissOverSprayAlert('${escapeHTML(a.id)}')">ஓகே / க்ளோஸ்</button>
+          </div>
+        `).join("");
+      }
+
+      const todayTasks = buildScheduledTasksForDate(todayISO, true);
+      const todayContainer = document.getElementById("todayTasksContainer");
+      if (todayTasks.length === 0) {
+        todayContainer.innerHTML = `<div class="empty-note">இன்று (${todayISO}) எந்த வேலையும் இல்லை.</div>`;
+      } else {
+        todayContainer.innerHTML = todayTasks.map(t => {
+          const isCarryForward = t.scheduledDate < todayISO;
+          const badge = isCarryForward ? ` <strong style="color:#c62828;">[நிலுவை - ${escapeHTML(t.scheduledDate)}]</strong>` : "";
+          return `
+            <div class="task-card">
+              <div class="task-info">
+                <strong>${escapeHTML(t.workName)}</strong>${badge}<br/>
+                பயிர் / பாத்தி: <strong>${escapeHTML(t.target)}</strong>
+              </div>
+              <div class="task-btns">
+                <button type="button" class="btn btn-green btn-sm" onclick="promptTaskAction('${escapeHTML(t.taskKey)}','${escapeHTML(t.scheduledDate)}','${escapeHTML(t.target)}','${escapeHTML(t.workName)}','ஆம்')">ஆம்</button>
+                <button type="button" class="btn btn-amber btn-sm" onclick="promptTaskAction('${escapeHTML(t.taskKey)}','${escapeHTML(t.scheduledDate)}','${escapeHTML(t.target)}','${escapeHTML(t.workName)}','நிலுவை')">நிலுவை</button>
+                <button type="button" class="btn btn-red btn-sm" onclick="promptTaskAction('${escapeHTML(t.taskKey)}','${escapeHTML(t.scheduledDate)}','${escapeHTML(t.target)}','${escapeHTML(t.workName)}','இல்லை')">இல்லை</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const tomorrowTasks = buildScheduledTasksForDate(tomorrowISO, false);
+      const tomorrowContainer = document.getElementById("tomorrowTasksContainer");
+      if (tomorrowTasks.length === 0) {
+        tomorrowContainer.innerHTML = `<div class="empty-note">நாளை (${tomorrowISO}) எந்த வேலையும் பதிவு செய்யப்படவில்லை.</div>`;
+      } else {
+        tomorrowContainer.innerHTML = tomorrowTasks.map(t => `
+          <div class="task-card">
+            <div class="task-info">
+              <strong>${escapeHTML(t.workName)}</strong><br/>
+              பயிர் / பாத்தி: <strong>${escapeHTML(t.target)}</strong>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const histBody = document.getElementById("taskHistoryBody");
+      if (state.taskHistory.length === 0) {
+        histBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">வரலாறு எதுவும் இல்லை.</td></tr>`;
+      } else {
+        histBody.innerHTML = state.taskHistory.map(h => `
+          <tr>
+            <td>${escapeHTML(h.date)}</td>
+            <td>${escapeHTML(h.target)}</td>
+            <td>${escapeHTML(h.workName)}</td>
+            <td><strong>${escapeHTML(h.status)}</strong></td>
+            <td>${escapeHTML(h.reason)}</td>
+            <td><button type="button" class="btn btn-red btn-sm" onclick="deleteTaskHistoryItem('${escapeHTML(h.id)}')">நீக்கு</button></td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function renderTab2() {
+      const tbody = document.getElementById("plantingsTableBody");
+      if (state.plantings.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">நடவு பதிவுகள் இல்லை.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = state.plantings.map(p => {
+        const wInfo = p.waterDate ? p.waterDate : (p.waterDays ? `${p.waterDays}நா` : "-");
+        const sInfo = p.sprayDate ? p.sprayDate : (p.sprayDays ? `${p.sprayDays}நா` : "-");
+        const bInfo = p.basalDate ? p.basalDate : (p.basalDays ? `${p.basalDays}நா` : "-");
+        const intervals = `த:${wInfo} / ம:${sInfo} / உ:${bInfo}`;
+        const statusText = p.closed ? "க்ளோஸ் ஆனது" : "நடப்பில் உள்ளது";
+        const btnText = p.closed ? "மீண்டும் திற" : "க்ளோஸ் செய்";
+        return `
+          <tr>
+            <td>${escapeHTML(p.crop)}</td>
+            <td>${escapeHTML(p.bed)}</td>
+            <td>${escapeHTML(p.date)}</td>
+            <td>${escapeHTML(intervals)}</td>
+            <td>${escapeHTML(statusText)}</td>
+            <td><button type="button" class="btn btn-slate btn-sm" onclick="toggleClosePlanting('${escapeHTML(p.id)}')">${btnText}</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderTab3() {
+      const tbody = document.getElementById("waterTableBody");
+      if (state.waterLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">தண்ணி பதிவுகள் இல்லை.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = [...state.waterLogs].reverse().map(w => `
+        <tr>
+          <td>${escapeHTML(w.date)}</td>
+          <td>${escapeHTML(w.target)}</td>
+          <td>${escapeHTML(w.nextDate || "-")}</td>
+          <td>${escapeHTML(w.note || "-")}</td>
+          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteWaterLog('${escapeHTML(w.id)}')">நீக்கு</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTab4() {
+      recalculateOverSprayHistory();
+      const histBox = document.getElementById("sprayOverHistoryContainer");
+      if (state.overSprayHistory.length === 0) {
+        histBox.innerHTML = `<div class="empty-note">அதிக மருந்து தெளிக்கப்பட்ட தேதிகள் எதுவும் இல்லை.</div>`;
+      } else {
+        histBox.innerHTML = state.overSprayHistory.map(item => `
+          <div class="over-spray-log-card">
+            <strong>தேதி: ${escapeHTML(item.date)}</strong> — பயிர்/பாத்தி: <strong>${escapeHTML(item.target)}</strong> (${item.count} முறை மருந்து${item.names.length ? " | " + escapeHTML(item.names.join(", ")) : ""})
+          </div>
+        `).join("");
+      }
+
+      const tbody = document.getElementById("sprayTableBody");
+      if (state.sprayLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">மருந்து பதிவுகள் இல்லை.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = [...state.sprayLogs].reverse().map(s => `
+        <tr>
+          <td>${escapeHTML(s.date)}</td>
+          <td>${escapeHTML(s.target)}</td>
+          <td>${escapeHTML(s.sprayName)}</td>
+          <td>${escapeHTML(s.growth || "-")}</td>
+          <td>${escapeHTML(s.nextDate || "-")}</td>
+          <td>${escapeHTML(s.note || "-")}</td>
+          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteSprayLog('${escapeHTML(s.id)}')">நீக்கு</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTab5() {
+      const tbody = document.getElementById("basalTableBody");
+      if (state.basalLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">அடி உரம் பதிவுகள் இல்லை.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = [...state.basalLogs].reverse().map(b => `
+        <tr>
+          <td>${escapeHTML(b.date)}</td>
+          <td>${escapeHTML(b.target)}</td>
+          <td>${escapeHTML(b.basalName)}</td>
+          <td>${escapeHTML(b.level || "-")}</td>
+          <td>${escapeHTML(b.nextDate || "-")}</td>
+          <td>${escapeHTML(b.note || "-")}</td>
+          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteBasalLog('${escapeHTML(b.id)}')">நீக்கு</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTab6() {
+      const tbody = document.getElementById("weedTableBody");
+      if (state.weedLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">களை &amp; பாத்தி பதிவுகள் இல்லை.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = [...state.weedLogs].reverse().map(wd => `
+        <tr>
+          <td>${escapeHTML(wd.date)}</td>
+          <td>${escapeHTML(wd.target)}</td>
+          <td>${escapeHTML(wd.workType)}</td>
+          <td>${escapeHTML(wd.nextDate || "-")}</td>
+          <td>${escapeHTML(wd.note || "-")}</td>
+          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteWeedLog('${escapeHTML(wd.id)}')">நீக்கு</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTab7() {
+      const totalExpense = state.financeLogs
+        .filter(f => f.type === "செலவு")
+        .reduce((acc, f) => acc + (Number(f.amount) || 0), 0);
+
+      let firstHarvestText = "பதிவில்லை";
+      if (state.harvestLogs.length > 0 && state.plantings.length > 0) {
+        const sortedHarvests = [...state.harvestLogs].sort((a, b) => a.date.localeCompare(b.date));
+        const firstH = sortedHarvests[0];
+        const matchingPlant = state.plantings.find(p => p.crop === firstH.crop && p.date <= firstH.date) || state.plantings[0];
+        if (matchingPlant && matchingPlant.date) {
+          const days = Math.max(0, diffDaysISO(matchingPlant.date, firstH.date));
+          firstHarvestText = `${days} நாட்கள் (${firstH.crop})`;
+        }
+      }
+
+      document.getElementById("harvestBanner").textContent =
+        `முதல் அறுவடை: ${firstHarvestText} | மொத்த செலவு: ₹${totalExpense.toLocaleString("en-IN")}`;
+
+      const tbody = document.getElementById("harvestTableBody");
+      if (state.harvestLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">அறுவடை பதிவுகள் இல்லை.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = [...state.harvestLogs].reverse().map(h => `
+        <tr>
+          <td>${escapeHTML(h.date)}</td>
+          <td>${escapeHTML(h.crop)}</td>
+          <td>${escapeHTML(h.qty)} ${escapeHTML(h.unit)}</td>
+          <td>${escapeHTML(h.note || "-")}</td>
+          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteHarvestLog('${escapeHTML(h.id)}')">நீக்கு</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTab8() {
+      const tbody = document.getElementById("financeTableBody");
+      if (state.financeLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">வரவு செலவு கணக்குகள் இல்லை.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = [...state.financeLogs].reverse().map(f => `
+        <tr>
+          <td>${escapeHTML(f.date)}</td>
+          <td>${escapeHTML(f.crop)}</td>
+          <td>${escapeHTML(f.type)}</td>
+          <td>${escapeHTML(f.category)}</td>
+          <td>₹${Number(f.amount || 0).toLocaleString("en-IN")}</td>
+          <td>${escapeHTML(f.note || "-")}</td>
+          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteFinanceLog('${escapeHTML(f.id)}')">நீக்கு</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function getSummaryCardsData() {
+      const filterCrop = document.getElementById("summaryCropFilter").value || "ALL";
+      const matchCrop = (val) => filterCrop === "ALL" || val === filterCrop || (val && val.includes(filterCrop));
+
+      const plantingsFiltered = state.plantings.filter(p => matchCrop(p.crop));
+      const activePlantingsCount = plantingsFiltered.filter(p => !p.closed).length;
+
+      const harvestsFiltered = state.harvestLogs.filter(h => matchCrop(h.crop));
+      const harvestCount = harvestsFiltered.length;
+      const totalHarvestQty = harvestsFiltered.reduce((s, h) => s + (Number(h.qty) || 0), 0);
+
+      const finFiltered = state.financeLogs.filter(f => matchCrop(f.crop));
+      const incomeTotal = finFiltered.filter(f => f.type === "வரவு").reduce((s, f) => s + (Number(f.amount) || 0), 0);
+      const expenseTotal = finFiltered.filter(f => f.type === "செலவு").reduce((s, f) => s + (Number(f.amount) || 0), 0);
+      const netProfit = incomeTotal - expenseTotal;
+
+      let firstHarvestStr = "பதிவில்லை";
+      if (harvestsFiltered.length > 0 && plantingsFiltered.length > 0) {
+        const sortedH = [...harvestsFiltered].sort((a, b) => a.date.localeCompare(b.date));
+        const baseP = plantingsFiltered.find(p => p.date <= sortedH[0].date) || plantingsFiltered[0];
+        if (baseP && baseP.date) {
+          firstHarvestStr = `${Math.max(0, diffDaysISO(baseP.date, sortedH[0].date))} நாட்கள்`;
+        }
+      }
+
+      let durationStr = "பதிவில்லை";
+      if (plantingsFiltered.length > 0) {
+        const pDates = plantingsFiltered.map(p => p.date).filter(Boolean).sort();
+        if (pDates.length > 0) {
+          durationStr = `${Math.max(0, diffDaysISO(pDates[0], getTodayISO()))} நாட்கள்`;
+        }
+      }
+
+      const sprayFiltered = state.sprayLogs.filter(s => matchCrop(s.target));
+      const latestGrowth = sprayFiltered.length > 0 ? sprayFiltered[sprayFiltered.length - 1].growth : "புதிய நடவு";
+
+      const waterCount = state.waterLogs.filter(w => matchCrop(w.target)).length;
+      const weedCount = state.weedLogs.filter(wd => matchCrop(wd.target)).length;
+      const basalCount = state.basalLogs.filter(b => matchCrop(b.target)).length;
+
+      const catTotals = {};
+      finFiltered.filter(f => f.type === "செலவு").forEach(f => {
+        catTotals[f.category] = (catTotals[f.category] || 0) + (Number(f.amount) || 0);
+      });
+      let topCat = "இல்லை";
+      let topCatAmt = 0;
+      Object.entries(catTotals).forEach(([k, v]) => {
+        if (v > topCatAmt) {
+          topCat = k;
+          topCatAmt = v;
+        }
+      });
+
+      return [
+        {
+          colorClass: "c-blue",
+          val: `${activePlantingsCount} நடவு`,
+          label: filterCrop === "ALL" ? "புதிய நடவு (ஓவர் ஆல்)" : `புதிய நடவு (${filterCrop})`,
+          sub: "நடப்பில் உள்ள நடவு"
+        },
+        {
+          colorClass: "c-orange",
+          val: `${harvestCount} வாட்டி | ${totalHarvestQty} அளவு`,
+          label: filterCrop === "ALL" ? "அறுவடை (ஓவர் ஆல்)" : `அறுவடை (${filterCrop})`,
+          sub: "அறுவடை எண்ணிக்கை & அளவு"
+        },
+        {
+          colorClass: netProfit >= 0 ? "c-green" : "c-red",
+          val: `${netProfit >= 0 ? "₹" : "-₹"}${Math.abs(netProfit).toLocaleString("en-IN")}`,
+          label: netProfit >= 0 ? "வரவு & நிகர லாபம்" : "வரவு & நிகர இழப்பு",
+          sub: `வரவு: ₹${incomeTotal.toLocaleString("en-IN")} | செலவு: ₹${expenseTotal.toLocaleString("en-IN")}`
+        },
+        {
+          colorClass: "c-teal",
+          val: firstHarvestStr,
+          label: "முதல் அறுவடை",
+          sub: "நடவு முதல் முதல் அறுவடை"
+        },
+        {
+          colorClass: "c-amber",
+          val: durationStr,
+          label: "பயிர் மொத்தக் காலம்",
+          sub: "நடவு முதல் இன்று வரை"
+        },
+        {
+          colorClass: "c-green",
+          val: latestGrowth,
+          label: "வளர்ச்சி நிலை",
+          sub: "தற்போதைய நிலை"
+        },
+        {
+          colorClass: "c-orange",
+          val: `${sprayFiltered.length} வாட்டி`,
+          label: "மருந்து அடித்தது",
+          sub: "மொத்த மருந்து தெளிப்பு"
+        },
+        {
+          colorClass: "c-blue",
+          val: `${waterCount} வாட்டி`,
+          label: "தண்ணி வச்சது",
+          sub: "மொத்த தண்ணி பாசனம்"
+        },
+        {
+          colorClass: "c-purple",
+          val: `க: ${weedCount} | உ: ${basalCount}`,
+          label: "களை & அடி உரம்",
+          sub: "களை பராமரிப்பு & உரம்"
+        },
+        {
+          colorClass: "c-red",
+          val: topCat,
+          label: "அதிக செலவுப் பிரிவு",
+          sub: topCatAmt > 0 ? `₹${topCatAmt.toLocaleString("en-IN")}` : "செலவு இல்லை"
+        }
+      ];
+    }
+
+    function renderSummary() {
+      const boxes = getSummaryCardsData();
+      document.getElementById("summaryGridContainer").innerHTML = boxes.map(b => `
+        <div class="stat-box-3d ${b.colorClass}">
+          <div class="stat-value">${escapeHTML(b.val)}</div>
+          <div class="stat-label">${escapeHTML(b.label)}</div>
+          <div class="stat-sub">${escapeHTML(b.sub)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTab10() {
+      const tbody = document.getElementById("notesTableBody");
+      if (state.workNotes.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">நோட்ஸ் எதுவும் இல்லை.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = [...state.workNotes].reverse().map(n => `
+        <tr>
+          <td>${escapeHTML(n.date)}</td>
+          <td>${escapeHTML(n.workType)}</td>
+          <td>${escapeHTML(n.target)}</td>
+          <td>${escapeHTML(n.note)}</td>
+          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteWorkNote('${escapeHTML(n.id)}')">நீக்கு</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function downloadCSV(filename, rows) {
+      const csvContent = rows
+        .map(r => r.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+      const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportTaskHistoryCSV() {
+      const rows = [["தேதி", "பயிர் / பாத்தி", "வேலை", "நிலை", "காரணம்"]];
+      state.taskHistory.forEach(h => rows.push([h.date, h.target, h.workName, h.status, h.reason]));
+      downloadCSV("sk-greens-task-history.csv", rows);
+    }
+
+    function exportPlantingsCSV() {
+      const rows = [["பயிர்", "பாத்தி", "நடவு தேதி", "தண்ணி", "மருந்து", "அடி உரம்", "நிலை", "குறிப்பு"]];
+      state.plantings.forEach(p => rows.push([
+        p.crop, p.bed, p.date,
+        p.waterDate || (p.waterDays ? p.waterDays + " நாட்கள்" : "-"),
+        p.sprayDate || (p.sprayDays ? p.sprayDays + " நாட்கள்" : "-"),
+        p.basalDate || (p.basalDays ? p.basalDays + " நாட்கள்" : "-"),
+        p.closed ? "க்ளோஸ் ஆனது" : "நடப்பில் உள்ளது",
+        p.note || "-"
+      ]));
+      downloadCSV("sk-greens-plantings.csv", rows);
+    }
+
+    function exportWaterCSV() {
+      const rows = [["தேதி", "பயிர் / பாத்தி", "அடுத்த தேதி", "குறிப்பு"]];
+      state.waterLogs.forEach(w => rows.push([w.date, w.target, w.nextDate || "-", w.note || "-"]));
+      downloadCSV("sk-greens-water.csv", rows);
+    }
+
+    function exportSprayCSV() {
+      const rows = [["தேதி", "பயிர் / பாத்தி", "மருந்து", "வளர்ச்சி", "அடுத்த தேதி", "குறிப்பு"]];
+      state.sprayLogs.forEach(s => rows.push([s.date, s.target, s.sprayName, s.growth || "-", s.nextDate || "-", s.note || "-"]));
+      downloadCSV("sk-greens-spray.csv", rows);
+    }
+
+    function exportBasalCSV() {
+      const rows = [["தேதி", "பயிர் / பாத்தி", "உரம்", "அளவு", "அடுத்த தேதி", "குறிப்பு"]];
+      state.basalLogs.forEach(b => rows.push([b.date, b.target, b.basalName, b.level || "-", b.nextDate || "-", b.note || "-"]));
+      downloadCSV("sk-greens-basal.csv", rows);
+    }
+
+    function exportWeedCSV() {
+      const rows = [["தேதி", "பாத்தி / பயிர்", "வேலை", "அடுத்த தேதி", "குறிப்பு"]];
+      state.weedLogs.forEach(wd => rows.push([wd.date, wd.target, wd.workType, wd.nextDate || "-", wd.note || "-"]));
+      downloadCSV("sk-greens-weed.csv", rows);
+    }
+
+    function exportHarvestCSV() {
+      const rows = [["தேதி", "பயிர்", "அளவு", "அலகு", "குறிப்பு"]];
+      state.harvestLogs.forEach(h => rows.push([h.date, h.crop, h.qty, h.unit, h.note || "-"]));
+      downloadCSV("sk-greens-harvest.csv", rows);
+    }
+
+    function exportFinanceCSV() {
+      const rows = [["தேதி", "பயிர்", "வகை", "பிரிவு", "தொகை", "குறிப்பு"]];
+      state.financeLogs.forEach(f => rows.push([f.date, f.crop, f.type, f.category, f.amount, f.note]));
+      downloadCSV("sk-greens-finance.csv", rows);
+    }
+
+    function exportSummaryCSV() {
+      const rows = [["பிரிவு", "மதிப்பு", "விவரம்"]];
+      getSummaryCardsData().forEach(b => rows.push([b.label, b.val, b.sub]));
+      downloadCSV("sk-greens-summary.csv", rows);
+    }
+
+    function exportNotesCSV() {
+      const rows = [["தேதி", "வேலை", "பயிர் / பாத்தி", "குறிப்பு"]];
+      state.workNotes.forEach(n => rows.push([n.date, n.workType, n.target, n.note]));
+      downloadCSV("sk-greens-notes.csv", rows);
+    }
+
+    function exportFullBackupJSON() {
+      const payload = JSON.stringify(getLocalSnapshot(), null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sk-greens-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      updateSyncStatus("Backup ஃபைல் சேமிக்கப்பட்டது");
+    }
+
+    function restoreBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
         try {
-            const raw = snap.data();
-            const parsed = raw.payload ? JSON.parse(raw.payload) : raw;
-            if (typeof window.applyCloudDb === "function") {
-                window.applyCloudDb(parsed);
-            }
-        } catch (err) {}
-    }, () => {
-        if (typeof window.markCloudOfflineOrError === "function") window.markCloudOfflineOrError();
-    });
+          const imported = JSON.parse(e.target.result);
+          if (!imported || typeof imported !== "object") {
+            alert("சரியான பேக்கப் ஃபைல் அல்ல.");
+            return;
+          }
+          const base = defaultState();
+          state = { ...base, ...imported };
+          saveState();
+          updateSyncStatus("Backup ரீஸ்டோர் ஆனது");
+          alert("டேட்டா வெற்றிகரமாக ரீஸ்டோர் செய்யப்பட்டது!");
+        } catch (err) {
+          alert("ஃபைலைப் படிக்க முடியவில்லை.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function renderAll() {
+      const combinedTargets = [...new Set([...state.crops, ...state.beds])];
+      populateSelect("plantCropSelect", state.crops);
+      populateSelect("plantBedSelect", state.beds);
+      populateSelect("waterTargetSelect", combinedTargets);
+      populateSelect("sprayTargetSelect", combinedTargets);
+      populateSelect("sprayNameSelect", state.sprayNames);
+      populateSelect("basalTargetSelect", combinedTargets);
+      populateSelect("basalNameSelect", state.basalNames);
+      populateSelect("weedBedSelect", combinedTargets);
+      populateSelect("weedWorkSelect", state.weedWorks);
+      populateSelect("harvestCropSelect", state.crops);
+      populateSelect("finCropSelect", state.crops);
+      populateSelect("finCategorySelect", state.finCategories);
+      populateSelect("noteWorkTypeSelect", state.noteWorkTypes);
+      populateSelect("noteTargetSelect", combinedTargets);
+      populateSelect("summaryCropFilter", state.crops, true);
+
+      renderTab1();
+      renderTab2();
+      renderTab3();
+      renderTab4();
+      renderTab5();
+      renderTab6();
+      renderTab7();
+      renderTab8();
+      renderSummary();
+      renderTab10();
+    }
 
     window.addEventListener("online", () => {
-        enableNetwork(firestoreDb).catch(() => {});
+      updateOnlineBadge();
+      updateSyncStatus("Online திரும்பியது");
     });
+
     window.addEventListener("offline", () => {
-        disableNetwork(firestoreDb).catch(() => {});
+      updateOnlineBadge();
+      updateSyncStatus("Offline Mode");
     });
-</script>
+
+    (function init() {
+      const today = getTodayISO();
+      ["plantDateInput", "waterDateInput", "sprayDateInput", "basalDateInput", "weedDateInput", "harvestDateInput", "finDateInput"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value) el.value = today;
+      });
+      const noteDateEl = document.getElementById("noteDateInput");
+      if (noteDateEl && !noteDateEl.value) noteDateEl.value = addDaysISO(today, 1);
+
+      updateLiveDateTime();
+      setInterval(updateLiveDateTime, 1000);
+      updateOnlineBadge();
+      renderAll();
+    })();
+  </script>
 </body>
 </html>
