@@ -310,12 +310,6 @@
       box-shadow: 0 3px 0 #1e293b;
     }
 
-    .btn-blue {
-      background: #1565c0;
-      color: #fff;
-      box-shadow: 0 3px 0 #0d47a1;
-    }
-
     .btn-sm {
       padding: 6px 10px;
       font-size: 12px;
@@ -404,7 +398,6 @@
       font-weight: 800;
     }
 
-    /* 9. நிலை & சார்ட் — 2-Column Side-by-Side காம்பாக்ட் வெள்ளை 3D கார்டு + கீழே கலர் பார்டர் */
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -505,7 +498,7 @@
         <span id="onlineDot" class="dot"></span>
         <span id="onlineText">Online</span>
       </span>
-      <span id="syncStatusText" class="status-pill">Firestore தயார்</span>
+      <span id="syncStatusText" class="status-pill">Firestore இணைகிறது...</span>
       <button id="syncNowBtn" class="sync-btn" type="button" onclick="syncNow()">Sync Now</button>
       <button class="sync-btn no-print" type="button" onclick="exportFullBackupJSON()">Backup சேவ்</button>
       <button class="sync-btn no-print" type="button" onclick="document.getElementById('restoreFileInput').click()">Restore</button>
@@ -1187,6 +1180,101 @@
     </section>
   </main>
 
+  <!-- Firebase Firestore Live Cloud Sync (ES Module) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyClvlIM2_NIt18Z9braDWxC0_ihj7wZb3w",
+      authDomain: "sk-greens-farm.firebaseapp.com",
+      projectId: "sk-greens-farm",
+      storageBucket: "sk-greens-farm.firebasestorage.app",
+      messagingSenderId: "980868404248",
+      appId: "1:980868404248:web:12816fef64b21d25d11f6d",
+      measurementId: "G-FN33F5SWLC"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const farmDocRef = doc(db, "skGreensFarmStore", "mainState");
+
+    let isApplyingRemote = false;
+
+    window.pushStateToFirestore = async function(snapshotData) {
+      if (isApplyingRemote) return;
+      if (!navigator.onLine) {
+        window.updateSyncStatus("Offline — Local சேமிக்கப்பட்டது");
+        return;
+      }
+      try {
+        await setDoc(farmDocRef, {
+          payload: JSON.stringify(snapshotData),
+          updatedAt: snapshotData.updatedAt || Date.now()
+        });
+        window.updateSyncStatus("Firestore Synced ✓");
+      } catch (err) {
+        console.error("Firestore write error:", err);
+        window.updateSyncStatus("Firestore Rules/Network சரிபார்க்கவும்");
+      }
+    };
+
+    window.pullStateFromFirestore = async function() {
+      if (!navigator.onLine) {
+        window.updateSyncStatus("Offline Mode");
+        return;
+      }
+      try {
+        const snap = await getDoc(farmDocRef);
+        if (snap.exists() && snap.data() && snap.data().payload) {
+          const remoteState = JSON.parse(snap.data().payload);
+          const localState = window.getLocalSnapshot();
+          if ((remoteState.updatedAt || 0) >= (localState.updatedAt || 0)) {
+            isApplyingRemote = true;
+            window.applyRemoteState(remoteState);
+            isApplyingRemote = false;
+            window.updateSyncStatus("Firestore-லிருந்து லோட் ஆனது ✓");
+          } else {
+            await window.pushStateToFirestore(localState);
+          }
+        } else {
+          await window.pushStateToFirestore(window.getLocalSnapshot());
+        }
+      } catch (err) {
+        console.error("Firestore read error:", err);
+        window.updateSyncStatus("Firestore Rules/Network சரிபார்க்கவும்");
+      }
+    };
+
+    onSnapshot(farmDocRef, (snap) => {
+      if (!snap.exists() || !snap.data() || !snap.data().payload) return;
+      try {
+        const remoteState = JSON.parse(snap.data().payload);
+        const localState = window.getLocalSnapshot();
+        if ((remoteState.updatedAt || 0) > (localState.updatedAt || 0)) {
+          isApplyingRemote = true;
+          window.applyRemoteState(remoteState);
+          isApplyingRemote = false;
+          window.updateSyncStatus("Live Cloud Sync ✓");
+        }
+      } catch (e) {
+        console.error("Snapshot parse error:", e);
+      }
+    }, (err) => {
+      console.error("Firestore listener error:", err);
+      window.updateSyncStatus("Firestore Rules சரிபார்க்கவும்");
+    });
+
+    window.pullStateFromFirestore();
+  </script>
+
+  <!-- Main App Logic -->
   <script>
     const LOCAL_KEY = "skGreensFarmFinalV12";
 
@@ -1269,61 +1357,71 @@
       };
     }
 
-    let state = loadState();
-    let pendingTaskAction = null;
-    let currentActiveTab = "tab1";
+    function normalizeState(parsed) {
+      const base = defaultState();
+      if (!parsed || typeof parsed !== "object") return base;
+      return {
+        ...base,
+        ...parsed,
+        crops: Array.isArray(parsed.crops) && parsed.crops.length ? parsed.crops : base.crops,
+        beds: Array.isArray(parsed.beds) && parsed.beds.length ? parsed.beds : base.beds,
+        sprayNames: Array.isArray(parsed.sprayNames) && parsed.sprayNames.length ? parsed.sprayNames : base.sprayNames,
+        basalNames: Array.isArray(parsed.basalNames) && parsed.basalNames.length ? parsed.basalNames : base.basalNames,
+        weedWorks: Array.isArray(parsed.weedWorks) && parsed.weedWorks.length ? parsed.weedWorks : base.weedWorks,
+        finCategories: Array.isArray(parsed.finCategories) && parsed.finCategories.length ? parsed.finCategories : base.finCategories,
+        noteWorkTypes: Array.isArray(parsed.noteWorkTypes) && parsed.noteWorkTypes.length ? parsed.noteWorkTypes : base.noteWorkTypes,
+        plantings: Array.isArray(parsed.plantings) ? parsed.plantings : [],
+        waterLogs: Array.isArray(parsed.waterLogs) ? parsed.waterLogs : [],
+        sprayLogs: Array.isArray(parsed.sprayLogs) ? parsed.sprayLogs : [],
+        basalLogs: Array.isArray(parsed.basalLogs) ? parsed.basalLogs : [],
+        weedLogs: Array.isArray(parsed.weedLogs) ? parsed.weedLogs : [],
+        harvestLogs: Array.isArray(parsed.harvestLogs) ? parsed.harvestLogs : [],
+        financeLogs: Array.isArray(parsed.financeLogs) ? parsed.financeLogs : [],
+        workNotes: Array.isArray(parsed.workNotes) ? parsed.workNotes : [],
+        taskHistory: Array.isArray(parsed.taskHistory) ? parsed.taskHistory : [],
+        dismissedOverSprayIds: Array.isArray(parsed.dismissedOverSprayIds) ? parsed.dismissedOverSprayIds : [],
+        overSprayHistory: Array.isArray(parsed.overSprayHistory) ? parsed.overSprayHistory : [],
+        updatedAt: Number(parsed.updatedAt) || Date.now()
+      };
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(LOCAL_KEY);
         if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        const base = defaultState();
-        return {
-          ...base,
-          ...parsed,
-          crops: Array.isArray(parsed.crops) && parsed.crops.length ? parsed.crops : base.crops,
-          beds: Array.isArray(parsed.beds) && parsed.beds.length ? parsed.beds : base.beds,
-          sprayNames: Array.isArray(parsed.sprayNames) && parsed.sprayNames.length ? parsed.sprayNames : base.sprayNames,
-          basalNames: Array.isArray(parsed.basalNames) && parsed.basalNames.length ? parsed.basalNames : base.basalNames,
-          weedWorks: Array.isArray(parsed.weedWorks) && parsed.weedWorks.length ? parsed.weedWorks : base.weedWorks,
-          finCategories: Array.isArray(parsed.finCategories) && parsed.finCategories.length ? parsed.finCategories : base.finCategories,
-          noteWorkTypes: Array.isArray(parsed.noteWorkTypes) && parsed.noteWorkTypes.length ? parsed.noteWorkTypes : base.noteWorkTypes,
-          plantings: Array.isArray(parsed.plantings) ? parsed.plantings : [],
-          waterLogs: Array.isArray(parsed.waterLogs) ? parsed.waterLogs : [],
-          sprayLogs: Array.isArray(parsed.sprayLogs) ? parsed.sprayLogs : [],
-          basalLogs: Array.isArray(parsed.basalLogs) ? parsed.basalLogs : [],
-          weedLogs: Array.isArray(parsed.weedLogs) ? parsed.weedLogs : [],
-          harvestLogs: Array.isArray(parsed.harvestLogs) ? parsed.harvestLogs : [],
-          financeLogs: Array.isArray(parsed.financeLogs) ? parsed.financeLogs : [],
-          workNotes: Array.isArray(parsed.workNotes) ? parsed.workNotes : [],
-          taskHistory: Array.isArray(parsed.taskHistory) ? parsed.taskHistory : [],
-          dismissedOverSprayIds: Array.isArray(parsed.dismissedOverSprayIds) ? parsed.dismissedOverSprayIds : [],
-          overSprayHistory: Array.isArray(parsed.overSprayHistory) ? parsed.overSprayHistory : []
-        };
+        return normalizeState(JSON.parse(raw));
       } catch (e) {
         return defaultState();
       }
     }
 
-    function getLocalSnapshot() {
+    let state = loadState();
+    let pendingTaskAction = null;
+
+    window.getLocalSnapshot = function() {
       return JSON.parse(JSON.stringify(state));
-    }
+    };
+
+    window.applyRemoteState = function(remoteObj) {
+      state = normalizeState(remoteObj);
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+      renderAll();
+    };
+
+    window.updateSyncStatus = function(msg) {
+      const el = document.getElementById("syncStatusText");
+      if (el) el.textContent = msg;
+    };
 
     function saveState() {
       state.updatedAt = Date.now();
       localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
       renderAll();
-      if (navigator.onLine) {
-        updateSyncStatus("Local சேமிக்கப்பட்டது");
+      if (typeof window.pushStateToFirestore === "function") {
+        window.pushStateToFirestore(window.getLocalSnapshot());
       } else {
-        updateSyncStatus("Offline சேமிக்கப்பட்டது");
+        window.updateSyncStatus(navigator.onLine ? "Local சேமிக்கப்பட்டது" : "Offline சேமிக்கப்பட்டது");
       }
-    }
-
-    function updateSyncStatus(msg) {
-      const el = document.getElementById("syncStatusText");
-      if (el) el.textContent = msg;
     }
 
     function updateOnlineBadge() {
@@ -1334,10 +1432,19 @@
       if (txt) txt.textContent = online ? "Online" : "Offline";
     }
 
-    function syncNow() {
+    async function syncNow() {
       updateOnlineBadge();
-      saveState();
-      updateSyncStatus(navigator.onLine ? "Synced (" + LOCAL_KEY + ")" : "Offline Mode");
+      if (!navigator.onLine) {
+        window.updateSyncStatus("Offline Mode");
+        return;
+      }
+      window.updateSyncStatus("Syncing...");
+      if (typeof window.pullStateFromFirestore === "function") {
+        await window.pullStateFromFirestore();
+      }
+      if (typeof window.pushStateToFirestore === "function") {
+        await window.pushStateToFirestore(window.getLocalSnapshot());
+      }
     }
 
     function printCurrentSection(sectionId) {
@@ -1348,7 +1455,6 @@
     }
 
     function switchTab(tabId) {
-      currentActiveTab = tabId;
       document.querySelectorAll(".tab-panel").forEach(p => {
         p.classList.add("hidden");
         p.classList.remove("active-print-panel");
@@ -1473,7 +1579,6 @@
       if (el) el.value = trimmed;
     }
 
-    /* 2. நடவு & க்ளோஸ் */
     function addPlanting(e) {
       e.preventDefault();
       const crop = document.getElementById("plantCropSelect").value;
@@ -1514,7 +1619,6 @@
       saveState();
     }
 
-    /* 3. தண்ணி */
     function addWaterLog(e) {
       e.preventDefault();
       const target = document.getElementById("waterTargetSelect").value;
@@ -1542,7 +1646,6 @@
       saveState();
     }
 
-    /* 4. மருந்து + அதிக மருந்து கண்காணிப்பு */
     function addSprayLog(e) {
       e.preventDefault();
       const target = document.getElementById("sprayTargetSelect").value;
@@ -1607,7 +1710,6 @@
       saveState();
     }
 
-    /* 5. அடி உரம் */
     function addBasalLog(e) {
       e.preventDefault();
       const target = document.getElementById("basalTargetSelect").value;
@@ -1639,7 +1741,6 @@
       saveState();
     }
 
-    /* 6. களை & பாத்தி */
     function addWeedLog(e) {
       e.preventDefault();
       const target = document.getElementById("weedBedSelect").value;
@@ -1669,7 +1770,6 @@
       saveState();
     }
 
-    /* 7. அறுவடை */
     function addHarvestLog(e) {
       e.preventDefault();
       const crop = document.getElementById("harvestCropSelect").value;
@@ -1697,7 +1797,6 @@
       saveState();
     }
 
-    /* 8. வரவு செலவு */
     function addFinanceLog(e) {
       e.preventDefault();
       const crop = document.getElementById("finCropSelect").value;
@@ -1733,7 +1832,6 @@
       saveState();
     }
 
-    /* 10. நாளை வேலை நோட்ஸ் */
     function addWorkNote(e) {
       e.preventDefault();
       const date = document.getElementById("noteDateInput").value;
@@ -1759,12 +1857,6 @@
       saveState();
     }
 
-    /*
-     * கடுமையான தேதி விதி:
-     * குறிப்பிட்ட தேதி / இடைவெளி நாளில் வரும் தேதியில் மட்டுமே நோட்டிபிகேஷன் உருவாகும்.
-     * முன்னாடி தேதிகளில் காட்டாது.
-     * "ஆம் / நிலுவை / இல்லை" கொடுத்து க்ளோஸ் செய்யாத தேதி வந்த வேலைகள் மறுநாளும் தொடரும்.
-     */
     function buildScheduledTasksForDate(targetDate, includeOverdueUnactioned = false) {
       const todayISO = getTodayISO();
       const tasks = [];
@@ -2412,7 +2504,7 @@
     }
 
     function exportFullBackupJSON() {
-      const payload = JSON.stringify(getLocalSnapshot(), null, 2);
+      const payload = JSON.stringify(window.getLocalSnapshot(), null, 2);
       const blob = new Blob([payload], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -2420,7 +2512,7 @@
       a.download = `sk-greens-backup-${getTodayISO()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      updateSyncStatus("Backup ஃபைல் சேமிக்கப்பட்டது");
+      window.updateSyncStatus("Backup ஃபைல் சேமிக்கப்பட்டது");
     }
 
     function restoreBackupJSON(event) {
@@ -2434,10 +2526,9 @@
             alert("சரியான பேக்கப் ஃபைல் அல்ல.");
             return;
           }
-          const base = defaultState();
-          state = { ...base, ...imported };
+          state = normalizeState({ ...imported, updatedAt: Date.now() });
           saveState();
-          updateSyncStatus("Backup ரீஸ்டோர் ஆனது");
+          window.updateSyncStatus("Backup ரீஸ்டோர் ஆனது");
           alert("டேட்டா வெற்றிகரமாக ரீஸ்டோர் செய்யப்பட்டது!");
         } catch (err) {
           alert("ஃபைலைப் படிக்க முடியவில்லை.");
@@ -2479,12 +2570,16 @@
 
     window.addEventListener("online", () => {
       updateOnlineBadge();
-      updateSyncStatus("Online திரும்பியது");
+      if (typeof window.pullStateFromFirestore === "function") {
+        window.pullStateFromFirestore();
+      } else {
+        window.updateSyncStatus("Online திரும்பியது");
+      }
     });
 
     window.addEventListener("offline", () => {
       updateOnlineBadge();
-      updateSyncStatus("Offline Mode");
+      window.updateSyncStatus("Offline Mode");
     });
 
     (function init() {
