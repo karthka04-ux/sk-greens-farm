@@ -109,6 +109,18 @@
       box-shadow: 0 1px 0 #c5d6c7;
     }
 
+    .sync-btn.undo-pill {
+      background: #fff8e1;
+      color: #8d4e00;
+      box-shadow: 0 3px 0 #e6c27a;
+    }
+
+    .sync-btn.redo-pill {
+      background: #e3f2fd;
+      color: #0d47a1;
+      box-shadow: 0 3px 0 #90caf9;
+    }
+
     .container {
       max-width: 920px;
       margin: 0 auto;
@@ -298,6 +310,36 @@
       box-shadow: 0 3px 0 #c17900;
     }
 
+    .btn-close-color {
+      background: linear-gradient(180deg, #ff7043, #e64a19);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #bf360c;
+    }
+
+    .btn-reopen-color {
+      background: linear-gradient(180deg, #29b6f6, #0288d1);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #01579b;
+    }
+
+    .btn-edit-color {
+      background: #1565c0;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #0d47a1;
+    }
+
+    .btn-undo-color {
+      background: #ffb300;
+      color: #1f2937;
+      box-shadow: 0 3px 0 #c67c00;
+    }
+
+    .btn-redo-color {
+      background: #5e35b1;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #311b92;
+    }
+
     .btn-red {
       background: #c62828;
       color: #fff;
@@ -314,6 +356,42 @@
       padding: 6px 10px;
       font-size: 12px;
       border-radius: 8px;
+    }
+
+    .action-cell-group {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .edit-modal-box {
+      background: #eef6ff;
+      border: 1.5px solid #90caf9;
+      border-left: 6px solid #1565c0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .edit-modal-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0d47a1;
+    }
+
+    .edit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .edit-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .alert-box {
@@ -375,7 +453,7 @@
     .table-wrap {
       overflow-x: auto;
       border-radius: 10px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #cbd5e1;
     }
 
     table {
@@ -387,15 +465,16 @@
 
     th, td {
       padding: 9px 10px;
-      border-bottom: 1px solid #e2e8f0;
+      border: 1px solid #e2e8f0;
       text-align: left;
       white-space: nowrap;
     }
 
     th {
-      background: #f1f8f2;
-      color: var(--green-dark);
+      background: #1565c0;
+      color: #ffffff;
       font-weight: 800;
+      border-color: #0d47a1;
     }
 
     .summary-grid {
@@ -467,22 +546,116 @@
       color: #7f1d1d;
     }
 
+    /* Single Combined Statement Box for Tab 9 */
+    .single-statement-box {
+      margin-top: 16px;
+      background: #ffffff;
+      border: 1.5px solid #90caf9;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .single-statement-header {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0d47a1;
+      background: #e3f2fd;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border-left: 5px solid #1565c0;
+    }
+
+    .statement-total-row td {
+      background: #cfd8dc !important;
+      font-weight: 800 !important;
+      color: #102a43 !important;
+    }
+
     .hidden {
       display: none !important;
     }
 
     @media print {
-      .nav-grid, .sync-btn, .btn, .plus-btn, .input-plus-row, .no-print {
+      .nav-grid,
+      .sync-bar,
+      #liveDateTimeDisplay,
+      .btn,
+      .plus-btn,
+      .input-plus-row,
+      .no-print,
+      form,
+      .edit-modal-box,
+      .section-header-row,
+      .sub-title,
+      .alert-box,
+      .banner-info,
+      .empty-note,
+      .task-card,
+      #overSprayAlertsContainer,
+      #todayTasksContainer,
+      #tomorrowTasksContainer,
+      #sprayOverHistoryContainer,
+      #reasonBar,
+      #tab9 .form-group,
+      #summaryGridContainer {
         display: none !important;
       }
+
       body {
-        background: #ffffff;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
       }
+
+      .app-header {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        padding: 10px 12px 8px !important;
+        border-bottom: 1.5px solid #000000;
+      }
+
+      .app-title {
+        color: #000000 !important;
+        font-size: 20px;
+      }
+
+      .app-subtitle {
+        color: #000000 !important;
+        margin: 4px 0 0 !important;
+        opacity: 1 !important;
+      }
+
+      .container {
+        padding: 8px 12px !important;
+        max-width: 100% !important;
+      }
+
       .card {
-        box-shadow: none;
-        border: 1px solid #ccc;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 6px 0 !important;
+        margin-bottom: 0 !important;
       }
+
       .tab-panel:not(.active-print-panel) {
+        display: none !important;
+      }
+
+      .table-wrap {
+        overflow: visible !important;
+        border: 1px solid #999 !important;
+      }
+
+      .single-statement-box {
+        box-shadow: none !important;
+        border: 1px solid #666 !important;
+      }
+
+      table th:last-child,
+      table td:last-child {
         display: none !important;
       }
     }
@@ -499,6 +672,8 @@
         <span id="onlineText">Online</span>
       </span>
       <span id="syncStatusText" class="status-pill">Firestore இணைகிறது...</span>
+      <button class="sync-btn undo-pill no-print" type="button" onclick="undoAction()">↶ முன்னாடி (Undo)</button>
+      <button class="sync-btn redo-pill no-print" type="button" onclick="redoAction()">↷ பின்னாடி (Redo)</button>
       <button id="syncNowBtn" class="sync-btn" type="button" onclick="syncNow()">Sync Now</button>
       <button class="sync-btn no-print" type="button" onclick="exportFullBackupJSON()">Backup சேவ்</button>
       <button class="sync-btn no-print" type="button" onclick="document.getElementById('restoreFileInput').click()">Restore</button>
@@ -520,11 +695,25 @@
       <button class="nav-btn" data-tab="tab10" onclick="switchTab('tab10')">10. நாளை வேலை நோட்ஸ்</button>
     </nav>
 
+    <!-- Universal Edit Panel -->
+    <div id="universalEditPanel" class="edit-modal-box hidden no-print">
+      <h3 id="editPanelTitle" class="edit-modal-title">பதிவைத் திருத்து (Edit)</h3>
+      <div id="editFieldsContainer" class="edit-grid"></div>
+      <div class="row-actions" style="margin-bottom:0;">
+        <button type="button" class="btn btn-primary" onclick="saveEditedRecord()">மாற்றம் சேமி</button>
+        <button type="button" class="btn btn-slate" onclick="cancelEditRecord()">ரத்து செய்</button>
+      </div>
+    </div>
+
     <!-- 1. இன்றைய வேலைகள் -->
     <section id="tab1" class="card tab-panel active-print-panel">
       <div class="section-header-row">
         <h2 class="section-title">இன்றைய வேலைகள் &amp; அலர்ட் (<span id="todayDateLabel"></span>)</h2>
-        <button class="btn btn-slate btn-sm no-print" type="button" onclick="printCurrentSection('tab1')">Print</button>
+        <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-undo-color btn-sm" type="button" onclick="undoAction()">↶ முன்னாடி</button>
+          <button class="btn btn-redo-color btn-sm" type="button" onclick="redoAction()">↷ பின்னாடி</button>
+          <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab1')">Print</button>
+        </div>
       </div>
 
       <div id="overSprayAlertsContainer"></div>
@@ -558,7 +747,7 @@
               <th>வேலை</th>
               <th>நிலை</th>
               <th>காரணம்</th>
-              <th>நீக்கு</th>
+              <th>செயல்</th>
             </tr>
           </thead>
           <tbody id="taskHistoryBody"></tbody>
@@ -571,6 +760,8 @@
       <div class="section-header-row">
         <h2 class="section-title">புதிய நடவு &amp; க்ளோஸ்</h2>
         <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-undo-color btn-sm" type="button" onclick="undoAction()">↶ முன்னாடி</button>
+          <button class="btn btn-redo-color btn-sm" type="button" onclick="redoAction()">↷ பின்னாடி</button>
           <button class="btn btn-green btn-sm" type="button" onclick="exportPlantingsCSV()">Excel / CSV</button>
           <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab2')">Print</button>
         </div>
@@ -658,6 +849,7 @@
               <th>நடவு தேதி</th>
               <th>தண்ணி/மருந்து/உரம்</th>
               <th>நிலை</th>
+              <th>க்ளோஸ் தேதி</th>
               <th>செயல்</th>
             </tr>
           </thead>
@@ -671,6 +863,8 @@
       <div class="section-header-row">
         <h2 class="section-title">தண்ணி பாசனப் பதிவு</h2>
         <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-undo-color btn-sm" type="button" onclick="undoAction()">↶ முன்னாடி</button>
+          <button class="btn btn-redo-color btn-sm" type="button" onclick="redoAction()">↷ பின்னாடி</button>
           <button class="btn btn-green btn-sm" type="button" onclick="exportWaterCSV()">Excel / CSV</button>
           <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab3')">Print</button>
         </div>
@@ -721,7 +915,7 @@
               <th>பயிர் / பாத்தி</th>
               <th>அடுத்த தேதி</th>
               <th>குறிப்பு</th>
-              <th>நீக்கு</th>
+              <th>செயல்</th>
             </tr>
           </thead>
           <tbody id="waterTableBody"></tbody>
@@ -734,6 +928,8 @@
       <div class="section-header-row">
         <h2 class="section-title">மருந்து &amp; வளர்ச்சி நிலை</h2>
         <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-undo-color btn-sm" type="button" onclick="undoAction()">↶ முன்னாடி</button>
+          <button class="btn btn-redo-color btn-sm" type="button" onclick="redoAction()">↷ பின்னாடி</button>
           <button class="btn btn-green btn-sm" type="button" onclick="exportSprayCSV()">Excel / CSV</button>
           <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab4')">Print</button>
         </div>
@@ -807,7 +1003,7 @@
               <th>வளர்ச்சி</th>
               <th>அடுத்த தேதி</th>
               <th>குறிப்பு</th>
-              <th>நீக்கு</th>
+              <th>செயல்</th>
             </tr>
           </thead>
           <tbody id="sprayTableBody"></tbody>
@@ -820,6 +1016,8 @@
       <div class="section-header-row">
         <h2 class="section-title">அடி உரம் பதிவு</h2>
         <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-undo-color btn-sm" type="button" onclick="undoAction()">↶ முன்னாடி</button>
+          <button class="btn btn-redo-color btn-sm" type="button" onclick="redoAction()">↷ பின்னாடி</button>
           <button class="btn btn-green btn-sm" type="button" onclick="exportBasalCSV()">Excel / CSV</button>
           <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab5')">Print</button>
         </div>
@@ -885,7 +1083,7 @@
               <th>அளவு</th>
               <th>அடுத்த தேதி</th>
               <th>குறிப்பு</th>
-              <th>நீக்கு</th>
+              <th>செயல்</th>
             </tr>
           </thead>
           <tbody id="basalTableBody"></tbody>
@@ -898,6 +1096,8 @@
       <div class="section-header-row">
         <h2 class="section-title">களை &amp; பாத்தி பராமரிப்பு</h2>
         <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-undo-color btn-sm" type="button" onclick="undoAction()">↶ முன்னாடி</button>
+          <button class="btn btn-redo-color btn-sm" type="button" onclick="redoAction()">↷ பின்னாடி</button>
           <button class="btn btn-green btn-sm" type="button" onclick="exportWeedCSV()">Excel / CSV</button>
           <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab6')">Print</button>
         </div>
@@ -957,7 +1157,7 @@
               <th>வேலை</th>
               <th>அடுத்த தேதி</th>
               <th>குறிப்பு</th>
-              <th>நீக்கு</th>
+              <th>செயல்</th>
             </tr>
           </thead>
           <tbody id="weedTableBody"></tbody>
@@ -970,6 +1170,8 @@
       <div class="section-header-row">
         <h2 class="section-title">அறுவடை பதிவு</h2>
         <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-undo-color btn-sm" type="button" onclick="undoAction()">↶ முன்னாடி</button>
+          <button class="btn btn-redo-color btn-sm" type="button" onclick="redoAction()">↷ பின்னாடி</button>
           <button class="btn btn-green btn-sm" type="button" onclick="exportHarvestCSV()">Excel / CSV</button>
           <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab7')">Print</button>
         </div>
@@ -1021,7 +1223,7 @@
               <th>பயிர்</th>
               <th>அளவு</th>
               <th>குறிப்பு</th>
-              <th>நீக்கு</th>
+              <th>செயல்</th>
             </tr>
           </thead>
           <tbody id="harvestTableBody"></tbody>
@@ -1033,7 +1235,11 @@
     <section id="tab8" class="card tab-panel hidden">
       <div class="section-header-row">
         <h2 class="section-title">வரவு செலவு கணக்கு (Expense &amp; Income)</h2>
-        <button class="btn btn-slate btn-sm no-print" type="button" onclick="printCurrentSection('tab8')">Print</button>
+        <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-undo-color btn-sm" type="button" onclick="undoAction()">↶ முன்னாடி</button>
+          <button class="btn btn-redo-color btn-sm" type="button" onclick="redoAction()">↷ பின்னாடி</button>
+          <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab8')">Print</button>
+        </div>
       </div>
 
       <div class="row-actions no-print">
@@ -1095,7 +1301,7 @@
               <th>பிரிவு</th>
               <th>தொகை (₹)</th>
               <th>குறிப்பு</th>
-              <th>நீக்கு</th>
+              <th>செயல்</th>
             </tr>
           </thead>
           <tbody id="financeTableBody"></tbody>
@@ -1108,6 +1314,8 @@
       <div class="section-header-row">
         <h2 class="section-title">நிலை &amp; சார்ட்</h2>
         <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-undo-color btn-sm" type="button" onclick="undoAction()">↶ முன்னாடி</button>
+          <button class="btn btn-redo-color btn-sm" type="button" onclick="redoAction()">↷ பின்னாடி</button>
           <button class="btn btn-green btn-sm" type="button" onclick="exportSummaryCSV()">Excel / CSV</button>
           <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab9')">Print</button>
         </div>
@@ -1120,6 +1328,7 @@
         </select>
       </div>
       <div id="summaryGridContainer" class="summary-grid"></div>
+      <div id="cropDetailedReportContainer" class="single-statement-box"></div>
     </section>
 
     <!-- 10. நாளை வேலை நோட்ஸ் -->
@@ -1127,6 +1336,8 @@
       <div class="section-header-row">
         <h2 class="section-title">நாளை வேலை நோட்ஸ்</h2>
         <div class="row-actions no-print" style="margin-bottom:0;">
+          <button class="btn btn-undo-color btn-sm" type="button" onclick="undoAction()">↶ முன்னாடி</button>
+          <button class="btn btn-redo-color btn-sm" type="button" onclick="redoAction()">↷ பின்னாடி</button>
           <button class="btn btn-green btn-sm" type="button" onclick="exportNotesCSV()">Excel / CSV</button>
           <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab10')">Print</button>
         </div>
@@ -1171,7 +1382,7 @@
               <th>வேலை</th>
               <th>பயிர் / பாத்தி</th>
               <th>குறிப்பு</th>
-              <th>நீக்கு</th>
+              <th>செயல்</th>
             </tr>
           </thead>
           <tbody id="notesTableBody"></tbody>
@@ -1276,7 +1487,7 @@
 
   <!-- Main App Logic -->
   <script>
-    const LOCAL_KEY = "skGreensFarmFinalV12";
+    const LOCAL_KEY = "skGreensFarmFinalV14";
 
     function getTodayISO() {
       const d = new Date();
@@ -1396,7 +1607,64 @@
     }
 
     let state = loadState();
+    let undoStack = [];
+    let redoStack = [];
     let pendingTaskAction = null;
+    let activeEditContext = null;
+
+    function cloneDataOnly(obj) {
+      const copy = JSON.parse(JSON.stringify(obj));
+      delete copy.updatedAt;
+      return copy;
+    }
+
+    function pushUndoSnapshot(prevSnapshot) {
+      if (!prevSnapshot) return;
+      undoStack.push(prevSnapshot);
+      if (undoStack.length > 40) undoStack.shift();
+      redoStack = [];
+    }
+
+    function undoAction() {
+      if (undoStack.length === 0) {
+        window.updateSyncStatus("முன்னாடி போக (Undo) மாற்றங்கள் இல்லை");
+        return;
+      }
+      const currentSnap = cloneDataOnly(state);
+      redoStack.push(currentSnap);
+      const prevSnap = undoStack.pop();
+      state = normalizeState({ ...prevSnap, updatedAt: Date.now() });
+      activeEditContext = null;
+      document.getElementById("universalEditPanel").classList.add("hidden");
+      persistOnly(state);
+      window.updateSyncStatus(`முன்னாடி திரும்பியது (Undo) — ${undoStack.length} படி மீதம்`);
+    }
+
+    function redoAction() {
+      if (redoStack.length === 0) {
+        window.updateSyncStatus("பின்னாடி போக (Redo) மாற்றங்கள் இல்லை");
+        return;
+      }
+      const currentSnap = cloneDataOnly(state);
+      undoStack.push(currentSnap);
+      const nextSnap = redoStack.pop();
+      state = normalizeState({ ...nextSnap, updatedAt: Date.now() });
+      activeEditContext = null;
+      document.getElementById("universalEditPanel").classList.add("hidden");
+      persistOnly(state);
+      window.updateSyncStatus(`பின்னாடி சென்றது (Redo) — ${redoStack.length} படி மீதம்`);
+    }
+
+    function persistOnly(snapshotObj) {
+      snapshotObj.updatedAt = Date.now();
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(snapshotObj));
+      renderAll();
+      if (typeof window.pushStateToFirestore === "function") {
+        window.pushStateToFirestore(window.getLocalSnapshot());
+      } else {
+        window.updateSyncStatus(navigator.onLine ? "Local சேமிக்கப்பட்டது" : "Offline சேமிக்கப்பட்டது");
+      }
+    }
 
     window.getLocalSnapshot = function() {
       return JSON.parse(JSON.stringify(state));
@@ -1413,15 +1681,11 @@
       if (el) el.textContent = msg;
     };
 
-    function saveState() {
-      state.updatedAt = Date.now();
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
-      renderAll();
-      if (typeof window.pushStateToFirestore === "function") {
-        window.pushStateToFirestore(window.getLocalSnapshot());
-      } else {
-        window.updateSyncStatus(navigator.onLine ? "Local சேமிக்கப்பட்டது" : "Offline சேமிக்கப்பட்டது");
+    function saveState(prevSnapshot = null) {
+      if (prevSnapshot) {
+        pushUndoSnapshot(prevSnapshot);
       }
+      persistOnly(state);
     }
 
     function updateOnlineBadge() {
@@ -1500,9 +1764,10 @@
     function addCustomCrop() {
       const name = prompt("புதிய பயிர் பெயரை உள்ளிடவும்:");
       if (!name || !name.trim()) return;
+      const prev = cloneDataOnly(state);
       const trimmed = name.trim();
       if (!state.crops.includes(trimmed)) state.crops.push(trimmed);
-      saveState();
+      saveState(prev);
       ["plantCropSelect", "harvestCropSelect", "finCropSelect"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = trimmed;
@@ -1512,9 +1777,10 @@
     function addCustomBed() {
       const name = prompt("புதிய பாத்தி / குரோ பேக் பெயரை உள்ளிடவும்:");
       if (!name || !name.trim()) return;
+      const prev = cloneDataOnly(state);
       const trimmed = name.trim();
       if (!state.beds.includes(trimmed)) state.beds.push(trimmed);
-      saveState();
+      saveState(prev);
       const el = document.getElementById("plantBedSelect");
       if (el) el.value = trimmed;
     }
@@ -1522,9 +1788,10 @@
     function addCustomTarget(targetSelectId) {
       const name = prompt("புதிய பயிர் / பாத்தி பெயரை உள்ளிடவும்:");
       if (!name || !name.trim()) return;
+      const prev = cloneDataOnly(state);
       const trimmed = name.trim();
       if (!state.beds.includes(trimmed)) state.beds.push(trimmed);
-      saveState();
+      saveState(prev);
       const el = document.getElementById(targetSelectId);
       if (el) el.value = trimmed;
     }
@@ -1532,9 +1799,10 @@
     function addCustomSprayName() {
       const name = prompt("புதிய மருந்து பெயரை உள்ளிடவும்:");
       if (!name || !name.trim()) return;
+      const prev = cloneDataOnly(state);
       const trimmed = name.trim();
       if (!state.sprayNames.includes(trimmed)) state.sprayNames.push(trimmed);
-      saveState();
+      saveState(prev);
       const el = document.getElementById("sprayNameSelect");
       if (el) el.value = trimmed;
     }
@@ -1542,9 +1810,10 @@
     function addCustomBasalName() {
       const name = prompt("புதிய அடி உரம் பெயரை உள்ளிடவும்:");
       if (!name || !name.trim()) return;
+      const prev = cloneDataOnly(state);
       const trimmed = name.trim();
       if (!state.basalNames.includes(trimmed)) state.basalNames.push(trimmed);
-      saveState();
+      saveState(prev);
       const el = document.getElementById("basalNameSelect");
       if (el) el.value = trimmed;
     }
@@ -1552,9 +1821,10 @@
     function addCustomWeedWork() {
       const name = prompt("புதிய களை / பாத்தி வேலை வகையை உள்ளிடவும்:");
       if (!name || !name.trim()) return;
+      const prev = cloneDataOnly(state);
       const trimmed = name.trim();
       if (!state.weedWorks.includes(trimmed)) state.weedWorks.push(trimmed);
-      saveState();
+      saveState(prev);
       const el = document.getElementById("weedWorkSelect");
       if (el) el.value = trimmed;
     }
@@ -1562,9 +1832,10 @@
     function addCustomCategory() {
       const name = prompt("புதிய செலவு / வரவு பிரிவை உள்ளிடவும்:");
       if (!name || !name.trim()) return;
+      const prev = cloneDataOnly(state);
       const trimmed = name.trim();
       if (!state.finCategories.includes(trimmed)) state.finCategories.push(trimmed);
-      saveState();
+      saveState(prev);
       const el = document.getElementById("finCategorySelect");
       if (el) el.value = trimmed;
     }
@@ -1572,15 +1843,233 @@
     function addCustomNoteWorkType() {
       const name = prompt("புதிய வேலை வகையை உள்ளிடவும்:");
       if (!name || !name.trim()) return;
+      const prev = cloneDataOnly(state);
       const trimmed = name.trim();
       if (!state.noteWorkTypes.includes(trimmed)) state.noteWorkTypes.push(trimmed);
-      saveState();
+      saveState(prev);
       const el = document.getElementById("noteWorkTypeSelect");
       if (el) el.value = trimmed;
     }
 
+    function openEditRecord(type, id) {
+      let record = null;
+      if (type === "planting") record = state.plantings.find(x => x.id === id);
+      else if (type === "water") record = state.waterLogs.find(x => x.id === id);
+      else if (type === "spray") record = state.sprayLogs.find(x => x.id === id);
+      else if (type === "basal") record = state.basalLogs.find(x => x.id === id);
+      else if (type === "weed") record = state.weedLogs.find(x => x.id === id);
+      else if (type === "harvest") record = state.harvestLogs.find(x => x.id === id);
+      else if (type === "finance") record = state.financeLogs.find(x => x.id === id);
+      else if (type === "note") record = state.workNotes.find(x => x.id === id);
+      else if (type === "taskHistory") record = state.taskHistory.find(x => x.id === id);
+
+      if (!record) return;
+      activeEditContext = { type, id };
+
+      const panel = document.getElementById("universalEditPanel");
+      const titleEl = document.getElementById("editPanelTitle");
+      const container = document.getElementById("editFieldsContainer");
+
+      let fieldsHTML = "";
+      if (type === "planting") {
+        titleEl.textContent = "நடவு பதிவைத் திருத்து (Edit Planting)";
+        fieldsHTML = `
+          <div class="form-group"><label>பயிர் பெயர்</label><input type="text" id="edit_crop" value="${escapeHTML(record.crop)}" /></div>
+          <div class="form-group"><label>பாத்தி / குரோ பேக்</label><input type="text" id="edit_bed" value="${escapeHTML(record.bed)}" /></div>
+          <div class="form-group"><label>நடவு தேதி</label><input type="date" id="edit_date" value="${escapeHTML(record.date)}" /></div>
+          <div class="form-group"><label>க்ளோஸ் தேதி</label><input type="date" id="edit_closedDate" value="${escapeHTML(record.closedDate || "")}" /></div>
+          <div class="form-group"><label>குறிப்பு</label><input type="text" id="edit_note" value="${escapeHTML(record.note || "")}" /></div>
+        `;
+      } else if (type === "water") {
+        titleEl.textContent = "தண்ணி பதிவைத் திருத்து (Edit Water)";
+        fieldsHTML = `
+          <div class="form-group"><label>பயிர் / பாத்தி</label><input type="text" id="edit_target" value="${escapeHTML(record.target)}" /></div>
+          <div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(record.date)}" /></div>
+          <div class="form-group"><label>அடுத்த தேதி</label><input type="date" id="edit_nextDate" value="${escapeHTML(record.nextDate || "")}" /></div>
+          <div class="form-group"><label>குறிப்பு</label><input type="text" id="edit_note" value="${escapeHTML(record.note || "")}" /></div>
+        `;
+      } else if (type === "spray") {
+        titleEl.textContent = "மருந்து பதிவைத் திருத்து (Edit Spray)";
+        fieldsHTML = `
+          <div class="form-group"><label>பயிர் / பாத்தி</label><input type="text" id="edit_target" value="${escapeHTML(record.target)}" /></div>
+          <div class="form-group"><label>மருந்து பெயர்</label><input type="text" id="edit_sprayName" value="${escapeHTML(record.sprayName)}" /></div>
+          <div class="form-group"><label>வளர்ச்சி நிலை</label><input type="text" id="edit_growth" value="${escapeHTML(record.growth || "")}" /></div>
+          <div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(record.date)}" /></div>
+          <div class="form-group"><label>அடுத்த தேதி</label><input type="date" id="edit_nextDate" value="${escapeHTML(record.nextDate || "")}" /></div>
+          <div class="form-group"><label>குறிப்பு</label><input type="text" id="edit_note" value="${escapeHTML(record.note || "")}" /></div>
+        `;
+      } else if (type === "basal") {
+        titleEl.textContent = "அடி உரம் பதிவைத் திருத்து (Edit Basal)";
+        fieldsHTML = `
+          <div class="form-group"><label>பயிர் / பாத்தி</label><input type="text" id="edit_target" value="${escapeHTML(record.target)}" /></div>
+          <div class="form-group"><label>உரம் பெயர்</label><input type="text" id="edit_basalName" value="${escapeHTML(record.basalName)}" /></div>
+          <div class="form-group"><label>அளவு / நிலை</label><input type="text" id="edit_level" value="${escapeHTML(record.level || "")}" /></div>
+          <div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(record.date)}" /></div>
+          <div class="form-group"><label>அடுத்த தேதி</label><input type="date" id="edit_nextDate" value="${escapeHTML(record.nextDate || "")}" /></div>
+          <div class="form-group"><label>குறிப்பு</label><input type="text" id="edit_note" value="${escapeHTML(record.note || "")}" /></div>
+        `;
+      } else if (type === "weed") {
+        titleEl.textContent = "களை & பாத்தி பதிவைத் திருத்து (Edit Weed)";
+        fieldsHTML = `
+          <div class="form-group"><label>பாத்தி / பயிர்</label><input type="text" id="edit_target" value="${escapeHTML(record.target)}" /></div>
+          <div class="form-group"><label>வேலை வகை</label><input type="text" id="edit_workType" value="${escapeHTML(record.workType)}" /></div>
+          <div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(record.date)}" /></div>
+          <div class="form-group"><label>அடுத்த தேதி</label><input type="date" id="edit_nextDate" value="${escapeHTML(record.nextDate || "")}" /></div>
+          <div class="form-group"><label>குறிப்பு</label><input type="text" id="edit_note" value="${escapeHTML(record.note || "")}" /></div>
+        `;
+      } else if (type === "harvest") {
+        titleEl.textContent = "அறுவடை பதிவைத் திருத்து (Edit Harvest)";
+        fieldsHTML = `
+          <div class="form-group"><label>பயிர் பெயர்</label><input type="text" id="edit_crop" value="${escapeHTML(record.crop)}" /></div>
+          <div class="form-group"><label>அளவு</label><input type="number" step="0.01" id="edit_qty" value="${escapeHTML(record.qty)}" /></div>
+          <div class="form-group"><label>அலகு</label><input type="text" id="edit_unit" value="${escapeHTML(record.unit)}" /></div>
+          <div class="form-group"><label>அறுவடை தேதி</label><input type="date" id="edit_date" value="${escapeHTML(record.date)}" /></div>
+          <div class="form-group"><label>குறிப்பு</label><input type="text" id="edit_note" value="${escapeHTML(record.note || "")}" /></div>
+        `;
+      } else if (type === "finance") {
+        titleEl.textContent = "வரவு செலவு பதிவைத் திருத்து (Edit Finance)";
+        fieldsHTML = `
+          <div class="form-group"><label>பயிர் பெயர்</label><input type="text" id="edit_crop" value="${escapeHTML(record.crop)}" /></div>
+          <div class="form-group"><label>வகை</label>
+            <select id="edit_type">
+              <option value="செலவு" ${record.type === "செலவு" ? "selected" : ""}>செலவு</option>
+              <option value="வரவு" ${record.type === "வரவு" ? "selected" : ""}>வரவு</option>
+            </select>
+          </div>
+          <div class="form-group"><label>பிரிவு</label><input type="text" id="edit_category" value="${escapeHTML(record.category)}" /></div>
+          <div class="form-group"><label>தொகை (₹)</label><input type="number" step="0.01" id="edit_amount" value="${escapeHTML(record.amount)}" /></div>
+          <div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(record.date)}" /></div>
+          <div class="form-group"><label>குறிப்பு</label><input type="text" id="edit_note" value="${escapeHTML(record.note || "")}" /></div>
+        `;
+      } else if (type === "note") {
+        titleEl.textContent = "நோட்ஸ் பதிவைத் திருத்து (Edit Note)";
+        fieldsHTML = `
+          <div class="form-group"><label>வேலை தேதி</label><input type="date" id="edit_date" value="${escapeHTML(record.date)}" /></div>
+          <div class="form-group"><label>வேலை வகை</label><input type="text" id="edit_workType" value="${escapeHTML(record.workType)}" /></div>
+          <div class="form-group"><label>பயிர் / பாத்தி</label><input type="text" id="edit_target" value="${escapeHTML(record.target)}" /></div>
+          <div class="form-group"><label>குறிப்பு</label><input type="text" id="edit_note" value="${escapeHTML(record.note || "")}" /></div>
+        `;
+      } else if (type === "taskHistory") {
+        titleEl.textContent = "வேலை வரலாற்றைத் திருத்து (Edit Task History)";
+        fieldsHTML = `
+          <div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(record.date)}" /></div>
+          <div class="form-group"><label>பயிர் / பாத்தி</label><input type="text" id="edit_target" value="${escapeHTML(record.target)}" /></div>
+          <div class="form-group"><label>வேலை</label><input type="text" id="edit_workName" value="${escapeHTML(record.workName)}" /></div>
+          <div class="form-group"><label>நிலை</label><input type="text" id="edit_status" value="${escapeHTML(record.status)}" /></div>
+          <div class="form-group"><label>காரணம்</label><input type="text" id="edit_reason" value="${escapeHTML(record.reason || "")}" /></div>
+        `;
+      }
+
+      container.innerHTML = fieldsHTML;
+      panel.classList.remove("hidden");
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function saveEditedRecord() {
+      if (!activeEditContext) return;
+      const { type, id } = activeEditContext;
+      const prev = cloneDataOnly(state);
+
+      if (type === "planting") {
+        const rec = state.plantings.find(x => x.id === id);
+        if (rec) {
+          rec.crop = document.getElementById("edit_crop").value.trim() || rec.crop;
+          rec.bed = document.getElementById("edit_bed").value.trim() || rec.bed;
+          rec.date = document.getElementById("edit_date").value || rec.date;
+          const cDate = document.getElementById("edit_closedDate").value;
+          rec.closedDate = cDate;
+          rec.closed = Boolean(cDate);
+          rec.note = document.getElementById("edit_note").value.trim();
+        }
+      } else if (type === "water") {
+        const rec = state.waterLogs.find(x => x.id === id);
+        if (rec) {
+          rec.target = document.getElementById("edit_target").value.trim() || rec.target;
+          rec.date = document.getElementById("edit_date").value || rec.date;
+          rec.nextDate = document.getElementById("edit_nextDate").value;
+          rec.note = document.getElementById("edit_note").value.trim();
+        }
+      } else if (type === "spray") {
+        const rec = state.sprayLogs.find(x => x.id === id);
+        if (rec) {
+          rec.target = document.getElementById("edit_target").value.trim() || rec.target;
+          rec.sprayName = document.getElementById("edit_sprayName").value.trim() || rec.sprayName;
+          rec.growth = document.getElementById("edit_growth").value.trim();
+          rec.date = document.getElementById("edit_date").value || rec.date;
+          rec.nextDate = document.getElementById("edit_nextDate").value;
+          rec.note = document.getElementById("edit_note").value.trim();
+          recalculateOverSprayHistory();
+        }
+      } else if (type === "basal") {
+        const rec = state.basalLogs.find(x => x.id === id);
+        if (rec) {
+          rec.target = document.getElementById("edit_target").value.trim() || rec.target;
+          rec.basalName = document.getElementById("edit_basalName").value.trim() || rec.basalName;
+          rec.level = document.getElementById("edit_level").value.trim();
+          rec.date = document.getElementById("edit_date").value || rec.date;
+          rec.nextDate = document.getElementById("edit_nextDate").value;
+          rec.note = document.getElementById("edit_note").value.trim();
+        }
+      } else if (type === "weed") {
+        const rec = state.weedLogs.find(x => x.id === id);
+        if (rec) {
+          rec.target = document.getElementById("edit_target").value.trim() || rec.target;
+          rec.workType = document.getElementById("edit_workType").value.trim() || rec.workType;
+          rec.date = document.getElementById("edit_date").value || rec.date;
+          rec.nextDate = document.getElementById("edit_nextDate").value;
+          rec.note = document.getElementById("edit_note").value.trim();
+        }
+      } else if (type === "harvest") {
+        const rec = state.harvestLogs.find(x => x.id === id);
+        if (rec) {
+          rec.crop = document.getElementById("edit_crop").value.trim() || rec.crop;
+          rec.qty = parseFloat(document.getElementById("edit_qty").value) || 0;
+          rec.unit = document.getElementById("edit_unit").value.trim() || rec.unit;
+          rec.date = document.getElementById("edit_date").value || rec.date;
+          rec.note = document.getElementById("edit_note").value.trim();
+        }
+      } else if (type === "finance") {
+        const rec = state.financeLogs.find(x => x.id === id);
+        if (rec) {
+          rec.crop = document.getElementById("edit_crop").value.trim() || rec.crop;
+          rec.type = document.getElementById("edit_type").value || rec.type;
+          rec.category = document.getElementById("edit_category").value.trim() || rec.category;
+          rec.amount = parseFloat(document.getElementById("edit_amount").value) || 0;
+          rec.date = document.getElementById("edit_date").value || rec.date;
+          rec.note = document.getElementById("edit_note").value.trim();
+        }
+      } else if (type === "note") {
+        const rec = state.workNotes.find(x => x.id === id);
+        if (rec) {
+          rec.date = document.getElementById("edit_date").value || rec.date;
+          rec.workType = document.getElementById("edit_workType").value.trim() || rec.workType;
+          rec.target = document.getElementById("edit_target").value.trim() || rec.target;
+          rec.note = document.getElementById("edit_note").value.trim();
+        }
+      } else if (type === "taskHistory") {
+        const rec = state.taskHistory.find(x => x.id === id);
+        if (rec) {
+          rec.date = document.getElementById("edit_date").value || rec.date;
+          rec.target = document.getElementById("edit_target").value.trim() || rec.target;
+          rec.workName = document.getElementById("edit_workName").value.trim() || rec.workName;
+          rec.status = document.getElementById("edit_status").value.trim() || rec.status;
+          rec.reason = document.getElementById("edit_reason").value.trim() || "-";
+        }
+      }
+
+      activeEditContext = null;
+      document.getElementById("universalEditPanel").classList.add("hidden");
+      saveState(prev);
+    }
+
+    function cancelEditRecord() {
+      activeEditContext = null;
+      document.getElementById("universalEditPanel").classList.add("hidden");
+    }
+
     function addPlanting(e) {
       e.preventDefault();
+      const prev = cloneDataOnly(state);
       const crop = document.getElementById("plantCropSelect").value;
       const bed = document.getElementById("plantBedSelect").value;
       const date = document.getElementById("plantDateInput").value;
@@ -1604,23 +2093,33 @@
         basalDays,
         basalDate,
         note,
-        closed: false
+        closed: false,
+        closedDate: ""
       });
 
       document.getElementById("plantingForm").reset();
       document.getElementById("plantDateInput").value = getTodayISO();
-      saveState();
+      saveState(prev);
     }
 
     function toggleClosePlanting(id) {
       const item = state.plantings.find(p => p.id === id);
       if (!item) return;
+      const prev = cloneDataOnly(state);
       item.closed = !item.closed;
-      saveState();
+      item.closedDate = item.closed ? getTodayISO() : "";
+      saveState(prev);
+    }
+
+    function deletePlantingRecord(id) {
+      const prev = cloneDataOnly(state);
+      state.plantings = state.plantings.filter(p => p.id !== id);
+      saveState(prev);
     }
 
     function addWaterLog(e) {
       e.preventDefault();
+      const prev = cloneDataOnly(state);
       const target = document.getElementById("waterTargetSelect").value;
       const date = document.getElementById("waterDateInput").value;
       const nextDays = document.getElementById("waterNextDaysInput").value;
@@ -1638,16 +2137,18 @@
 
       document.getElementById("waterForm").reset();
       document.getElementById("waterDateInput").value = getTodayISO();
-      saveState();
+      saveState(prev);
     }
 
     function deleteWaterLog(id) {
+      const prev = cloneDataOnly(state);
       state.waterLogs = state.waterLogs.filter(x => x.id !== id);
-      saveState();
+      saveState(prev);
     }
 
     function addSprayLog(e) {
       e.preventDefault();
+      const prev = cloneDataOnly(state);
       const target = document.getElementById("sprayTargetSelect").value;
       const sprayName = document.getElementById("sprayNameSelect").value;
       const growth = document.getElementById("sprayGrowthSelect").value;
@@ -1670,13 +2171,14 @@
       recalculateOverSprayHistory();
       document.getElementById("sprayForm").reset();
       document.getElementById("sprayDateInput").value = getTodayISO();
-      saveState();
+      saveState(prev);
     }
 
     function deleteSprayLog(id) {
+      const prev = cloneDataOnly(state);
       state.sprayLogs = state.sprayLogs.filter(x => x.id !== id);
       recalculateOverSprayHistory();
-      saveState();
+      saveState(prev);
     }
 
     function recalculateOverSprayHistory() {
@@ -1704,14 +2206,16 @@
     }
 
     function dismissOverSprayAlert(alertId) {
+      const prev = cloneDataOnly(state);
       if (!state.dismissedOverSprayIds.includes(alertId)) {
         state.dismissedOverSprayIds.push(alertId);
       }
-      saveState();
+      saveState(prev);
     }
 
     function addBasalLog(e) {
       e.preventDefault();
+      const prev = cloneDataOnly(state);
       const target = document.getElementById("basalTargetSelect").value;
       const basalName = document.getElementById("basalNameSelect").value;
       const level = document.getElementById("basalLevelInput").value.trim();
@@ -1733,16 +2237,18 @@
 
       document.getElementById("basalForm").reset();
       document.getElementById("basalDateInput").value = getTodayISO();
-      saveState();
+      saveState(prev);
     }
 
     function deleteBasalLog(id) {
+      const prev = cloneDataOnly(state);
       state.basalLogs = state.basalLogs.filter(x => x.id !== id);
-      saveState();
+      saveState(prev);
     }
 
     function addWeedLog(e) {
       e.preventDefault();
+      const prev = cloneDataOnly(state);
       const target = document.getElementById("weedBedSelect").value;
       const workType = document.getElementById("weedWorkSelect").value;
       const date = document.getElementById("weedDateInput").value;
@@ -1762,16 +2268,18 @@
 
       document.getElementById("weedForm").reset();
       document.getElementById("weedDateInput").value = getTodayISO();
-      saveState();
+      saveState(prev);
     }
 
     function deleteWeedLog(id) {
+      const prev = cloneDataOnly(state);
       state.weedLogs = state.weedLogs.filter(x => x.id !== id);
-      saveState();
+      saveState(prev);
     }
 
     function addHarvestLog(e) {
       e.preventDefault();
+      const prev = cloneDataOnly(state);
       const crop = document.getElementById("harvestCropSelect").value;
       const qty = parseFloat(document.getElementById("harvestQtyInput").value) || 0;
       const unit = document.getElementById("harvestUnitSelect").value;
@@ -1789,16 +2297,18 @@
 
       document.getElementById("harvestForm").reset();
       document.getElementById("harvestDateInput").value = getTodayISO();
-      saveState();
+      saveState(prev);
     }
 
     function deleteHarvestLog(id) {
+      const prev = cloneDataOnly(state);
       state.harvestLogs = state.harvestLogs.filter(x => x.id !== id);
-      saveState();
+      saveState(prev);
     }
 
     function addFinanceLog(e) {
       e.preventDefault();
+      const prev = cloneDataOnly(state);
       const crop = document.getElementById("finCropSelect").value;
       const type = document.getElementById("finTypeSelect").value;
       const category = document.getElementById("finCategorySelect").value;
@@ -1818,22 +2328,25 @@
 
       document.getElementById("financeForm").reset();
       document.getElementById("finDateInput").value = getTodayISO();
-      saveState();
+      saveState(prev);
     }
 
     function deleteFinanceLog(id) {
+      const prev = cloneDataOnly(state);
       state.financeLogs = state.financeLogs.filter(x => x.id !== id);
-      saveState();
+      saveState(prev);
     }
 
     function deleteAllFinance() {
       if (!confirm("எல்லா வரவு செலவு கணக்குகளையும் அழிக்கவா?")) return;
+      const prev = cloneDataOnly(state);
       state.financeLogs = [];
-      saveState();
+      saveState(prev);
     }
 
     function addWorkNote(e) {
       e.preventDefault();
+      const prev = cloneDataOnly(state);
       const date = document.getElementById("noteDateInput").value;
       const workType = document.getElementById("noteWorkTypeSelect").value;
       const target = document.getElementById("noteTargetSelect").value;
@@ -1849,12 +2362,13 @@
 
       document.getElementById("notesForm").reset();
       document.getElementById("noteDateInput").value = addDaysISO(getTodayISO(), 1);
-      saveState();
+      saveState(prev);
     }
 
     function deleteWorkNote(id) {
+      const prev = cloneDataOnly(state);
       state.workNotes = state.workNotes.filter(x => x.id !== id);
-      saveState();
+      saveState(prev);
     }
 
     function buildScheduledTasksForDate(targetDate, includeOverdueUnactioned = false) {
@@ -1999,6 +2513,7 @@
 
     function confirmTaskAction() {
       if (!pendingTaskAction) return;
+      const prev = cloneDataOnly(state);
       const reason = document.getElementById("actionReasonInput").value.trim();
       state.taskHistory.unshift({
         id: "th_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
@@ -2011,7 +2526,7 @@
       });
       pendingTaskAction = null;
       document.getElementById("reasonBar").classList.add("hidden");
-      saveState();
+      saveState(prev);
     }
 
     function cancelTaskAction() {
@@ -2020,14 +2535,16 @@
     }
 
     function deleteTaskHistoryItem(id) {
+      const prev = cloneDataOnly(state);
       state.taskHistory = state.taskHistory.filter(h => h.id !== id);
-      saveState();
+      saveState(prev);
     }
 
     function deleteAllTaskHistory() {
       if (!confirm("வேலை வரலாற்றை முழுமையாக அழிக்கவா?")) return;
+      const prev = cloneDataOnly(state);
       state.taskHistory = [];
-      saveState();
+      saveState(prev);
     }
 
     function renderTab1() {
@@ -2107,7 +2624,12 @@
             <td>${escapeHTML(h.workName)}</td>
             <td><strong>${escapeHTML(h.status)}</strong></td>
             <td>${escapeHTML(h.reason)}</td>
-            <td><button type="button" class="btn btn-red btn-sm" onclick="deleteTaskHistoryItem('${escapeHTML(h.id)}')">நீக்கு</button></td>
+            <td>
+              <div class="action-cell-group">
+                <button type="button" class="btn btn-edit-color btn-sm" onclick="openEditRecord('taskHistory','${escapeHTML(h.id)}')">எடிட்</button>
+                <button type="button" class="btn btn-red btn-sm" onclick="deleteTaskHistoryItem('${escapeHTML(h.id)}')">நீக்கு</button>
+              </div>
+            </td>
           </tr>
         `).join("");
       }
@@ -2116,7 +2638,7 @@
     function renderTab2() {
       const tbody = document.getElementById("plantingsTableBody");
       if (state.plantings.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">நடவு பதிவுகள் இல்லை.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">நடவு பதிவுகள் இல்லை.</td></tr>`;
         return;
       }
       tbody.innerHTML = state.plantings.map(p => {
@@ -2125,7 +2647,9 @@
         const bInfo = p.basalDate ? p.basalDate : (p.basalDays ? `${p.basalDays}நா` : "-");
         const intervals = `த:${wInfo} / ம:${sInfo} / உ:${bInfo}`;
         const statusText = p.closed ? "க்ளோஸ் ஆனது" : "நடப்பில் உள்ளது";
-        const btnText = p.closed ? "மீண்டும் திற" : "க்ளோஸ் செய்";
+        const closedDateText = p.closed ? (p.closedDate || "-") : "-";
+        const toggleBtnClass = p.closed ? "btn-reopen-color" : "btn-close-color";
+        const toggleBtnText = p.closed ? "மீண்டும் திற" : "க்ளோஸ் செய்";
         return `
           <tr>
             <td>${escapeHTML(p.crop)}</td>
@@ -2133,7 +2657,14 @@
             <td>${escapeHTML(p.date)}</td>
             <td>${escapeHTML(intervals)}</td>
             <td>${escapeHTML(statusText)}</td>
-            <td><button type="button" class="btn btn-slate btn-sm" onclick="toggleClosePlanting('${escapeHTML(p.id)}')">${btnText}</button></td>
+            <td>${escapeHTML(closedDateText)}</td>
+            <td>
+              <div class="action-cell-group">
+                <button type="button" class="btn ${toggleBtnClass} btn-sm" onclick="toggleClosePlanting('${escapeHTML(p.id)}')">${toggleBtnText}</button>
+                <button type="button" class="btn btn-edit-color btn-sm" onclick="openEditRecord('planting','${escapeHTML(p.id)}')">எடிட்</button>
+                <button type="button" class="btn btn-red btn-sm" onclick="deletePlantingRecord('${escapeHTML(p.id)}')" title="நடவு / க்ளோஸ் பதிவை நீக்கு">Delete</button>
+              </div>
+            </td>
           </tr>
         `;
       }).join("");
@@ -2151,7 +2682,12 @@
           <td>${escapeHTML(w.target)}</td>
           <td>${escapeHTML(w.nextDate || "-")}</td>
           <td>${escapeHTML(w.note || "-")}</td>
-          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteWaterLog('${escapeHTML(w.id)}')">நீக்கு</button></td>
+          <td>
+            <div class="action-cell-group">
+              <button type="button" class="btn btn-edit-color btn-sm" onclick="openEditRecord('water','${escapeHTML(w.id)}')">எடிட்</button>
+              <button type="button" class="btn btn-red btn-sm" onclick="deleteWaterLog('${escapeHTML(w.id)}')">நீக்கு</button>
+            </div>
+          </td>
         </tr>
       `).join("");
     }
@@ -2182,7 +2718,12 @@
           <td>${escapeHTML(s.growth || "-")}</td>
           <td>${escapeHTML(s.nextDate || "-")}</td>
           <td>${escapeHTML(s.note || "-")}</td>
-          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteSprayLog('${escapeHTML(s.id)}')">நீக்கு</button></td>
+          <td>
+            <div class="action-cell-group">
+              <button type="button" class="btn btn-edit-color btn-sm" onclick="openEditRecord('spray','${escapeHTML(s.id)}')">எடிட்</button>
+              <button type="button" class="btn btn-red btn-sm" onclick="deleteSprayLog('${escapeHTML(s.id)}')">நீக்கு</button>
+            </div>
+          </td>
         </tr>
       `).join("");
     }
@@ -2201,7 +2742,12 @@
           <td>${escapeHTML(b.level || "-")}</td>
           <td>${escapeHTML(b.nextDate || "-")}</td>
           <td>${escapeHTML(b.note || "-")}</td>
-          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteBasalLog('${escapeHTML(b.id)}')">நீக்கு</button></td>
+          <td>
+            <div class="action-cell-group">
+              <button type="button" class="btn btn-edit-color btn-sm" onclick="openEditRecord('basal','${escapeHTML(b.id)}')">எடிட்</button>
+              <button type="button" class="btn btn-red btn-sm" onclick="deleteBasalLog('${escapeHTML(b.id)}')">நீக்கு</button>
+            </div>
+          </td>
         </tr>
       `).join("");
     }
@@ -2219,7 +2765,12 @@
           <td>${escapeHTML(wd.workType)}</td>
           <td>${escapeHTML(wd.nextDate || "-")}</td>
           <td>${escapeHTML(wd.note || "-")}</td>
-          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteWeedLog('${escapeHTML(wd.id)}')">நீக்கு</button></td>
+          <td>
+            <div class="action-cell-group">
+              <button type="button" class="btn btn-edit-color btn-sm" onclick="openEditRecord('weed','${escapeHTML(wd.id)}')">எடிட்</button>
+              <button type="button" class="btn btn-red btn-sm" onclick="deleteWeedLog('${escapeHTML(wd.id)}')">நீக்கு</button>
+            </div>
+          </td>
         </tr>
       `).join("");
     }
@@ -2254,7 +2805,12 @@
           <td>${escapeHTML(h.crop)}</td>
           <td>${escapeHTML(h.qty)} ${escapeHTML(h.unit)}</td>
           <td>${escapeHTML(h.note || "-")}</td>
-          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteHarvestLog('${escapeHTML(h.id)}')">நீக்கு</button></td>
+          <td>
+            <div class="action-cell-group">
+              <button type="button" class="btn btn-edit-color btn-sm" onclick="openEditRecord('harvest','${escapeHTML(h.id)}')">எடிட்</button>
+              <button type="button" class="btn btn-red btn-sm" onclick="deleteHarvestLog('${escapeHTML(h.id)}')">நீக்கு</button>
+            </div>
+          </td>
         </tr>
       `).join("");
     }
@@ -2273,7 +2829,12 @@
           <td>${escapeHTML(f.category)}</td>
           <td>₹${Number(f.amount || 0).toLocaleString("en-IN")}</td>
           <td>${escapeHTML(f.note || "-")}</td>
-          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteFinanceLog('${escapeHTML(f.id)}')">நீக்கு</button></td>
+          <td>
+            <div class="action-cell-group">
+              <button type="button" class="btn btn-edit-color btn-sm" onclick="openEditRecord('finance','${escapeHTML(f.id)}')">எடிட்</button>
+              <button type="button" class="btn btn-red btn-sm" onclick="deleteFinanceLog('${escapeHTML(f.id)}')">நீக்கு</button>
+            </div>
+          </td>
         </tr>
       `).join("");
     }
@@ -2395,6 +2956,138 @@
       ];
     }
 
+    /* === SINGLE COMBINED STATEMENT BOX (TAB 9) === */
+    function renderCropDetailedReport() {
+      const container = document.getElementById("cropDetailedReportContainer");
+      if (!container) return;
+
+      const filterCrop = document.getElementById("summaryCropFilter").value || "ALL";
+      const matchCrop = (val) => filterCrop === "ALL" || val === filterCrop || (val && val.includes(filterCrop));
+      const reportTitlePrefix = filterCrop === "ALL" ? "ஓவர் ஆல் (எல்லாப் பயிர்களும்)" : filterCrop;
+
+      const unifiedRows = [];
+      let totalIncome = 0;
+      let totalExpense = 0;
+
+      state.plantings.filter(p => matchCrop(p.crop)).forEach(p => {
+        const endPart = p.closed ? ` | க்ளோஸ்: ${p.closedDate || "-"}` : " | நடப்பில் உள்ளது";
+        unifiedRows.push({
+          date: p.date || "",
+          target: `${p.crop} (${p.bed})`,
+          type: "நடவு",
+          particulars: `நடவு பதிவு${endPart} | குறிப்பு: ${p.note || "-"}`,
+          amountText: "-"
+        });
+      });
+
+      state.waterLogs.filter(w => matchCrop(w.target)).forEach(w => {
+        unifiedRows.push({
+          date: w.date || "",
+          target: w.target,
+          type: "தண்ணி",
+          particulars: `தண்ணி பாசனம் | அடுத்த தேதி: ${w.nextDate || "-"} | குறிப்பு: ${w.note || "-"}`,
+          amountText: "-"
+        });
+      });
+
+      state.sprayLogs.filter(s => matchCrop(s.target)).forEach(s => {
+        unifiedRows.push({
+          date: s.date || "",
+          target: s.target,
+          type: "மருந்து",
+          particulars: `${s.sprayName} (${s.growth || "-"}) | அடுத்த தேதி: ${s.nextDate || "-"} | குறிப்பு: ${s.note || "-"}`,
+          amountText: "-"
+        });
+      });
+
+      state.basalLogs.filter(b => matchCrop(b.target)).forEach(b => {
+        unifiedRows.push({
+          date: b.date || "",
+          target: b.target,
+          type: "அடி உரம்",
+          particulars: `${b.basalName} (${b.level || "-"}) | அடுத்த தேதி: ${b.nextDate || "-"} | குறிப்பு: ${b.note || "-"}`,
+          amountText: "-"
+        });
+      });
+
+      state.weedLogs.filter(wd => matchCrop(wd.target)).forEach(wd => {
+        unifiedRows.push({
+          date: wd.date || "",
+          target: wd.target,
+          type: "களை / பாத்தி",
+          particulars: `${wd.workType} | அடுத்த தேதி: ${wd.nextDate || "-"} | குறிப்பு: ${wd.note || "-"}`,
+          amountText: "-"
+        });
+      });
+
+      state.harvestLogs.filter(h => matchCrop(h.crop)).forEach(h => {
+        unifiedRows.push({
+          date: h.date || "",
+          target: h.crop,
+          type: "அறுவடை",
+          particulars: `அறுவடை அளவு: ${h.qty} ${h.unit} | குறிப்பு: ${h.note || "-"}`,
+          amountText: `${h.qty} ${h.unit}`
+        });
+      });
+
+      state.financeLogs.filter(f => matchCrop(f.crop)).forEach(f => {
+        const amt = Number(f.amount) || 0;
+        if (f.type === "வரவு") totalIncome += amt;
+        else totalExpense += amt;
+        unifiedRows.push({
+          date: f.date || "",
+          target: f.crop,
+          type: f.type,
+          particulars: `${f.category}${f.note ? " — " + f.note : ""}`,
+          amountText: `₹${amt.toLocaleString("en-IN")}`
+        });
+      });
+
+      unifiedRows.sort((a, b) => b.date.localeCompare(a.date));
+
+      const bodyHTML = unifiedRows.length
+        ? unifiedRows.map(r => `
+            <tr>
+              <td>${escapeHTML(r.date || "-")}</td>
+              <td>${escapeHTML(r.target)}</td>
+              <td>${escapeHTML(r.type)}</td>
+              <td>${escapeHTML(r.particulars)}</td>
+              <td>${escapeHTML(r.amountText)}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="5" style="text-align:center;color:#64748b;">இந்தப் பயிருக்கான பதிவுகள் எதுவும் இல்லை.</td></tr>`;
+
+      const netBalance = totalIncome - totalExpense;
+      const totalRowHTML = `
+        <tr class="statement-total-row">
+          <td colspan="3">மொத்த கணக்கு (STATEMENT TOTAL)</td>
+          <td>வரவு: ₹${totalIncome.toLocaleString("en-IN")} | செலவு: ₹${totalExpense.toLocaleString("en-IN")}</td>
+          <td>${netBalance >= 0 ? "₹" : "-₹"}${Math.abs(netBalance).toLocaleString("en-IN")}</td>
+        </tr>
+      `;
+
+      container.innerHTML = `
+        <div class="single-statement-header">${escapeHTML(reportTitlePrefix)} — முழு விவரப் பட்டியல் (ஒரே டேபிள்)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>தேதி</th>
+                <th>பயிர் / பாத்தி</th>
+                <th>வகை</th>
+                <th>விவரம் (Particulars)</th>
+                <th>அளவு / தொகை</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${bodyHTML}
+              ${totalRowHTML}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
     function renderSummary() {
       const boxes = getSummaryCardsData();
       document.getElementById("summaryGridContainer").innerHTML = boxes.map(b => `
@@ -2404,6 +3097,7 @@
           <div class="stat-sub">${escapeHTML(b.sub)}</div>
         </div>
       `).join("");
+      renderCropDetailedReport();
     }
 
     function renderTab10() {
@@ -2418,7 +3112,12 @@
           <td>${escapeHTML(n.workType)}</td>
           <td>${escapeHTML(n.target)}</td>
           <td>${escapeHTML(n.note)}</td>
-          <td><button type="button" class="btn btn-red btn-sm" onclick="deleteWorkNote('${escapeHTML(n.id)}')">நீக்கு</button></td>
+          <td>
+            <div class="action-cell-group">
+              <button type="button" class="btn btn-edit-color btn-sm" onclick="openEditRecord('note','${escapeHTML(n.id)}')">எடிட்</button>
+              <button type="button" class="btn btn-red btn-sm" onclick="deleteWorkNote('${escapeHTML(n.id)}')">நீக்கு</button>
+            </div>
+          </td>
         </tr>
       `).join("");
     }
@@ -2443,13 +3142,14 @@
     }
 
     function exportPlantingsCSV() {
-      const rows = [["பயிர்", "பாத்தி", "நடவு தேதி", "தண்ணி", "மருந்து", "அடி உரம்", "நிலை", "குறிப்பு"]];
+      const rows = [["பயிர்", "பாத்தி", "நடவு தேதி", "தண்ணி", "மருந்து", "அடி உரம்", "நிலை", "க்ளோஸ் தேதி", "குறிப்பு"]];
       state.plantings.forEach(p => rows.push([
         p.crop, p.bed, p.date,
         p.waterDate || (p.waterDays ? p.waterDays + " நாட்கள்" : "-"),
         p.sprayDate || (p.sprayDays ? p.sprayDays + " நாட்கள்" : "-"),
         p.basalDate || (p.basalDays ? p.basalDays + " நாட்கள்" : "-"),
         p.closed ? "க்ளோஸ் ஆனது" : "நடப்பில் உள்ளது",
+        p.closed ? (p.closedDate || "-") : "-",
         p.note || "-"
       ]));
       downloadCSV("sk-greens-plantings.csv", rows);
@@ -2518,6 +3218,7 @@
     function restoreBackupJSON(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
+      const prev = cloneDataOnly(state);
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
@@ -2527,7 +3228,7 @@
             return;
           }
           state = normalizeState({ ...imported, updatedAt: Date.now() });
-          saveState();
+          saveState(prev);
           window.updateSyncStatus("Backup ரீஸ்டோர் ஆனது");
           alert("டேட்டா வெற்றிகரமாக ரீஸ்டோர் செய்யப்பட்டது!");
         } catch (err) {
