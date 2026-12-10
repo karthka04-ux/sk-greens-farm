@@ -2270,6 +2270,143 @@
         .replace(/"/g, "&quot;");
     }
 
+    function extractMotorFromWorkName(workName) {
+      const text = String(workName || "").trim();
+      const parenMatch = text.match(/\(([^)]+)\)/);
+      if (parenMatch && parenMatch[1]) {
+        return parenMatch[1].trim();
+      }
+      const knownMotor = state.motors.find(m => m && text.includes(m));
+      if (knownMotor) return knownMotor;
+      if (text.includes("மோட்டார்")) {
+        const cleaned = text.replace(/^தண்ணி\s*பாசனம்\s*[-:]?\s*/i, "").trim();
+        if (cleaned) return cleaned;
+      }
+      return "";
+    }
+
+    function syncTaskHistoryCorrectionToLogs(rec, oldDate, oldTarget, oldWorkName) {
+      if (!rec) return;
+      const tKey = rec.taskKey || "";
+      const newDate = rec.date || oldDate;
+      const newTarget = rec.target || oldTarget;
+      const newWorkName = rec.workName || oldWorkName;
+      const extractedMotor = extractMotorFromWorkName(newWorkName);
+
+      // 1. Water Logs Sync
+      let matchedWater = false;
+      if (tKey.startsWith("log_water_")) {
+        const parts = tKey.split("_");
+        const logId = parts.slice(2, -1).join("_");
+        const wRec = state.waterLogs.find(w => w.id === logId);
+        if (wRec) {
+          if (extractedMotor) wRec.motor = extractedMotor;
+          if (newTarget) wRec.target = newTarget;
+          if (newDate && wRec.nextDate === oldDate) wRec.nextDate = newDate;
+          matchedWater = true;
+        }
+      } else if (tKey.startsWith("plant_water_")) {
+        const parts = tKey.split("_");
+        const plId = parts.slice(2, -1).join("_");
+        const wRec = state.waterLogs.find(w => w.plantingId === plId || w.id === "wt_init_" + plId);
+        if (wRec) {
+          if (extractedMotor) wRec.motor = extractedMotor;
+          if (newTarget) wRec.target = newTarget;
+          if (newDate && wRec.nextDate === oldDate) wRec.nextDate = newDate;
+          matchedWater = true;
+        }
+      }
+
+      if (!matchedWater && (newWorkName.includes("தண்ணி") || oldWorkName.includes("தண்ணி") || extractedMotor)) {
+        const candidates = state.waterLogs.filter(w =>
+          w.target === oldTarget && (w.date === oldDate || w.nextDate === oldDate)
+        );
+        const fallbackCandidates = candidates.length > 0
+          ? candidates
+          : state.waterLogs.filter(w => w.target === oldTarget);
+
+        fallbackCandidates.forEach(wRec => {
+          if (extractedMotor) wRec.motor = extractedMotor;
+          if (newTarget) wRec.target = newTarget;
+          if (newDate && wRec.date === oldDate) wRec.date = newDate;
+          else if (newDate && wRec.nextDate === oldDate) wRec.nextDate = newDate;
+        });
+      }
+
+      // 2. Spray Logs Sync
+      if (tKey.startsWith("log_spray_")) {
+        const parts = tKey.split("_");
+        const logId = parts.slice(2, -1).join("_");
+        const sRec = state.sprayLogs.find(s => s.id === logId);
+        if (sRec) {
+          if (newTarget) sRec.target = newTarget;
+          if (newDate && sRec.nextDate === oldDate) sRec.nextDate = newDate;
+          const spMatch = newWorkName.match(/\(([^)]+)\)/);
+          if (spMatch && spMatch[1]) sRec.sprayName = spMatch[1].trim();
+        }
+      } else if (newWorkName.includes("மருந்து") || oldWorkName.includes("மருந்து")) {
+        state.sprayLogs.forEach(sRec => {
+          if (sRec.target === oldTarget && (sRec.date === oldDate || sRec.nextDate === oldDate)) {
+            if (newTarget) sRec.target = newTarget;
+            if (newDate && sRec.date === oldDate) sRec.date = newDate;
+            else if (newDate && sRec.nextDate === oldDate) sRec.nextDate = newDate;
+          }
+        });
+      }
+
+      // 3. Basal Logs Sync
+      if (tKey.startsWith("log_basal_")) {
+        const parts = tKey.split("_");
+        const logId = parts.slice(2, -1).join("_");
+        const bRec = state.basalLogs.find(b => b.id === logId);
+        if (bRec) {
+          if (newTarget) bRec.target = newTarget;
+          if (newDate && bRec.nextDate === oldDate) bRec.nextDate = newDate;
+          const bsMatch = newWorkName.match(/\(([^)]+)\)/);
+          if (bsMatch && bsMatch[1]) bRec.basalName = bsMatch[1].trim();
+        }
+      } else if (newWorkName.includes("உரம்") || oldWorkName.includes("உரம்")) {
+        state.basalLogs.forEach(bRec => {
+          if (bRec.target === oldTarget && (bRec.date === oldDate || bRec.nextDate === oldDate)) {
+            if (newTarget) bRec.target = newTarget;
+            if (newDate && bRec.date === oldDate) bRec.date = newDate;
+            else if (newDate && bRec.nextDate === oldDate) bRec.nextDate = newDate;
+          }
+        });
+      }
+
+      // 4. Weed / Earthing Logs Sync
+      if (tKey.startsWith("log_weed_")) {
+        const parts = tKey.split("_");
+        const logId = parts.slice(2, -1).join("_");
+        const wdRec = state.weedLogs.find(wd => wd.id === logId);
+        if (wdRec) {
+          if (newTarget) wdRec.target = newTarget;
+          if (newDate && wdRec.nextDate === oldDate) wdRec.nextDate = newDate;
+          if (newWorkName) wdRec.workType = newWorkName;
+        }
+      } else if (newWorkName.includes("களை") || newWorkName.includes("மண்") || oldWorkName.includes("களை") || oldWorkName.includes("மண்")) {
+        state.weedLogs.forEach(wdRec => {
+          if (wdRec.target === oldTarget && (wdRec.date === oldDate || wdRec.nextDate === oldDate)) {
+            if (newTarget) wdRec.target = newTarget;
+            if (newDate && wdRec.date === oldDate) wdRec.date = newDate;
+            else if (newDate && wdRec.nextDate === oldDate) wdRec.nextDate = newDate;
+          }
+        });
+      }
+
+      // 5. Work Notes Sync
+      if (tKey.startsWith("note_")) {
+        const parts = tKey.split("_");
+        const noteId = parts.slice(1, -1).join("_");
+        const nRec = state.workNotes.find(n => n.id === noteId);
+        if (nRec) {
+          if (newTarget) nRec.target = newTarget;
+          if (newDate) nRec.date = newDate;
+        }
+      }
+    }
+
     function addCustomCrop() {
       const name = prompt("புதிய பயிர் பெயரை உள்ளிடவும்:");
       if (!name || !name.trim()) return;
@@ -2521,6 +2658,8 @@
       if (type === "planting") {
         const rec = state.plantings.find(x => x.id === id);
         if (rec) {
+          const oldTarget = `${rec.crop} (${rec.bed})`;
+          const oldDate = rec.date;
           rec.crop = document.getElementById("edit_crop").value.trim() || rec.crop;
           rec.bed = document.getElementById("edit_bed").value.trim() || rec.bed;
           rec.date = document.getElementById("edit_date").value || rec.date;
@@ -2528,6 +2667,24 @@
           rec.closedDate = cDate;
           rec.closed = Boolean(cDate);
           rec.note = document.getElementById("edit_note").value.trim();
+
+          const newTarget = `${rec.crop} (${rec.bed})`;
+          state.waterLogs.forEach(w => {
+            if (w.plantingId === rec.id || w.target === oldTarget) {
+              w.crop = rec.crop;
+              w.bed = rec.bed;
+              w.target = newTarget;
+              if (w.plantingId === rec.id && w.date === oldDate) w.date = rec.date;
+            }
+          });
+          state.weedLogs.forEach(wd => {
+            if (wd.plantingId === rec.id || wd.target === oldTarget) {
+              wd.crop = rec.crop;
+              wd.bed = rec.bed;
+              wd.target = newTarget;
+              if (wd.plantingId === rec.id && wd.date === oldDate) wd.date = rec.date;
+            }
+          });
         }
       } else if (type === "water") {
         const rec = state.waterLogs.find(x => x.id === id);
@@ -2598,11 +2755,17 @@
       } else if (type === "taskHistory") {
         const rec = state.taskHistory.find(x => x.id === id);
         if (rec) {
+          const oldDate = rec.date;
+          const oldTarget = rec.target;
+          const oldWorkName = rec.workName;
+
           rec.date = document.getElementById("edit_date").value || rec.date;
           rec.target = document.getElementById("edit_target").value.trim() || rec.target;
           rec.workName = document.getElementById("edit_workName").value.trim() || rec.workName;
           rec.status = document.getElementById("edit_status").value.trim() || rec.status;
           rec.reason = document.getElementById("edit_reason").value.trim() || "-";
+
+          syncTaskHistoryCorrectionToLogs(rec, oldDate, oldTarget, oldWorkName);
         }
       } else if (type === "growthHarvest") {
         const rec = state.growthHarvestLogs.find(x => x.id === id);
