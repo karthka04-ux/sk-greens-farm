@@ -611,6 +611,7 @@
     .c-red { color: #c62828; border-bottom-color: #c62828; }
     .c-orange { color: #ef6c00; border-bottom-color: #ef6c00; }
     .c-amber { color: #b26a00; border-bottom-color: #b26a00; }
+    .c-teal { color: #00695c; border-bottom-color: #00695c; }
 
     .banner-info {
       background: #e8f5e9;
@@ -703,7 +704,24 @@
       display: none !important;
     }
 
+    /* A4 Auto-Fit Print & PDF Rules */
+    @page {
+      size: A4 auto;
+      margin: 8mm;
+    }
+
     @media print {
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        overflow-x: hidden !important;
+      }
+
       body.print-mode-chart-only #cropDetailedReportContainer,
       body.print-mode-table-only #tab9ChartPrintArea,
       body.print-mode-table-only #tab9ChartToggleBar,
@@ -741,41 +759,45 @@
         display: flex !important;
       }
 
-      body {
-        background: #ffffff !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-
       .app-header {
         background: #ffffff !important;
         color: #000000 !important;
         box-shadow: none !important;
-        padding: 8px 10px 6px !important;
+        padding: 4px 6px !important;
         border-bottom: 1.5px solid #000000;
+        width: 100% !important;
       }
 
       .app-title {
         color: #000000 !important;
-        font-size: 18px;
+        font-size: 15px !important;
       }
 
       .app-subtitle {
         color: #000000 !important;
-        margin: 3px 0 0 !important;
+        font-size: 11px !important;
+        margin: 2px 0 0 !important;
         opacity: 1 !important;
       }
 
       .container {
-        padding: 6px 8px !important;
+        width: 100% !important;
         max-width: 100% !important;
+        padding: 4px 0 !important;
+        margin: 0 !important;
       }
 
       .card {
         box-shadow: none !important;
         border: none !important;
-        padding: 4px 0 !important;
+        padding: 2px 0 !important;
         margin-bottom: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .section-title {
+        font-size: 14px !important;
       }
 
       .tab-panel:not(.active-print-panel) {
@@ -783,14 +805,81 @@
       }
 
       .table-wrap {
+        width: 100% !important;
+        max-width: 100% !important;
         overflow: visible !important;
-        border: 1px solid #999 !important;
+        border: 1px solid #64748b !important;
       }
 
-      .single-statement-box,
-      .chart-side-box,
-      .stat-box-3d {
+      table {
+        width: 100% !important;
+        max-width: 100% !important;
+        table-layout: auto !important;
+        font-size: 9px !important;
+        border-collapse: collapse !important;
+      }
+
+      th, td {
+        white-space: normal !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+        padding: 3px 3px !important;
+        font-size: 8.5px !important;
+        line-height: 1.2 !important;
+      }
+
+      .two-line-th, .two-line-td {
+        padding: 3px 2px !important;
+        font-size: 8px !important;
+        line-height: 1.15 !important;
+      }
+
+      .mini-stack {
+        display: inline !important;
+      }
+
+      .chart-sides-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+        width: 100% !important;
+      }
+
+      .chart-side-box {
+        padding: 6px !important;
         box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      .summary-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 5px !important;
+      }
+
+      .stat-box-3d {
+        padding: 5px 4px !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      .stat-value {
+        font-size: 10.5px !important;
+      }
+
+      .stat-label {
+        font-size: 9px !important;
+      }
+
+      .stat-sub {
+        font-size: 8px !important;
+      }
+
+      .single-statement-box {
+        padding: 6px !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
       }
 
       table th:last-child,
@@ -1022,10 +1111,26 @@
 
       <form id="waterForm" onsubmit="addWaterLog(event)">
         <div class="form-group">
-          <label for="waterTargetSelect">பயிர் / பாத்தி</label>
+          <label for="waterCropSelect">பயிரின் பெயர்</label>
           <div class="input-plus-row">
-            <select id="waterTargetSelect" required></select>
-            <button type="button" class="plus-btn" onclick="addCustomTarget('waterTargetSelect')" title="புதிய பயிர்/பாத்தி சேர்">+</button>
+            <select id="waterCropSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomCrop()" title="புதிய பயிர் சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="waterBedSelect">பாத்தி</label>
+          <div class="input-plus-row">
+            <select id="waterBedSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomBed()" title="புதிய பாத்தி சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="waterMotorSelect">மோட்டார் (டீசல் / கரண்ட் / எலக்ட்ரிக்)</label>
+          <div class="input-plus-row">
+            <select id="waterMotorSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomMotor()" title="புதிய மோட்டார் சேர்">+</button>
           </div>
         </div>
 
@@ -1063,6 +1168,7 @@
             <tr>
               <th>தேதி</th>
               <th>பயிர் / பாத்தி</th>
+              <th>மோட்டார்</th>
               <th>அடுத்த தேதி</th>
               <th>குறிப்பு</th>
               <th>செயல்</th>
@@ -1090,10 +1196,18 @@
 
       <form id="sprayForm" onsubmit="addSprayLog(event)">
         <div class="form-group">
-          <label for="sprayTargetSelect">பயிர் / பாத்தி</label>
+          <label for="sprayCropSelect">பயிரின் பெயர்</label>
           <div class="input-plus-row">
-            <select id="sprayTargetSelect" required></select>
-            <button type="button" class="plus-btn" onclick="addCustomTarget('sprayTargetSelect')" title="புதிய பயிர்/பாத்தி சேர்">+</button>
+            <select id="sprayCropSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomCrop()" title="புதிய பயிர் சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="sprayBedSelect">பாத்தி</label>
+          <div class="input-plus-row">
+            <select id="sprayBedSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomBed()" title="புதிய பாத்தி சேர்">+</button>
           </div>
         </div>
 
@@ -1175,10 +1289,18 @@
 
       <form id="basalForm" onsubmit="addBasalLog(event)">
         <div class="form-group">
-          <label for="basalTargetSelect">பயிர் / பாத்தி</label>
+          <label for="basalCropSelect">பயிரின் பெயர்</label>
           <div class="input-plus-row">
-            <select id="basalTargetSelect" required></select>
-            <button type="button" class="plus-btn" onclick="addCustomTarget('basalTargetSelect')" title="புதிய பயிர்/பாத்தி சேர்">+</button>
+            <select id="basalCropSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomCrop()" title="புதிய பயிர் சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="basalBedSelect">பாத்தி</label>
+          <div class="input-plus-row">
+            <select id="basalBedSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomBed()" title="புதிய பாத்தி சேர்">+</button>
           </div>
         </div>
 
@@ -1255,10 +1377,18 @@
 
       <form id="weedForm" onsubmit="addWeedLog(event)">
         <div class="form-group">
-          <label for="weedBedSelect">பாத்தி / பயிர்</label>
+          <label for="weedCropSelect">பயிரின் பெயர்</label>
+          <div class="input-plus-row">
+            <select id="weedCropSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomCrop()" title="புதிய பயிர் சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="weedBedSelect">பாத்தி</label>
           <div class="input-plus-row">
             <select id="weedBedSelect" required></select>
-            <button type="button" class="plus-btn" onclick="addCustomTarget('weedBedSelect')" title="புதிய பாத்தி/பயிர் சேர்">+</button>
+            <button type="button" class="plus-btn" onclick="addCustomBed()" title="புதிய பாத்தி சேர்">+</button>
           </div>
         </div>
 
@@ -1331,10 +1461,18 @@
 
       <form id="harvestForm" onsubmit="addHarvestLog(event)">
         <div class="form-group">
-          <label for="harvestCropSelect">பயிர் பெயர்</label>
+          <label for="harvestCropSelect">பயிரின் பெயர்</label>
           <div class="input-plus-row">
             <select id="harvestCropSelect" required></select>
             <button type="button" class="plus-btn" onclick="addCustomCrop()" title="புதிய பயிர் சேர்">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="harvestBedSelect">பாத்தி</label>
+          <div class="input-plus-row">
+            <select id="harvestBedSelect" required></select>
+            <button type="button" class="plus-btn" onclick="addCustomBed()" title="புதிய பாத்தி சேர்">+</button>
           </div>
         </div>
 
@@ -1494,7 +1632,7 @@
             <div id="summaryGridLeftContainer" class="summary-grid"></div>
           </div>
           <div class="chart-side-box">
-            <h3 class="chart-side-title">காலம், அறுவடை &amp; செலவு (2)</h3>
+            <h3 class="chart-side-title">காலம், மோட்டார், அறுவடை &amp; செலவு (2)</h3>
             <div id="summaryGridRightContainer" class="summary-grid"></div>
           </div>
         </div>
@@ -1733,7 +1871,8 @@
 
   <!-- Main App Logic -->
   <script>
-    const LOCAL_KEY = "skGreensFarmFinalV20";
+    const LOCAL_KEY = "skGreensFarmFinalV23";
+    const ALL_BEDS_OPTION = "எல்லா பாத்திகளும்";
 
     function getTodayISO() {
       const d = new Date();
@@ -1803,6 +1942,7 @@
       return {
         crops: ["சிறுகீரை", "அரைக்கீரை", "பொன்னாங்கண்ணி கீரை", "கத்தரிக்காய்", "வெண்டைக்காய்", "பாவக்காய்", "கொத்தவரங்காய்", "முருங்கக்காய்"],
         beds: ["பாத்தி 1", "பாத்தி 2", "பாத்தி 3", "பாத்தி 4", "குரோ பேக் 1-50", "குரோ பேக் 51-100"],
+        motors: ["டீசல் மோட்டார்", "கரண்ட் மோட்டார்", "எலக்ட்ரிக் மோட்டார்"],
         sprayNames: ["வேப்ப எண்ணெய்", "பஞ்சகவ்யம்", "இயற்கை பூச்சிவிரட்டி"],
         basalNames: ["மண்புழு உரம்", "தொழு உரம்", "அடி உரம்"],
         weedWorks: ["களை எடுத்தல்", "மண் அணைத்தல்", "பாத்தி சீரமைப்பு"],
@@ -1834,6 +1974,7 @@
         ...parsed,
         crops: Array.isArray(parsed.crops) && parsed.crops.length ? parsed.crops : base.crops,
         beds: Array.isArray(parsed.beds) && parsed.beds.length ? parsed.beds : base.beds,
+        motors: Array.isArray(parsed.motors) && parsed.motors.length ? parsed.motors : base.motors,
         sprayNames: Array.isArray(parsed.sprayNames) && parsed.sprayNames.length ? parsed.sprayNames : base.sprayNames,
         basalNames: Array.isArray(parsed.basalNames) && parsed.basalNames.length ? parsed.basalNames : base.basalNames,
         weedWorks: Array.isArray(parsed.weedWorks) && parsed.weedWorks.length ? parsed.weedWorks : base.weedWorks,
@@ -1858,7 +1999,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(LOCAL_KEY) || localStorage.getItem("skGreensFarmFinalV19") || localStorage.getItem("skGreensFarmFinalV18");
+        const raw = localStorage.getItem(LOCAL_KEY) || localStorage.getItem("skGreensFarmFinalV22") || localStorage.getItem("skGreensFarmFinalV21") || localStorage.getItem("skGreensFarmFinalV20");
         if (!raw) return defaultState();
         return normalizeState(JSON.parse(raw));
       } catch (e) {
@@ -1874,6 +2015,26 @@
     let activeHarvestSlotCount = 5;
     let isTomorrowTasksExpanded = false;
     let isTab9ChartExpanded = false;
+    let dynamicPageStyleEl = null;
+
+    function applyAutoA4Orientation(targetElement) {
+      if (!dynamicPageStyleEl) {
+        dynamicPageStyleEl = document.createElement("style");
+        dynamicPageStyleEl.id = "dynamicA4PageStyle";
+        document.head.appendChild(dynamicPageStyleEl);
+      }
+
+      let maxCols = 0;
+      if (targetElement) {
+        targetElement.querySelectorAll("table tr").forEach(tr => {
+          const cols = tr.children.length;
+          if (cols > maxCols) maxCols = cols;
+        });
+      }
+
+      const orientation = maxCols >= 6 ? "landscape" : "portrait";
+      dynamicPageStyleEl.textContent = `@page { size: A4 ${orientation}; margin: 8mm; }`;
+    }
 
     function toggleTomorrowTasks(expand) {
       isTomorrowTasksExpanded = Boolean(expand);
@@ -2008,7 +2169,10 @@
       clearPrintModes();
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active-print-panel"));
       const target = document.getElementById(sectionId);
-      if (target) target.classList.add("active-print-panel");
+      if (target) {
+        target.classList.add("active-print-panel");
+        applyAutoA4Orientation(target);
+      }
       window.print();
     }
 
@@ -2021,6 +2185,7 @@
         tab2.classList.add("active-print-panel");
       }
       document.body.classList.add("print-mode-planting-table-only");
+      applyAutoA4Orientation(document.getElementById("plantingTablePrintArea"));
       window.print();
       setTimeout(() => {
         clearPrintModes();
@@ -2032,8 +2197,14 @@
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active-print-panel"));
       const tab9 = document.getElementById("tab9");
       if (tab9) tab9.classList.add("active-print-panel");
-      if (mode === "chart") document.body.classList.add("print-mode-chart-only");
-      if (mode === "table") document.body.classList.add("print-mode-table-only");
+      if (mode === "chart") {
+        document.body.classList.add("print-mode-chart-only");
+        applyAutoA4Orientation(document.getElementById("tab9ChartPrintArea"));
+      }
+      if (mode === "table") {
+        document.body.classList.add("print-mode-table-only");
+        applyAutoA4Orientation(document.getElementById("cropDetailedReportContainer"));
+      }
       window.print();
       setTimeout(() => {
         clearPrintModes();
@@ -2058,13 +2229,16 @@
       renderAll();
     }
 
-    function populateSelect(selectId, items, includeAllOption = false) {
+    function populateSelect(selectId, items, includeAllOption = false, includeAllBedsOption = false) {
       const sel = document.getElementById(selectId);
       if (!sel) return;
       const currentVal = sel.value;
       let html = "";
       if (includeAllOption) {
         html += `<option value="ALL">ஓவர் ஆல் (எல்லாப் பயிர்களும்)</option>`;
+      }
+      if (includeAllBedsOption) {
+        html += `<option value="${escapeHTML(ALL_BEDS_OPTION)}">${escapeHTML(ALL_BEDS_OPTION)}</option>`;
       }
       items.forEach(item => {
         const escaped = escapeHTML(item);
@@ -2074,6 +2248,18 @@
       if (currentVal && Array.from(sel.options).some(o => o.value === currentVal)) {
         sel.value = currentVal;
       }
+    }
+
+    function resolveBedsForCrop(cropName, selectedBed) {
+      if (selectedBed !== ALL_BEDS_OPTION) {
+        return [selectedBed];
+      }
+      const plantedBedsForCrop = state.plantings
+        .filter(p => !p.closed && p.crop === cropName && p.bed)
+        .map(p => p.bed);
+      const uniquePlanted = [...new Set(plantedBedsForCrop)];
+      if (uniquePlanted.length > 0) return uniquePlanted;
+      return state.beds.length > 0 ? [...state.beds] : ["பாத்தி 1"];
     }
 
     function escapeHTML(str) {
@@ -2091,7 +2277,7 @@
       const trimmed = name.trim();
       if (!state.crops.includes(trimmed)) state.crops.push(trimmed);
       saveState(prev);
-      ["plantCropSelect", "harvestCropSelect", "finCropSelect", "ghCropSelect"].forEach(id => {
+      ["plantCropSelect", "waterCropSelect", "sprayCropSelect", "basalCropSelect", "weedCropSelect", "harvestCropSelect", "finCropSelect", "ghCropSelect"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = trimmed;
       });
@@ -2119,7 +2305,20 @@
       const trimmed = name.trim();
       if (!state.beds.includes(trimmed)) state.beds.push(trimmed);
       saveState(prev);
-      const el = document.getElementById("plantBedSelect");
+      ["plantBedSelect", "waterBedSelect", "sprayBedSelect", "basalBedSelect", "weedBedSelect", "harvestBedSelect"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = trimmed;
+      });
+    }
+
+    function addCustomMotor() {
+      const name = prompt("புதிய மோட்டார் பெயரை உள்ளிடவும் (உதா: டீசல் மோட்டார், கரண்ட் மோட்டார், எலக்ட்ரிக் மோட்டார்):");
+      if (!name || !name.trim()) return;
+      const prev = cloneDataOnly(state);
+      const trimmed = name.trim();
+      if (!state.motors.includes(trimmed)) state.motors.push(trimmed);
+      saveState(prev);
+      const el = document.getElementById("waterMotorSelect");
       if (el) el.value = trimmed;
     }
 
@@ -2223,6 +2422,7 @@
         titleEl.textContent = "தண்ணி பதிவைத் திருத்து (Edit Water)";
         fieldsHTML = `
           <div class="form-group"><label>பயிர் / பாத்தி</label><input type="text" id="edit_target" value="${escapeHTML(record.target)}" /></div>
+          <div class="form-group"><label>மோட்டார்</label><input type="text" id="edit_motor" value="${escapeHTML(record.motor || "")}" /></div>
           <div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(record.date)}" /></div>
           <div class="form-group"><label>அடுத்த தேதி</label><input type="date" id="edit_nextDate" value="${escapeHTML(record.nextDate || "")}" /></div>
           <div class="form-group"><label>குறிப்பு</label><input type="text" id="edit_note" value="${escapeHTML(record.note || "")}" /></div>
@@ -2333,6 +2533,7 @@
         const rec = state.waterLogs.find(x => x.id === id);
         if (rec) {
           rec.target = document.getElementById("edit_target").value.trim() || rec.target;
+          rec.motor = document.getElementById("edit_motor").value.trim() || rec.motor || "டீசல் மோட்டார்";
           rec.date = document.getElementById("edit_date").value || rec.date;
           rec.nextDate = document.getElementById("edit_nextDate").value;
           rec.note = document.getElementById("edit_note").value.trim();
@@ -2465,6 +2666,7 @@
           crop: crop,
           bed: bed,
           target: targetLabel,
+          motor: state.motors[0] || "டீசல் மோட்டார்",
           date: date,
           nextDate: resolvedNextWater,
           note: "முதல் நடவு — முதல் தண்ணி (Auto)"
@@ -2520,19 +2722,27 @@
     function addWaterLog(e) {
       e.preventDefault();
       const prev = cloneDataOnly(state);
-      const target = document.getElementById("waterTargetSelect").value;
+      const crop = document.getElementById("waterCropSelect").value;
+      const selectedBed = document.getElementById("waterBedSelect").value;
+      const motor = document.getElementById("waterMotorSelect").value || "டீசல் மோட்டார்";
       const date = document.getElementById("waterDateInput").value;
       const nextDays = document.getElementById("waterNextDaysInput").value;
       const explicitNextDate = document.getElementById("waterNextDateInput").value;
       const nextDate = resolveNextDate(date, nextDays, explicitNextDate);
       const note = document.getElementById("waterNoteInput").value.trim();
+      const bedsToApply = resolveBedsForCrop(crop, selectedBed);
 
-      state.waterLogs.push({
-        id: "wt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        target,
-        date,
-        nextDate,
-        note
+      bedsToApply.forEach((b, idx) => {
+        state.waterLogs.push({
+          id: "wt_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 6),
+          crop,
+          bed: b,
+          target: `${crop} (${b})`,
+          motor,
+          date,
+          nextDate,
+          note: selectedBed === ALL_BEDS_OPTION ? `${note ? note + " | " : ""}(${ALL_BEDS_OPTION})` : note
+        });
       });
 
       document.getElementById("waterForm").reset();
@@ -2549,7 +2759,8 @@
     function addSprayLog(e) {
       e.preventDefault();
       const prev = cloneDataOnly(state);
-      const target = document.getElementById("sprayTargetSelect").value;
+      const crop = document.getElementById("sprayCropSelect").value;
+      const selectedBed = document.getElementById("sprayBedSelect").value;
       const sprayName = document.getElementById("sprayNameSelect").value;
       const growth = document.getElementById("sprayGrowthSelect").value;
       const date = document.getElementById("sprayDateInput").value;
@@ -2557,15 +2768,20 @@
       const explicitNextDate = document.getElementById("sprayNextDateInput").value;
       const nextDate = resolveNextDate(date, nextDays, explicitNextDate);
       const note = document.getElementById("sprayNoteInput").value.trim();
+      const bedsToApply = resolveBedsForCrop(crop, selectedBed);
 
-      state.sprayLogs.push({
-        id: "sp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        target,
-        sprayName,
-        growth,
-        date,
-        nextDate,
-        note
+      bedsToApply.forEach((b, idx) => {
+        state.sprayLogs.push({
+          id: "sp_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 6),
+          crop,
+          bed: b,
+          target: `${crop} (${b})`,
+          sprayName,
+          growth,
+          date,
+          nextDate,
+          note: selectedBed === ALL_BEDS_OPTION ? `${note ? note + " | " : ""}(${ALL_BEDS_OPTION})` : note
+        });
       });
 
       recalculateOverSprayHistory();
@@ -2616,7 +2832,8 @@
     function addBasalLog(e) {
       e.preventDefault();
       const prev = cloneDataOnly(state);
-      const target = document.getElementById("basalTargetSelect").value;
+      const crop = document.getElementById("basalCropSelect").value;
+      const selectedBed = document.getElementById("basalBedSelect").value;
       const basalName = document.getElementById("basalNameSelect").value;
       const level = document.getElementById("basalLevelInput").value.trim();
       const date = document.getElementById("basalDateInput").value;
@@ -2624,15 +2841,20 @@
       const explicitNextDate = document.getElementById("basalNextDateInput").value;
       const nextDate = resolveNextDate(date, nextDays, explicitNextDate);
       const note = document.getElementById("basalNoteInput").value.trim();
+      const bedsToApply = resolveBedsForCrop(crop, selectedBed);
 
-      state.basalLogs.push({
-        id: "bs_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        target,
-        basalName,
-        level,
-        date,
-        nextDate,
-        note
+      bedsToApply.forEach((b, idx) => {
+        state.basalLogs.push({
+          id: "bs_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 6),
+          crop,
+          bed: b,
+          target: `${crop} (${b})`,
+          basalName,
+          level,
+          date,
+          nextDate,
+          note: selectedBed === ALL_BEDS_OPTION ? `${note ? note + " | " : ""}(${ALL_BEDS_OPTION})` : note
+        });
       });
 
       document.getElementById("basalForm").reset();
@@ -2649,21 +2871,27 @@
     function addWeedLog(e) {
       e.preventDefault();
       const prev = cloneDataOnly(state);
-      const target = document.getElementById("weedBedSelect").value;
+      const crop = document.getElementById("weedCropSelect").value;
+      const selectedBed = document.getElementById("weedBedSelect").value;
       const workType = document.getElementById("weedWorkSelect").value;
       const date = document.getElementById("weedDateInput").value;
       const nextDays = document.getElementById("weedNextDaysInput").value;
       const explicitNextDate = document.getElementById("weedNextDateInput").value;
       const nextDate = resolveNextDate(date, nextDays, explicitNextDate);
       const note = document.getElementById("weedNoteInput").value.trim();
+      const bedsToApply = resolveBedsForCrop(crop, selectedBed);
 
-      state.weedLogs.push({
-        id: "wd_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        target,
-        workType,
-        date,
-        nextDate,
-        note
+      bedsToApply.forEach((b, idx) => {
+        state.weedLogs.push({
+          id: "wd_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 6),
+          crop,
+          bed: b,
+          target: `${crop} (${b})`,
+          workType,
+          date,
+          nextDate,
+          note: selectedBed === ALL_BEDS_OPTION ? `${note ? note + " | " : ""}(${ALL_BEDS_OPTION})` : note
+        });
       });
 
       document.getElementById("weedForm").reset();
@@ -2681,18 +2909,24 @@
       e.preventDefault();
       const prev = cloneDataOnly(state);
       const crop = document.getElementById("harvestCropSelect").value;
+      const selectedBed = document.getElementById("harvestBedSelect").value;
       const qty = parseFloat(document.getElementById("harvestQtyInput").value) || 0;
       const unit = document.getElementById("harvestUnitSelect").value;
       const date = document.getElementById("harvestDateInput").value;
       const note = document.getElementById("harvestNoteInput").value.trim();
+      const bedsToApply = resolveBedsForCrop(crop, selectedBed);
 
-      state.harvestLogs.push({
-        id: "hv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        crop,
-        qty,
-        unit,
-        date,
-        note
+      bedsToApply.forEach((b, idx) => {
+        const bedNote = `${b}${note ? " - " + note : ""}${selectedBed === ALL_BEDS_OPTION ? " (" + ALL_BEDS_OPTION + ")" : ""}`;
+        state.harvestLogs.push({
+          id: "hv_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 6),
+          crop,
+          bed: b,
+          qty,
+          unit,
+          date,
+          note: bedNote
+        });
       });
 
       document.getElementById("harvestForm").reset();
@@ -2975,7 +3209,7 @@
             taskKey: tKey,
             scheduledDate: w.nextDate,
             target: w.target,
-            workName: "தண்ணி பாசனம்"
+            workName: `தண்ணி பாசனம்${w.motor ? " (" + w.motor + ")" : ""}`
           });
         }
       });
@@ -3208,13 +3442,14 @@
     function renderTab3() {
       const tbody = document.getElementById("waterTableBody");
       if (state.waterLogs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">தண்ணி பதிவுகள் இல்லை.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">தண்ணி பதிவுகள் இல்லை.</td></tr>`;
         return;
       }
       tbody.innerHTML = [...state.waterLogs].reverse().map(w => `
         <tr>
           <td>${escapeHTML(w.date)}</td>
           <td>${escapeHTML(w.target)}</td>
+          <td><strong>${escapeHTML(w.motor || "-")}</strong></td>
           <td>${escapeHTML(w.nextDate || "-")}</td>
           <td>${escapeHTML(w.note || "-")}</td>
           <td>
@@ -3400,7 +3635,25 @@
       const sprayFiltered = state.sprayLogs.filter(s => matchCrop(s.target));
       const latestGrowth = sprayFiltered.length > 0 ? sprayFiltered[sprayFiltered.length - 1].growth : "புதிய நடவு";
 
-      const waterCount = state.waterLogs.filter(w => matchCrop(w.target)).length;
+      const waterFiltered = state.waterLogs.filter(w => matchCrop(w.target));
+      const waterCount = waterFiltered.length;
+
+      const motorCounts = {};
+      waterFiltered.forEach(w => {
+        const mName = (w.motor || "").trim();
+        if (mName) {
+          motorCounts[mName] = (motorCounts[mName] || 0) + 1;
+        }
+      });
+
+      const motorBreakdownText = Object.keys(motorCounts).length > 0
+        ? Object.entries(motorCounts).map(([mName, cnt]) => `${mName}: ${cnt}`).join(" | ")
+        : "பதிவில்லை";
+
+      const dieselCnt = motorCounts["டீசல் மோட்டார்"] || 0;
+      const currentCnt = motorCounts["கரண்ட் மோட்டார்"] || 0;
+      const electricCnt = motorCounts["எலக்ட்ரிக் மோட்டார்"] || 0;
+
       const weedCount = state.weedLogs.filter(wd => matchCrop(wd.target)).length;
       const basalCount = state.basalLogs.filter(b => matchCrop(b.target)).length;
 
@@ -3438,6 +3691,12 @@
       ];
 
       const rightCards = [
+        {
+          colorClass: "c-teal",
+          val: `டீசல்:${dieselCnt} | கரண்ட்:${currentCnt} | எலக்ட்ரிக்:${electricCnt}`,
+          label: "மோட்டார் பாசனம்",
+          sub: motorBreakdownText
+        },
         {
           colorClass: "c-orange",
           val: `${sprayFiltered.length} வாட்டி`,
@@ -3559,6 +3818,9 @@
 
             for (let r = 0; r < rowCount; r++) {
               serialNo += 1;
+              const wCell = wMatches[r]
+                ? `${wMatches[r].date}${wMatches[r].motor ? " (" + wMatches[r].motor + ")" : ""}`
+                : "-";
               rowsHTML.push(`
                 <tr>
                   <td class="two-line-td"><strong>${serialNo}</strong></td>
@@ -3567,7 +3829,7 @@
                   <td class="two-line-td">${escapeHTML(r === 0 ? enteredBed : "-")}</td>
                   <td class="two-line-td">${escapeHTML(eMatches[r] ? eMatches[r].date : "-")}</td>
                   <td class="two-line-td">${escapeHTML(wdMatches[r] ? wdMatches[r].date : "-")}</td>
-                  <td class="two-line-td">${escapeHTML(wMatches[r] ? wMatches[r].date : "-")}</td>
+                  <td class="two-line-td">${escapeHTML(wCell)}</td>
                   <td class="two-line-td">${escapeHTML(sMatches[r] ? sMatches[r].date : "-")}</td>
                   <td class="two-line-td">${escapeHTML(bMatches[r] ? bMatches[r].date : "-")}</td>
                   <td class="two-line-td">${escapeHTML(hMatches[r] ? hMatches[r].date : "-")}</td>
@@ -3596,6 +3858,9 @@
 
           for (let eIdx = 0; eIdx < extraCount; eIdx++) {
             serialNo += 1;
+            const ewCell = extraWaters[eIdx]
+              ? `${extraWaters[eIdx].date}${extraWaters[eIdx].motor ? " (" + extraWaters[eIdx].motor + ")" : ""}`
+              : "-";
             rowsHTML.push(`
               <tr>
                 <td class="two-line-td"><strong>${serialNo}</strong></td>
@@ -3604,7 +3869,7 @@
                 <td class="two-line-td">-</td>
                 <td class="two-line-td">${escapeHTML(extraEarths[eIdx] ? extraEarths[eIdx].date : "-")}</td>
                 <td class="two-line-td">${escapeHTML(extraWeeds[eIdx] ? extraWeeds[eIdx].date : "-")}</td>
-                <td class="two-line-td">${escapeHTML(extraWaters[eIdx] ? extraWaters[eIdx].date : "-")}</td>
+                <td class="two-line-td">${escapeHTML(ewCell)}</td>
                 <td class="two-line-td">${escapeHTML(extraSprays[eIdx] ? extraSprays[eIdx].date : "-")}</td>
                 <td class="two-line-td">${escapeHTML(extraBasals[eIdx] ? extraBasals[eIdx].date : "-")}</td>
                 <td class="two-line-td">${escapeHTML(extraHarvests[eIdx] ? extraHarvests[eIdx].date : "-")}</td>
@@ -3658,7 +3923,7 @@
                 <th class="two-line-th">${formatTwoLineHeader("பாத்தி", "")}</th>
                 <th class="two-line-th">${formatTwoLineHeader("மண் அணைத்த", "தேதி")}</th>
                 <th class="two-line-th">${formatTwoLineHeader("களை எடுத்த", "தேதி")}</th>
-                <th class="two-line-th">${formatTwoLineHeader("தண்ணீர் விட்ட", "தேதி")}</th>
+                <th class="two-line-th">${formatTwoLineHeader("தண்ணீர் &", "மோட்டார்")}</th>
                 <th class="two-line-th">${formatTwoLineHeader("மருந்து அடிச்ச", "தேதி")}</th>
                 <th class="two-line-th">${formatTwoLineHeader("அடி உரம் போட்ட", "தேதி")}</th>
                 <th class="two-line-th">${formatTwoLineHeader("அறுவடை செய்த", "தேதி")}</th>
@@ -3747,8 +4012,8 @@
     }
 
     function exportWaterCSV() {
-      const rows = [["தேதி", "பயிர் / பாத்தி", "அடுத்த தேதி", "குறிப்பு"]];
-      state.waterLogs.forEach(w => rows.push([w.date, w.target, w.nextDate || "-", w.note || "-"]));
+      const rows = [["தேதி", "பயிர் / பாத்தி", "மோட்டார்", "அடுத்த தேதி", "குறிப்பு"]];
+      state.waterLogs.forEach(w => rows.push([w.date, w.target, w.motor || "-", w.nextDate || "-", w.note || "-"]));
       downloadCSV("sk-greens-water.csv", rows);
     }
 
@@ -3846,14 +4111,26 @@
 
       populateSelect("plantCropSelect", state.crops);
       populateSelect("plantBedSelect", state.beds);
-      populateSelect("waterTargetSelect", combinedTargets);
-      populateSelect("sprayTargetSelect", combinedTargets);
+
+      populateSelect("waterCropSelect", state.crops);
+      populateSelect("waterBedSelect", state.beds, false, true);
+      populateSelect("waterMotorSelect", state.motors);
+
+      populateSelect("sprayCropSelect", state.crops);
+      populateSelect("sprayBedSelect", state.beds, false, true);
       populateSelect("sprayNameSelect", state.sprayNames);
-      populateSelect("basalTargetSelect", combinedTargets);
+
+      populateSelect("basalCropSelect", state.crops);
+      populateSelect("basalBedSelect", state.beds, false, true);
       populateSelect("basalNameSelect", state.basalNames);
-      populateSelect("weedBedSelect", combinedTargets);
+
+      populateSelect("weedCropSelect", state.crops);
+      populateSelect("weedBedSelect", state.beds, false, true);
       populateSelect("weedWorkSelect", state.weedWorks);
+
       populateSelect("harvestCropSelect", state.crops);
+      populateSelect("harvestBedSelect", state.beds, false, true);
+
       populateSelect("finCropSelect", state.crops);
       populateSelect("finCategorySelect", state.finCategories);
       populateSelect("noteWorkTypeSelect", state.noteWorkTypes);
