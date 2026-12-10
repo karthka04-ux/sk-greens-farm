@@ -122,7 +122,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 12px;
     }
@@ -200,21 +200,34 @@
       color: var(--text-dark);
     }
 
-    .tomorrow-toggle-bar {
+    .sub-header-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin: 16px 0 10px;
+    }
+
+    .sub-header-bar .sub-title {
+      margin: 0;
+    }
+
+    .toggle-banner-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 12px 0;
       padding: 10px 12px;
       background: #f1f8e9;
       border: 1px solid #c5e1a5;
       border-radius: 12px;
     }
 
-    .tomorrow-toggle-title {
+    .toggle-banner-title {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       color: #33691e;
     }
@@ -501,6 +514,7 @@
       color: #ffffff;
       font-weight: 800;
       border-color: #0d47a1;
+      vertical-align: middle;
     }
 
     .two-line-th {
@@ -511,7 +525,7 @@
     }
 
     .two-line-td {
-      line-height: 1.2;
+      line-height: 1.35;
       text-align: center !important;
       padding: 6px 6px !important;
       font-size: 11px !important;
@@ -522,18 +536,6 @@
       flex-direction: column;
       align-items: center;
       gap: 1px;
-    }
-
-    .mini-stack-top {
-      font-weight: 700;
-      color: #334155;
-      font-size: 10px;
-    }
-
-    .mini-stack-bot {
-      font-weight: 800;
-      color: #0f172a;
-      font-size: 11px;
     }
 
     .chart-sides-grid {
@@ -608,7 +610,6 @@
     .c-purple { color: #6a1b9a; border-bottom-color: #6a1b9a; }
     .c-red { color: #c62828; border-bottom-color: #c62828; }
     .c-orange { color: #ef6c00; border-bottom-color: #ef6c00; }
-    .c-teal { color: #00695c; border-bottom-color: #00695c; }
     .c-amber { color: #b26a00; border-bottom-color: #b26a00; }
 
     .banner-info {
@@ -634,7 +635,7 @@
     }
 
     .single-statement-box {
-      margin-top: 16px;
+      margin-top: 12px;
       background: #ffffff;
       border: 1.5px solid #90caf9;
       border-radius: 14px;
@@ -704,7 +705,11 @@
 
     @media print {
       body.print-mode-chart-only #cropDetailedReportContainer,
-      body.print-mode-table-only #tab9ChartPrintArea {
+      body.print-mode-table-only #tab9ChartPrintArea,
+      body.print-mode-table-only #tab9ChartToggleBar,
+      body.print-mode-planting-table-only #plantingForm,
+      body.print-mode-planting-table-only .section-header-row,
+      body.print-mode-planting-table-only #plantingFormTitle {
         display: none !important;
       }
 
@@ -715,11 +720,9 @@
       .plus-btn,
       .input-plus-row,
       .no-print,
-      form,
       .edit-modal-box,
-      .section-header-row,
       .sub-title,
-      .tomorrow-toggle-bar,
+      .toggle-banner-bar,
       .alert-box,
       .banner-info,
       .empty-note,
@@ -731,6 +734,11 @@
       #reasonBar,
       #tab9 .form-group {
         display: none !important;
+      }
+
+      body.print-mode-planting-table-only .section-header-row,
+      body.print-mode-planting-table-only #plantingListTitle {
+        display: flex !important;
       }
 
       body {
@@ -862,9 +870,8 @@
       <h3 class="sub-title">இன்றைய / நிலுவை வேலைகள்</h3>
       <div id="todayTasksContainer"></div>
 
-      <!-- Minimized/Hidden Tomorrow Tasks Section with View/Minimize buttons -->
-      <div class="tomorrow-toggle-bar no-print">
-        <h3 class="tomorrow-toggle-title">நாளைக்கான வேலைகள் (<span id="tomorrowDateLabel"></span>)</h3>
+      <div class="toggle-banner-bar no-print">
+        <h3 class="toggle-banner-title">நாளைக்கான வேலைகள் (<span id="tomorrowDateLabel"></span>)</h3>
         <div style="display:inline-flex; gap:6px;">
           <button id="viewTomorrowBtn" class="btn btn-edit-color btn-sm" type="button" onclick="toggleTomorrowTasks(true)">வியூ (View)</button>
           <button id="minTomorrowBtn" class="btn btn-slate btn-sm hidden" type="button" onclick="toggleTomorrowTasks(false)">மினிமைஸ் (Minimize)</button>
@@ -902,7 +909,8 @@
           <button class="btn btn-undo-color btn-sm" type="button" onclick="undoAction()">↶ முன்னாடி</button>
           <button class="btn btn-redo-color btn-sm" type="button" onclick="redoAction()">↷ பின்னாடி</button>
           <button class="btn btn-green btn-sm" type="button" onclick="exportPlantingsCSV()">Excel / CSV</button>
-          <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab2')">Print</button>
+          <button class="btn btn-edit-color btn-sm" type="button" onclick="printPlantingTableOnly()">நடவு டேபிள் Print</button>
+          <button class="btn btn-slate btn-sm" type="button" onclick="printCurrentSection('tab2')">முழு Print</button>
         </div>
       </div>
 
@@ -916,7 +924,7 @@
         </div>
 
         <div class="form-group">
-          <label for="plantBedSelect">பாத்தி / குரோ பேக்</label>
+          <label for="plantBedSelect">பாத்தி</label>
           <div class="input-plus-row">
             <select id="plantBedSelect" required></select>
             <button type="button" class="plus-btn" onclick="addCustomBed()" title="புதிய பாத்தி சேர்">+</button>
@@ -978,8 +986,11 @@
         <button type="submit" class="btn btn-primary">நடவு சேமி</button>
       </form>
 
-      <h3 class="sub-title">நடவு பட்டியல்</h3>
-      <div class="table-wrap">
+      <div class="sub-header-bar" id="plantingListTitle">
+        <h3 class="sub-title">நடவு பட்டியல்</h3>
+        <button type="button" class="btn btn-edit-color btn-sm no-print" onclick="printPlantingTableOnly()">நடவு டேபிள் Print</button>
+      </div>
+      <div class="table-wrap" id="plantingTablePrintArea">
         <table>
           <thead>
             <tr>
@@ -1468,7 +1479,15 @@
         </select>
       </div>
 
-      <div id="tab9ChartPrintArea">
+      <div id="tab9ChartToggleBar" class="toggle-banner-bar no-print">
+        <h3 class="toggle-banner-title">மேல் கலர் சார்ட் (Minimized)</h3>
+        <div style="display:inline-flex; gap:6px;">
+          <button id="viewTab9ChartBtn" class="btn btn-edit-color btn-sm" type="button" onclick="toggleTab9Chart(true)">சார்ட் View</button>
+          <button id="minTab9ChartBtn" class="btn btn-slate btn-sm hidden" type="button" onclick="toggleTab9Chart(false)">சார்ட் Minimize</button>
+        </div>
+      </div>
+
+      <div id="tab9ChartPrintArea" class="hidden">
         <div class="chart-sides-grid">
           <div class="chart-side-box">
             <h3 class="chart-side-title">முக்கிய நிலைப் பட்டியல் (1)</h3>
@@ -1714,7 +1733,7 @@
 
   <!-- Main App Logic -->
   <script>
-    const LOCAL_KEY = "skGreensFarmFinalV16";
+    const LOCAL_KEY = "skGreensFarmFinalV20";
 
     function getTodayISO() {
       const d = new Date();
@@ -1783,7 +1802,7 @@
     function defaultState() {
       return {
         crops: ["சிறுகீரை", "அரைக்கீரை", "பொன்னாங்கண்ணி கீரை", "கத்தரிக்காய்", "வெண்டைக்காய்", "பாவக்காய்", "கொத்தவரங்காய்", "முருங்கக்காய்"],
-        beds: ["பாத்தி 1", "பாத்தி 2", "குரோ பேக் 1-50", "குரோ பேக் 51-100"],
+        beds: ["பாத்தி 1", "பாத்தி 2", "பாத்தி 3", "பாத்தி 4", "குரோ பேக் 1-50", "குரோ பேக் 51-100"],
         sprayNames: ["வேப்ப எண்ணெய்", "பஞ்சகவ்யம்", "இயற்கை பூச்சிவிரட்டி"],
         basalNames: ["மண்புழு உரம்", "தொழு உரம்", "அடி உரம்"],
         weedWorks: ["களை எடுத்தல்", "மண் அணைத்தல்", "பாத்தி சீரமைப்பு"],
@@ -1809,6 +1828,7 @@
     function normalizeState(parsed) {
       const base = defaultState();
       if (!parsed || typeof parsed !== "object") return base;
+
       return {
         ...base,
         ...parsed,
@@ -1821,10 +1841,10 @@
         noteWorkTypes: Array.isArray(parsed.noteWorkTypes) && parsed.noteWorkTypes.length ? parsed.noteWorkTypes : base.noteWorkTypes,
         growthCategories: Array.isArray(parsed.growthCategories) && parsed.growthCategories.length ? parsed.growthCategories : base.growthCategories,
         plantings: Array.isArray(parsed.plantings) ? parsed.plantings : [],
-        waterLogs: Array.isArray(parsed.waterLogs) ? parsed.waterLogs : [],
+        waterLogs: Array.isArray(parsed.waterLogs) ? parsed.waterLogs.filter(w => !(w && typeof w.id === "string" && w.id.startsWith("wt_auto_"))) : [],
         sprayLogs: Array.isArray(parsed.sprayLogs) ? parsed.sprayLogs : [],
         basalLogs: Array.isArray(parsed.basalLogs) ? parsed.basalLogs : [],
-        weedLogs: Array.isArray(parsed.weedLogs) ? parsed.weedLogs : [],
+        weedLogs: Array.isArray(parsed.weedLogs) ? parsed.weedLogs.filter(wd => !(wd && typeof wd.id === "string" && wd.id.startsWith("wd_auto_"))) : [],
         harvestLogs: Array.isArray(parsed.harvestLogs) ? parsed.harvestLogs : [],
         financeLogs: Array.isArray(parsed.financeLogs) ? parsed.financeLogs : [],
         workNotes: Array.isArray(parsed.workNotes) ? parsed.workNotes : [],
@@ -1838,7 +1858,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(LOCAL_KEY);
+        const raw = localStorage.getItem(LOCAL_KEY) || localStorage.getItem("skGreensFarmFinalV19") || localStorage.getItem("skGreensFarmFinalV18");
         if (!raw) return defaultState();
         return normalizeState(JSON.parse(raw));
       } catch (e) {
@@ -1853,6 +1873,7 @@
     let activeEditContext = null;
     let activeHarvestSlotCount = 5;
     let isTomorrowTasksExpanded = false;
+    let isTab9ChartExpanded = false;
 
     function toggleTomorrowTasks(expand) {
       isTomorrowTasksExpanded = Boolean(expand);
@@ -1860,15 +1881,20 @@
       const viewBtn = document.getElementById("viewTomorrowBtn");
       const minBtn = document.getElementById("minTomorrowBtn");
 
-      if (container) {
-        container.classList.toggle("hidden", !isTomorrowTasksExpanded);
-      }
-      if (viewBtn) {
-        viewBtn.classList.toggle("hidden", isTomorrowTasksExpanded);
-      }
-      if (minBtn) {
-        minBtn.classList.toggle("hidden", !isTomorrowTasksExpanded);
-      }
+      if (container) container.classList.toggle("hidden", !isTomorrowTasksExpanded);
+      if (viewBtn) viewBtn.classList.toggle("hidden", isTomorrowTasksExpanded);
+      if (minBtn) minBtn.classList.toggle("hidden", !isTomorrowTasksExpanded);
+    }
+
+    function toggleTab9Chart(expand) {
+      isTab9ChartExpanded = Boolean(expand);
+      const chartArea = document.getElementById("tab9ChartPrintArea");
+      const viewBtn = document.getElementById("viewTab9ChartBtn");
+      const minBtn = document.getElementById("minTab9ChartBtn");
+
+      if (chartArea) chartArea.classList.toggle("hidden", !isTab9ChartExpanded);
+      if (viewBtn) viewBtn.classList.toggle("hidden", isTab9ChartExpanded);
+      if (minBtn) minBtn.classList.toggle("hidden", !isTab9ChartExpanded);
     }
 
     function cloneDataOnly(obj) {
@@ -1970,29 +1996,52 @@
       }
     }
 
+    function clearPrintModes() {
+      document.body.classList.remove(
+        "print-mode-chart-only",
+        "print-mode-table-only",
+        "print-mode-planting-table-only"
+      );
+    }
+
     function printCurrentSection(sectionId) {
-      document.body.classList.remove("print-mode-chart-only", "print-mode-table-only");
+      clearPrintModes();
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active-print-panel"));
       const target = document.getElementById(sectionId);
       if (target) target.classList.add("active-print-panel");
       window.print();
     }
 
+    function printPlantingTableOnly() {
+      clearPrintModes();
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active-print-panel"));
+      const tab2 = document.getElementById("tab2");
+      if (tab2) {
+        tab2.classList.remove("hidden");
+        tab2.classList.add("active-print-panel");
+      }
+      document.body.classList.add("print-mode-planting-table-only");
+      window.print();
+      setTimeout(() => {
+        clearPrintModes();
+      }, 500);
+    }
+
     function printTab9Part(mode) {
+      clearPrintModes();
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active-print-panel"));
       const tab9 = document.getElementById("tab9");
       if (tab9) tab9.classList.add("active-print-panel");
-      document.body.classList.remove("print-mode-chart-only", "print-mode-table-only");
       if (mode === "chart") document.body.classList.add("print-mode-chart-only");
       if (mode === "table") document.body.classList.add("print-mode-table-only");
       window.print();
       setTimeout(() => {
-        document.body.classList.remove("print-mode-chart-only", "print-mode-table-only");
+        clearPrintModes();
       }, 500);
     }
 
     function switchTab(tabId) {
-      document.body.classList.remove("print-mode-chart-only", "print-mode-table-only");
+      clearPrintModes();
       document.querySelectorAll(".tab-panel").forEach(p => {
         p.classList.add("hidden");
         p.classList.remove("active-print-panel");
@@ -2165,7 +2214,7 @@
         titleEl.textContent = "நடவு பதிவைத் திருத்து (Edit Planting)";
         fieldsHTML = `
           <div class="form-group"><label>பயிர் பெயர்</label><input type="text" id="edit_crop" value="${escapeHTML(record.crop)}" /></div>
-          <div class="form-group"><label>பாத்தி / குரோ பேக்</label><input type="text" id="edit_bed" value="${escapeHTML(record.bed)}" /></div>
+          <div class="form-group"><label>பாத்தி</label><input type="text" id="edit_bed" value="${escapeHTML(record.bed)}" /></div>
           <div class="form-group"><label>நடவு தேதி</label><input type="date" id="edit_date" value="${escapeHTML(record.date)}" /></div>
           <div class="form-group"><label>க்ளோஸ் தேதி</label><input type="date" id="edit_closedDate" value="${escapeHTML(record.closedDate || "")}" /></div>
           <div class="form-group"><label>குறிப்பு</label><input type="text" id="edit_note" value="${escapeHTML(record.note || "")}" /></div>
@@ -2411,11 +2460,38 @@
 
       if (date) {
         state.waterLogs.push({
-          id: "wt_auto_" + plantingId,
+          id: "wt_init_" + plantingId,
+          plantingId: plantingId,
+          crop: crop,
+          bed: bed,
           target: targetLabel,
           date: date,
           nextDate: resolvedNextWater,
           note: "முதல் நடவு — முதல் தண்ணி (Auto)"
+        });
+
+        state.weedLogs.push({
+          id: "wd_init_weed_" + plantingId,
+          plantingId: plantingId,
+          crop: crop,
+          bed: bed,
+          target: targetLabel,
+          workType: "களை எடுத்தல்",
+          date: date,
+          nextDate: "",
+          note: "முதல் நடவு — முதல் களை (Auto)"
+        });
+
+        state.weedLogs.push({
+          id: "wd_init_earth_" + plantingId,
+          plantingId: plantingId,
+          crop: crop,
+          bed: bed,
+          target: targetLabel,
+          workType: "மண் அணைத்தல்",
+          date: date,
+          nextDate: "",
+          note: "முதல் நடவு — முதல் மண் அணைத்தல் (Auto)"
         });
       }
 
@@ -2436,6 +2512,8 @@
     function deletePlantingRecord(id) {
       const prev = cloneDataOnly(state);
       state.plantings = state.plantings.filter(p => p.id !== id);
+      state.waterLogs = state.waterLogs.filter(w => w.plantingId !== id);
+      state.weedLogs = state.weedLogs.filter(wd => wd.plantingId !== id);
       saveState(prev);
     }
 
@@ -2807,7 +2885,7 @@
       }
       tbody.innerHTML = [...state.growthHarvestLogs].reverse().map(g => {
         const hSummary = (g.harvests && g.harvests.length)
-          ? g.harvests.map(h => `${escapeHTML(h.label)}: ${escapeHTML(h.date)} (${escapeHTML(h.qty)} ${escapeHTML(h.unit)})`).join(" | ")
+          ? g.harvests.map(h => `${escapeHTML(h.label)}: ${escapeHTML(h.date)} (${escapeHTML(h.qty)} ${escapeHTML(h.unit)})`).join("<br/>")
           : "-";
         return `
           <tr>
@@ -3102,7 +3180,7 @@
         const wResolved = resolvePlantingIntervalDate(p.date, p.waterDays, p.waterDate) || "-";
         const sResolved = resolvePlantingIntervalDate(p.date, p.sprayDays, p.sprayDate) || "-";
         const bResolved = resolvePlantingIntervalDate(p.date, p.basalDays, p.basalDate) || "-";
-        const dateSummary = `த:${wResolved} / ம:${sResolved} / உ:${bResolved}`;
+        const dateSummary = `த:${wResolved}<br/>ம:${sResolved}<br/>உ:${bResolved}`;
         const statusText = p.closed ? "க்ளோஸ் ஆனது" : "நடப்பில் உள்ளது";
         const closedDateText = p.closed ? (p.closedDate || "-") : "-";
         const toggleBtnClass = p.closed ? "btn-reopen-color" : "btn-close-color";
@@ -3112,7 +3190,7 @@
             <td>${escapeHTML(p.crop)}</td>
             <td>${escapeHTML(p.bed)}</td>
             <td>${escapeHTML(p.date)}</td>
-            <td>${escapeHTML(dateSummary)}</td>
+            <td>${dateSummary}</td>
             <td>${escapeHTML(statusText)}</td>
             <td>${escapeHTML(closedDateText)}</td>
             <td>
@@ -3395,15 +3473,16 @@
       return { leftCards, rightCards };
     }
 
-    function formatDatesStack(datesArr) {
-      const uniqueDates = [...new Set(datesArr.filter(Boolean))].sort();
-      if (!uniqueDates.length) return `<span class="mini-stack-bot">-</span>`;
-      const joined = uniqueDates.join(" / ");
-      return `<div class="mini-stack"><span class="mini-stack-top">தேதி</span><span class="mini-stack-bot">${escapeHTML(joined)}</span></div>`;
-    }
-
     function formatTwoLineHeader(topText, bottomText) {
       return `<div class="mini-stack"><span>${escapeHTML(topText)}</span><span>${escapeHTML(bottomText)}</span></div>`;
+    }
+
+    function matchesPlantingEntry(pl, targetVal) {
+      if (!targetVal) return false;
+      const fullLabel = `${pl.crop} (${pl.bed})`;
+      if (targetVal === fullLabel || targetVal === pl.bed) return true;
+      if (pl.bed && targetVal.includes(pl.bed) && targetVal.includes(pl.crop)) return true;
+      return false;
     }
 
     function renderCropDetailedReport() {
@@ -3425,80 +3504,140 @@
       const rowsHTML = [];
       let grandIncome = 0;
       let grandExpense = 0;
+      let serialNo = 0;
 
       if (targetCrops.length === 0) {
-        rowsHTML.push(`<tr><td colspan="10" style="text-align:center;color:#64748b;">பதிவுகள் எதுவும் இல்லை.</td></tr>`);
+        rowsHTML.push(`<tr><td colspan="11" style="text-align:center;color:#64748b;">பதிவுகள் எதுவும் இல்லை.</td></tr>`);
       } else {
-        targetCrops.forEach((cropName, idx) => {
+        targetCrops.forEach((cropName) => {
           const cropPlantings = state.plantings.filter(p => p.crop === cropName);
-          const cropBeds = cropPlantings.map(p => p.bed).filter(Boolean);
-          const matchesCropOrBed = (targetVal) => {
-            if (!targetVal) return false;
-            if (targetVal === cropName || targetVal.includes(cropName)) return true;
-            return cropBeds.some(b => targetVal.includes(b));
-          };
 
-          const plantDates = cropPlantings.map(p => p.date).filter(Boolean);
-
-          const earthUpDates = state.weedLogs
-            .filter(w => matchesCropOrBed(w.target) && (w.workType || "").includes("மண்"))
-            .map(w => w.date);
-
-          const weedDates = state.weedLogs
-            .filter(w => matchesCropOrBed(w.target) && !(w.workType || "").includes("மண்"))
-            .map(w => w.date);
-
-          const waterDates = [
-            ...plantDates,
-            ...state.waterLogs.filter(w => matchesCropOrBed(w.target)).map(w => w.date)
-          ];
-
-          const sprayDates = state.sprayLogs
-            .filter(s => matchesCropOrBed(s.target))
-            .map(s => s.date);
-
-          const basalDates = state.basalLogs
-            .filter(b => matchesCropOrBed(b.target))
-            .map(b => b.date);
-
-          const t11HarvestDates = state.growthHarvestLogs
-            .filter(g => g.crop === cropName)
-            .flatMap(g => (g.harvests || []).map(h => h.date));
-
-          const harvestDates = [
-            ...state.harvestLogs.filter(h => h.crop === cropName).map(h => h.date),
-            ...t11HarvestDates
-          ];
+          const usedWaterIds = new Set();
+          const usedSprayIds = new Set();
+          const usedBasalIds = new Set();
+          const usedWeedIds = new Set();
+          const usedHarvestIds = new Set();
 
           const cropFin = state.financeLogs.filter(f => f.crop === cropName);
           const cInc = cropFin.filter(f => f.type === "வரவு").reduce((s, f) => s + (Number(f.amount) || 0), 0);
           const cExp = cropFin.filter(f => f.type === "செலவு").reduce((s, f) => s + (Number(f.amount) || 0), 0);
           grandIncome += cInc;
           grandExpense += cExp;
+          const finText = `வ: ₹${cInc.toLocaleString("en-IN")} | செ: ₹${cExp.toLocaleString("en-IN")}`;
 
-          const finCell = `<div class="mini-stack"><span class="mini-stack-top" style="color:#2e7d32;">வ: ₹${cInc.toLocaleString("en-IN")}</span><span class="mini-stack-bot" style="color:#c62828;">செ: ₹${cExp.toLocaleString("en-IN")}</span></div>`;
+          cropPlantings.forEach((pl, pIdx) => {
+            const enteredBed = pl.bed || "-";
+            const wMatches = state.waterLogs.filter(w => !usedWaterIds.has(w.id) && matchesPlantingEntry(pl, w.target));
+            wMatches.forEach(w => usedWaterIds.add(w.id));
 
-          rowsHTML.push(`
-            <tr>
-              <td class="two-line-td">${idx + 1}</td>
-              <td class="two-line-td">${formatDatesStack(plantDates)}</td>
-              <td class="two-line-td"><strong>${escapeHTML(cropName)}</strong></td>
-              <td class="two-line-td">${formatDatesStack(earthUpDates)}</td>
-              <td class="two-line-td">${formatDatesStack(weedDates)}</td>
-              <td class="two-line-td">${formatDatesStack(waterDates)}</td>
-              <td class="two-line-td">${formatDatesStack(sprayDates)}</td>
-              <td class="two-line-td">${formatDatesStack(basalDates)}</td>
-              <td class="two-line-td">${formatDatesStack(harvestDates)}</td>
-              <td class="two-line-td">${finCell}</td>
-            </tr>
-          `);
+            const eMatches = state.weedLogs.filter(wd => !usedWeedIds.has(wd.id) && matchesPlantingEntry(pl, wd.target) && (wd.workType || "").includes("மண்"));
+            eMatches.forEach(wd => usedWeedIds.add(wd.id));
+
+            const wdMatches = state.weedLogs.filter(wd => !usedWeedIds.has(wd.id) && matchesPlantingEntry(pl, wd.target) && !(wd.workType || "").includes("மண்"));
+            wdMatches.forEach(wd => usedWeedIds.add(wd.id));
+
+            const sMatches = state.sprayLogs.filter(s => !usedSprayIds.has(s.id) && matchesPlantingEntry(pl, s.target));
+            sMatches.forEach(s => usedSprayIds.add(s.id));
+
+            const bMatches = state.basalLogs.filter(b => !usedBasalIds.has(b.id) && matchesPlantingEntry(pl, b.target));
+            bMatches.forEach(b => usedBasalIds.add(b.id));
+
+            const hMatches = pIdx === 0
+              ? state.harvestLogs.filter(h => !usedHarvestIds.has(h.id) && h.crop === cropName)
+              : [];
+            hMatches.forEach(h => usedHarvestIds.add(h.id));
+
+            const rowCount = Math.max(
+              1,
+              wMatches.length,
+              eMatches.length,
+              wdMatches.length,
+              sMatches.length,
+              bMatches.length,
+              hMatches.length
+            );
+
+            for (let r = 0; r < rowCount; r++) {
+              serialNo += 1;
+              rowsHTML.push(`
+                <tr>
+                  <td class="two-line-td"><strong>${serialNo}</strong></td>
+                  <td class="two-line-td">${escapeHTML(r === 0 ? (pl.date || "-") : "-")}</td>
+                  <td class="two-line-td">${escapeHTML(r === 0 ? cropName : "-")}</td>
+                  <td class="two-line-td">${escapeHTML(r === 0 ? enteredBed : "-")}</td>
+                  <td class="two-line-td">${escapeHTML(eMatches[r] ? eMatches[r].date : "-")}</td>
+                  <td class="two-line-td">${escapeHTML(wdMatches[r] ? wdMatches[r].date : "-")}</td>
+                  <td class="two-line-td">${escapeHTML(wMatches[r] ? wMatches[r].date : "-")}</td>
+                  <td class="two-line-td">${escapeHTML(sMatches[r] ? sMatches[r].date : "-")}</td>
+                  <td class="two-line-td">${escapeHTML(bMatches[r] ? bMatches[r].date : "-")}</td>
+                  <td class="two-line-td">${escapeHTML(hMatches[r] ? hMatches[r].date : "-")}</td>
+                  <td class="two-line-td">${r === 0 && pIdx === 0 ? escapeHTML(finText) : "-"}</td>
+                </tr>
+              `);
+            }
+          });
+
+          const matchesCropLoose = (t) => t === cropName || (t && t.includes(cropName));
+          const extraWaters = state.waterLogs.filter(w => !usedWaterIds.has(w.id) && matchesCropLoose(w.target));
+          const extraEarths = state.weedLogs.filter(wd => !usedWeedIds.has(wd.id) && matchesCropLoose(wd.target) && (wd.workType || "").includes("மண்"));
+          const extraWeeds = state.weedLogs.filter(wd => !usedWeedIds.has(wd.id) && matchesCropLoose(wd.target) && !(wd.workType || "").includes("மண்"));
+          const extraSprays = state.sprayLogs.filter(s => !usedSprayIds.has(s.id) && matchesCropLoose(s.target));
+          const extraBasals = state.basalLogs.filter(b => !usedBasalIds.has(b.id) && matchesCropLoose(b.target));
+          const extraHarvests = state.harvestLogs.filter(h => !usedHarvestIds.has(h.id) && h.crop === cropName);
+
+          const extraCount = Math.max(
+            extraWaters.length,
+            extraEarths.length,
+            extraWeeds.length,
+            extraSprays.length,
+            extraBasals.length,
+            extraHarvests.length
+          );
+
+          for (let eIdx = 0; eIdx < extraCount; eIdx++) {
+            serialNo += 1;
+            rowsHTML.push(`
+              <tr>
+                <td class="two-line-td"><strong>${serialNo}</strong></td>
+                <td class="two-line-td">-</td>
+                <td class="two-line-td">${escapeHTML(cropPlantings.length === 0 && eIdx === 0 ? cropName : "-")}</td>
+                <td class="two-line-td">-</td>
+                <td class="two-line-td">${escapeHTML(extraEarths[eIdx] ? extraEarths[eIdx].date : "-")}</td>
+                <td class="two-line-td">${escapeHTML(extraWeeds[eIdx] ? extraWeeds[eIdx].date : "-")}</td>
+                <td class="two-line-td">${escapeHTML(extraWaters[eIdx] ? extraWaters[eIdx].date : "-")}</td>
+                <td class="two-line-td">${escapeHTML(extraSprays[eIdx] ? extraSprays[eIdx].date : "-")}</td>
+                <td class="two-line-td">${escapeHTML(extraBasals[eIdx] ? extraBasals[eIdx].date : "-")}</td>
+                <td class="two-line-td">${escapeHTML(extraHarvests[eIdx] ? extraHarvests[eIdx].date : "-")}</td>
+                <td class="two-line-td">${cropPlantings.length === 0 && eIdx === 0 ? escapeHTML(finText) : "-"}</td>
+              </tr>
+            `);
+          }
+
+          if (cropPlantings.length === 0 && extraCount === 0) {
+            serialNo += 1;
+            rowsHTML.push(`
+              <tr>
+                <td class="two-line-td"><strong>${serialNo}</strong></td>
+                <td class="two-line-td">-</td>
+                <td class="two-line-td">${escapeHTML(cropName)}</td>
+                <td class="two-line-td">-</td>
+                <td class="two-line-td">-</td>
+                <td class="two-line-td">-</td>
+                <td class="two-line-td">-</td>
+                <td class="two-line-td">-</td>
+                <td class="two-line-td">-</td>
+                <td class="two-line-td">-</td>
+                <td class="two-line-td">${escapeHTML(finText)}</td>
+              </tr>
+            `);
+          }
         });
       }
 
       const netTotal = grandIncome - grandExpense;
       const totalRowHTML = `
         <tr class="statement-total-row">
-          <td colspan="8" class="two-line-td">மொத்த வரவு செலவு (TOTAL)</td>
+          <td colspan="9" class="two-line-td">மொத்த வரவு செலவு (TOTAL)</td>
           <td class="two-line-td">வரவு: ₹${grandIncome.toLocaleString("en-IN")}</td>
           <td class="two-line-td">செலவு: ₹${grandExpense.toLocaleString("en-IN")} (${netTotal >= 0 ? "₹" : "-₹"}${Math.abs(netTotal).toLocaleString("en-IN")})</td>
         </tr>
@@ -3516,6 +3655,7 @@
                 <th class="two-line-th">${formatTwoLineHeader("வரிசை", "எண்")}</th>
                 <th class="two-line-th">${formatTwoLineHeader("நடவு", "தேதி")}</th>
                 <th class="two-line-th">${formatTwoLineHeader("பயிரின்", "பெயர்")}</th>
+                <th class="two-line-th">${formatTwoLineHeader("பாத்தி", "")}</th>
                 <th class="two-line-th">${formatTwoLineHeader("மண் அணைத்த", "தேதி")}</th>
                 <th class="two-line-th">${formatTwoLineHeader("களை எடுத்த", "தேதி")}</th>
                 <th class="two-line-th">${formatTwoLineHeader("தண்ணீர் விட்ட", "தேதி")}</th>
@@ -3763,6 +3903,7 @@
       if (noteDateEl && !noteDateEl.value) noteDateEl.value = addDaysISO(today, 1);
 
       toggleTomorrowTasks(false);
+      toggleTab9Chart(false);
       renderHarvestSlotRows(false);
       updateLiveDateTime();
       setInterval(updateLiveDateTime, 1000);
