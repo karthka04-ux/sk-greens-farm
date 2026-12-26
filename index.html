@@ -9,7 +9,6 @@
     :root {
       --green-dark: #1b5e20;
       --green-main: #2e7d32;
-      --green-light: #e8f5e9;
       --bg-page: #eef3ef;
       --card-bg: #ffffff;
       --text-dark: #1f2937;
@@ -17,17 +16,14 @@
       --border-soft: #d9e2dc;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
       font-family: "Noto Sans Tamil", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg-page);
       color: var(--text-dark);
-      padding-bottom: 40px;
+      padding-bottom: 50px;
     }
 
     .app-header {
@@ -38,18 +34,8 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     }
 
-    .app-title {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    .app-subtitle {
-      margin: 5px 0 8px;
-      font-size: 13px;
-      opacity: 0.95;
-    }
+    .app-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: 0.4px; }
+    .app-subtitle { margin: 5px 0 8px; font-size: 13px; opacity: 0.95; }
 
     .live-clock-bar {
       display: inline-block;
@@ -61,13 +47,7 @@
       margin-bottom: 10px;
     }
 
-    .sync-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
+    .sync-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
 
     .status-pill {
       display: inline-flex;
@@ -80,14 +60,7 @@
       font-weight: 700;
     }
 
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #69f0ae;
-      display: inline-block;
-    }
-
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #69f0ae; display: inline-block; }
     .dot.offline { background: #ff8a80; }
 
     .sync-btn {
@@ -105,7 +78,7 @@
     .sync-btn.undo-pill { background: #fff8e1; color: #8d4e00; box-shadow: 0 3px 0 #e6c27a; }
     .sync-btn.redo-pill { background: #e3f2fd; color: #0d47a1; box-shadow: 0 3px 0 #90caf9; }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 12px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 12px; }
 
     .nav-grid {
       display: grid;
@@ -157,8 +130,6 @@
 
     .section-title { margin: 0; font-size: 18px; font-weight: 800; color: var(--green-dark); }
     .sub-title { margin: 16px 0 10px; font-size: 15px; font-weight: 800; color: var(--text-dark); }
-    .sub-header-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 16px 0 10px; }
-    .sub-header-bar .sub-title { margin: 0; }
 
     .toggle-banner-bar {
       display: flex;
@@ -203,7 +174,8 @@
     .form-group { margin-bottom: 12px; }
     label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; color: var(--text-dark); }
     .input-plus-row { display: flex; gap: 8px; align-items: center; }
-    .compact-dual-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 420px; }
+
+    .compact-dual-row { display: grid; grid-template-columns: 0.85fr 1.15fr 1.15fr; gap: 6px; max-width: 560px; }
     .compact-field { display: flex; flex-direction: column; gap: 3px; }
     .compact-mini-label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
     .compact-input { padding: 7px 9px !important; font-size: 13px !important; }
@@ -252,8 +224,6 @@
     .btn-close-color { background: linear-gradient(180deg, #ff7043, #e64a19); color: #ffffff; box-shadow: 0 3px 0 #bf360c; }
     .btn-reopen-color { background: linear-gradient(180deg, #29b6f6, #0288d1); color: #ffffff; box-shadow: 0 3px 0 #01579b; }
     .btn-edit-color { background: #1565c0; color: #ffffff; box-shadow: 0 3px 0 #0d47a1; }
-    .btn-undo-color { background: #ffb300; color: #1f2937; box-shadow: 0 3px 0 #c67c00; }
-    .btn-redo-color { background: #5e35b1; color: #ffffff; box-shadow: 0 3px 0 #311b92; }
     .btn-red { background: #c62828; color: #fff; box-shadow: 0 3px 0 #8e0000; }
     .btn-slate { background: #475569; color: #fff; box-shadow: 0 3px 0 #1e293b; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
@@ -272,47 +242,15 @@
     .task-btns { display: flex; flex-wrap: wrap; gap: 6px; }
     .empty-note { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px; text-align: center; color: var(--text-muted); font-size: 13.5px; margin-bottom: 10px; }
 
-    .table-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      background: #ffffff;
-    }
-
-    th, td {
-      padding: 7px 8px;
-      border: 1px solid #cbd5e1;
-      text-align: left;
-      white-space: nowrap;
-      vertical-align: middle;
-    }
-
-    th {
-      background: #1565c0;
-      color: #ffffff;
-      font-weight: 800;
-      border-color: #0d47a1;
-      text-align: center;
-    }
-
-    .excel-td {
-      text-align: center;
-      font-size: 11.5px;
-      padding: 6px 7px;
-    }
-
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid #cbd5e1; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; background: #ffffff; }
+    th, td { padding: 7px 8px; border: 1px solid #cbd5e1; text-align: left; white-space: nowrap; vertical-align: middle; }
+    th { background: #1565c0; color: #ffffff; font-weight: 800; border-color: #0d47a1; text-align: center; }
+    .excel-td { text-align: center; font-size: 11.5px; padding: 6px 7px; }
     .excel-num { text-align: right; font-variant-numeric: tabular-nums; }
 
     .chart-sides-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
     @media (min-width: 720px) { .chart-sides-grid { grid-template-columns: 1fr 1fr; } }
-
     .chart-side-box { background: #f8fbf9; border: 1px solid #cfe0d4; border-radius: 14px; padding: 12px; }
     .chart-side-title { margin: 0 0 10px; font-size: 13.5px; font-weight: 800; color: var(--green-dark); padding-bottom: 6px; border-bottom: 1.5px dashed #b7d1be; }
 
@@ -342,6 +280,25 @@
     .harvest-slot-title { font-size: 13px; font-weight: 800; color: #33691e; margin-bottom: 6px; }
     .harvest-slot-inputs { display: grid; grid-template-columns: 1.2fr 1fr 0.8fr; gap: 6px; }
 
+    .toast-box {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b5e20;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast-box.show { opacity: 1; }
+
     .hidden { display: none !important; }
 
     @page { size: A4 landscape; margin: 6mm; }
@@ -353,7 +310,7 @@
       body.print-mode-table-only #tab9ChartToggleBar,
       body.print-mode-planting-table-only #plantingForm,
       body.print-mode-planting-table-only #plantingFormTitle { display: none !important; }
-      .nav-grid, .sync-bar, #liveDateTimeDisplay, .btn, .plus-btn, .input-plus-row, .no-print, .edit-modal-box, .toggle-banner-bar, .alert-box, .banner-info, .empty-note, .task-card, .filter-drawer-box, #overSprayAlertsContainer, #todayTasksContainer, #tomorrowTasksContainer, #sprayOverHistoryContainer, #reasonBar, #tab9 .form-group, .no-print-col { display: none !important; }
+      .nav-grid, .sync-bar, #liveDateTimeDisplay, .btn, .plus-btn, .input-plus-row, .no-print, .edit-modal-box, .toggle-banner-bar, .alert-box, .banner-info, .empty-note, .task-card, .filter-drawer-box, #overSprayAlertsContainer, #todayTasksContainer, #tomorrowTasksContainer, #sprayOverHistoryContainer, #reasonBar, #tab9 .form-group, .no-print-col, .toast-box { display: none !important; }
       .app-header { background: #ffffff !important; color: #000000 !important; box-shadow: none !important; padding: 4px !important; border-bottom: 1.5px solid #000; }
       .app-title { color: #000 !important; font-size: 14px !important; }
       .app-subtitle { color: #000 !important; font-size: 10px !important; opacity: 1 !important; }
@@ -382,6 +339,7 @@
   </header>
 
   <datalist id="noteSuggestionsList"></datalist>
+  <div id="toastBox" class="toast-box">சேவ் ஆகிவிட்டது ✓</div>
 
   <main class="container">
     <nav class="nav-grid no-print" aria-label="பிரிவுகள்">
@@ -426,7 +384,7 @@
             <option value="இல்லை">இல்லை</option>
           </select>
           <input type="text" id="filter_tab1_text" placeholder="பயிர் / பாத்தி / வேலை தேடு..." oninput="renderTab1()" />
-          <input type="date" id="filter_tab1_date" onchange="renderTab1()" />
+          <input type="text" id="filter_tab1_date" placeholder="YYYY-MM-DD (Type/Select)" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" onchange="renderTab1()" />
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <span id="filterSummary_tab1" class="filter-summary-badge"></span>
@@ -501,10 +459,58 @@
         <div class="form-group"><label for="plantCropSelect">பயிர் பெயர்</label><div class="input-plus-row"><select id="plantCropSelect" required></select><button type="button" class="plus-btn" onclick="addCustomCrop()">+</button></div></div>
         <div class="form-group"><label for="plantBedSelect">பாத்தி</label><div class="input-plus-row"><select id="plantBedSelect" required></select><button type="button" class="plus-btn" onclick="addCustomBed()">+</button></div></div>
         <div class="form-group"><label for="plantMotorSelect">முதல் தண்ணிக்கான மோட்டார்</label><div class="input-plus-row"><select id="plantMotorSelect" required></select><button type="button" class="plus-btn" onclick="addCustomMotor()">+</button></div></div>
-        <div class="form-group"><label for="plantDateInput">நடவு தேதி</label><input type="date" id="plantDateInput" required /></div>
-        <div class="form-group"><label>தண்ணி (நாட்கள் அல்லது தேதி)</label><div class="compact-dual-row"><div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="plantWaterDays" class="compact-input" min="1" /></div><div class="compact-field"><span class="compact-mini-label">தேதி</span><input type="date" id="plantWaterDate" class="compact-input" /></div></div></div>
-        <div class="form-group"><label>மருந்து (நாட்கள் அல்லது தேதி)</label><div class="compact-dual-row"><div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="plantSprayDays" class="compact-input" min="1" /></div><div class="compact-field"><span class="compact-mini-label">தேதி</span><input type="date" id="plantSprayDate" class="compact-input" /></div></div></div>
-        <div class="form-group"><label>அடி உரம் (நாட்கள் அல்லது தேதி)</label><div class="compact-dual-row"><div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="plantBasalDays" class="compact-input" min="1" /></div><div class="compact-field"><span class="compact-mini-label">தேதி</span><input type="date" id="plantBasalDate" class="compact-input" /></div></div></div>
+        <div class="form-group"><label for="plantDateInput">நடவு தேதி (Select அல்லது Type)</label><input type="date" id="plantDateInput" required /></div>
+
+        <div class="form-group">
+          <label for="plantWaterOptionSelect">முதல் தண்ணி பாசன ஆப்ஷன்</label>
+          <select id="plantWaterOptionSelect">
+            <option value="TODAY">இன்றே தண்ணி கட்டியாச்சு (Auto Log)</option>
+            <option value="TOMORROW">மறுநாள் தண்ணி கட்டப்படும் (Task)</option>
+            <option value="LATER">பிறகு / அடுத்த தேதியில் (Schedule)</option>
+            <option value="NONE">இப்போது வேண்டாம்</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>தண்ணி (நாட்கள் / Select / Type தேதி)</label>
+          <div class="compact-dual-row">
+            <div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="plantWaterDays" class="compact-input" min="1" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Select)</span><input type="date" id="plantWaterDate" class="compact-input" onchange="syncDatePair('plantWaterDate','plantWaterDateText')" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Type)</span><input type="text" id="plantWaterDateText" class="compact-input" placeholder="YYYY-MM-DD" oninput="syncDatePair('plantWaterDateText','plantWaterDate')" /></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>மருந்து (நாட்கள் / Select / Type தேதி)</label>
+          <div class="compact-dual-row">
+            <div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="plantSprayDays" class="compact-input" min="1" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Select)</span><input type="date" id="plantSprayDate" class="compact-input" onchange="syncDatePair('plantSprayDate','plantSprayDateText')" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Type)</span><input type="text" id="plantSprayDateText" class="compact-input" placeholder="YYYY-MM-DD" oninput="syncDatePair('plantSprayDateText','plantSprayDate')" /></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>அடி உரம் (நாட்கள் / Select / Type தேதி)</label>
+          <div class="compact-dual-row">
+            <div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="plantBasalDays" class="compact-input" min="1" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Select)</span><input type="date" id="plantBasalDate" class="compact-input" onchange="syncDatePair('plantBasalDate','plantBasalDateText')" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Type)</span><input type="text" id="plantBasalDateText" class="compact-input" placeholder="YYYY-MM-DD" oninput="syncDatePair('plantBasalDateText','plantBasalDate')" /></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>மண் அணைப்பு / களை (நாட்கள் / Select / Type தேதி)</label>
+          <div class="compact-dual-row">
+            <div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="plantEarthDays" class="compact-input" min="1" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Select)</span><input type="date" id="plantEarthDate" class="compact-input" onchange="syncDatePair('plantEarthDate','plantEarthDateText')" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Type)</span><input type="text" id="plantEarthDateText" class="compact-input" placeholder="YYYY-MM-DD" oninput="syncDatePair('plantEarthDateText','plantEarthDate')" /></div>
+          </div>
+          <label style="margin-top:8px; display:inline-flex; align-items:center; gap:8px; font-weight:700;">
+            <input type="checkbox" id="plantAutoEarthCheck" checked style="width:auto;" />
+            நடவு செய்யும்போதே "மண் அணைப்பு" ஒரு என்ட்ரியாக ஆட்டோவாகச் சேர்
+          </label>
+        </div>
+
         <div class="form-group"><label for="plantNoteInput">குறிப்பு</label><input type="text" id="plantNoteInput" list="noteSuggestionsList" /></div>
         <button type="submit" class="btn btn-primary">நடவு சேமி</button>
       </form>
@@ -512,7 +518,7 @@
       <h3 class="sub-title" id="plantingFormTitle">நடவு பட்டியல்</h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>பயிர்</th><th>பாத்தி</th><th>நடவு தேதி</th><th>தண்ணி/மருந்து/உரம்</th><th>நிலை</th><th>க்ளோஸ் தேதி</th><th class="no-print-col">செயல்</th></tr></thead>
+          <thead><tr><th>பயிர்</th><th>பாத்தி</th><th>நடவு தேதி</th><th>தண்ணி/மருந்து/உரம்/மண்</th><th>நிலை</th><th>க்ளோஸ் தேதி</th><th class="no-print-col">செயல்</th></tr></thead>
           <tbody id="plantingsTableBody"></tbody>
         </table>
       </div>
@@ -535,10 +541,7 @@
           <select id="filter_tab3_bed" onchange="renderTab3()"><option value="ALL">பாத்தி: எல்லாம்</option></select>
           <select id="filter_tab3_motor" onchange="renderTab3()"><option value="ALL">மோட்டார்: எல்லாம்</option></select>
         </div>
-        <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <span id="filterSummary_tab3" class="filter-summary-badge"></span>
-          <button type="button" class="btn btn-slate btn-sm" onclick="resetFilter('tab3', renderTab3)">ரீசெட் &amp; மறை</button>
-        </div>
+        <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;"><span id="filterSummary_tab3" class="filter-summary-badge"></span><button type="button" class="btn btn-slate btn-sm" onclick="resetFilter('tab3', renderTab3)">ரீசெட் &amp; மறை</button></div>
       </div>
 
       <form id="waterForm" onsubmit="addWaterLog(event)">
@@ -546,7 +549,14 @@
         <div class="form-group"><label for="waterBedSelect">பாத்தி</label><div class="input-plus-row"><select id="waterBedSelect" required></select><button type="button" class="plus-btn" onclick="addCustomBed()">+</button></div></div>
         <div class="form-group"><label for="waterMotorSelect">மோட்டார்</label><div class="input-plus-row"><select id="waterMotorSelect" required></select><button type="button" class="plus-btn" onclick="addCustomMotor()">+</button></div></div>
         <div class="form-group"><label for="waterDateInput">தேதி</label><input type="date" id="waterDateInput" required /></div>
-        <div class="form-group"><label>அடுத்த தண்ணி</label><div class="compact-dual-row"><div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="waterNextDaysInput" class="compact-input" min="1" /></div><div class="compact-field"><span class="compact-mini-label">தேதி</span><input type="date" id="waterNextDateInput" class="compact-input" /></div></div></div>
+        <div class="form-group">
+          <label>அடுத்த தண்ணி</label>
+          <div class="compact-dual-row">
+            <div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="waterNextDaysInput" class="compact-input" min="1" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Select)</span><input type="date" id="waterNextDateInput" class="compact-input" onchange="syncDatePair('waterNextDateInput','waterNextDateText')" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Type)</span><input type="text" id="waterNextDateText" class="compact-input" placeholder="YYYY-MM-DD" oninput="syncDatePair('waterNextDateText','waterNextDateInput')" /></div>
+          </div>
+        </div>
         <div class="form-group"><label for="waterNoteInput">குறிப்பு</label><input type="text" id="waterNoteInput" list="noteSuggestionsList" /></div>
         <button type="submit" class="btn btn-primary">தண்ணி பதிவு சேமி</button>
       </form>
@@ -583,7 +593,14 @@
         <div class="form-group"><label for="sprayNameSelect">மருந்து பெயர்</label><div class="input-plus-row"><select id="sprayNameSelect" required></select><button type="button" class="plus-btn" onclick="addCustomSprayName()">+</button></div></div>
         <div class="form-group"><label for="sprayGrowthSelect">வளர்ச்சி நிலை</label><select id="sprayGrowthSelect"><option value="நல்ல வளர்ச்சி">நல்ல வளர்ச்சி</option><option value="சாதாரணம்">சாதாரணம்</option><option value="பூச்சி / நோய் தாக்குதல்">பூச்சி / நோய் தாக்குதல்</option><option value="அறுவடைக்கு தயார்">அறுவடைக்கு தயார்</option></select></div>
         <div class="form-group"><label for="sprayDateInput">தேதி</label><input type="date" id="sprayDateInput" required /></div>
-        <div class="form-group"><label>அடுத்த மருந்து</label><div class="compact-dual-row"><div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="sprayNextDaysInput" class="compact-input" min="1" /></div><div class="compact-field"><span class="compact-mini-label">தேதி</span><input type="date" id="sprayNextDateInput" class="compact-input" /></div></div></div>
+        <div class="form-group">
+          <label>அடுத்த மருந்து</label>
+          <div class="compact-dual-row">
+            <div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="sprayNextDaysInput" class="compact-input" min="1" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Select)</span><input type="date" id="sprayNextDateInput" class="compact-input" onchange="syncDatePair('sprayNextDateInput','sprayNextDateText')" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Type)</span><input type="text" id="sprayNextDateText" class="compact-input" placeholder="YYYY-MM-DD" oninput="syncDatePair('sprayNextDateText','sprayNextDateInput')" /></div>
+          </div>
+        </div>
         <div class="form-group"><label for="sprayNoteInput">குறிப்பு</label><input type="text" id="sprayNoteInput" list="noteSuggestionsList" /></div>
         <button type="submit" class="btn btn-primary">மருந்து பதிவு சேமி</button>
       </form>
@@ -618,7 +635,14 @@
         <div class="form-group"><label for="basalNameSelect">உரம் பெயர்</label><div class="input-plus-row"><select id="basalNameSelect" required></select><button type="button" class="plus-btn" onclick="addCustomBasalName()">+</button></div></div>
         <div class="form-group"><label for="basalLevelInput">அளவு</label><input type="text" id="basalLevelInput" list="noteSuggestionsList" /></div>
         <div class="form-group"><label for="basalDateInput">தேதி</label><input type="date" id="basalDateInput" required /></div>
-        <div class="form-group"><label>அடுத்த உரம்</label><div class="compact-dual-row"><div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="basalNextDaysInput" class="compact-input" min="1" /></div><div class="compact-field"><span class="compact-mini-label">தேதி</span><input type="date" id="basalNextDateInput" class="compact-input" /></div></div></div>
+        <div class="form-group">
+          <label>அடுத்த உரம்</label>
+          <div class="compact-dual-row">
+            <div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="basalNextDaysInput" class="compact-input" min="1" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Select)</span><input type="date" id="basalNextDateInput" class="compact-input" onchange="syncDatePair('basalNextDateInput','basalNextDateText')" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Type)</span><input type="text" id="basalNextDateText" class="compact-input" placeholder="YYYY-MM-DD" oninput="syncDatePair('basalNextDateText','basalNextDateInput')" /></div>
+          </div>
+        </div>
         <div class="form-group"><label for="basalNoteInput">குறிப்பு</label><input type="text" id="basalNoteInput" list="noteSuggestionsList" /></div>
         <button type="submit" class="btn btn-primary">அடி உரம் சேமி</button>
       </form>
@@ -652,7 +676,14 @@
         <div class="form-group"><label for="weedBedSelect">பாத்தி</label><div class="input-plus-row"><select id="weedBedSelect" required></select><button type="button" class="plus-btn" onclick="addCustomBed()">+</button></div></div>
         <div class="form-group"><label for="weedWorkSelect">வேலை வகை</label><div class="input-plus-row"><select id="weedWorkSelect" required></select><button type="button" class="plus-btn" onclick="addCustomWeedWork()">+</button></div></div>
         <div class="form-group"><label for="weedDateInput">தேதி</label><input type="date" id="weedDateInput" required /></div>
-        <div class="form-group"><label>அடுத்த களை / பாத்தி</label><div class="compact-dual-row"><div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="weedNextDaysInput" class="compact-input" min="1" /></div><div class="compact-field"><span class="compact-mini-label">தேதி</span><input type="date" id="weedNextDateInput" class="compact-input" /></div></div></div>
+        <div class="form-group">
+          <label>அடுத்த களை / பாத்தி</label>
+          <div class="compact-dual-row">
+            <div class="compact-field"><span class="compact-mini-label">நாட்கள்</span><input type="number" id="weedNextDaysInput" class="compact-input" min="1" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Select)</span><input type="date" id="weedNextDateInput" class="compact-input" onchange="syncDatePair('weedNextDateInput','weedNextDateText')" /></div>
+            <div class="compact-field"><span class="compact-mini-label">தேதி (Type)</span><input type="text" id="weedNextDateText" class="compact-input" placeholder="YYYY-MM-DD" oninput="syncDatePair('weedNextDateText','weedNextDateInput')" /></div>
+          </div>
+        </div>
         <div class="form-group"><label for="weedNoteInput">குறிப்பு</label><input type="text" id="weedNoteInput" list="noteSuggestionsList" /></div>
         <button type="submit" class="btn btn-primary">பராமரிப்பு சேமி</button>
       </form>
@@ -732,7 +763,7 @@
       <div class="table-wrap"><table><thead><tr><th>தேதி</th><th>பயிர்</th><th>வகை</th><th>பிரிவு</th><th>தொகை (₹)</th><th>குறிப்பு</th><th class="no-print-col">செயல்</th></tr></thead><tbody id="financeTableBody"></tbody></table></div>
     </section>
 
-    <!-- 9. நிலை & சார்ட் (14 தனித்தனி காலங்கள் + தனித்தனி ரோக்கள்) -->
+    <!-- 9. நிலை & சார்ட் -->
     <section id="tab9" class="card tab-panel hidden">
       <div class="section-header-row">
         <h2 class="section-title">நிலை &amp; சார்ட் (Excel 14-காலம்)</h2>
@@ -783,7 +814,7 @@
       </div>
 
       <div id="filterDrawer_tab10" class="filter-drawer-box hidden no-print">
-        <div class="filter-grid"><input type="text" id="filter_tab10_text" placeholder="தேடு..." oninput="renderTab10()" /><input type="date" id="filter_tab10_date" onchange="renderTab10()" /></div>
+        <div class="filter-grid"><input type="text" id="filter_tab10_text" placeholder="தேடு..." oninput="renderTab10()" /><input type="text" id="filter_tab10_date" placeholder="YYYY-MM-DD (Type/Select)" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" onchange="renderTab10()" /></div>
         <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;"><span id="filterSummary_tab10" class="filter-summary-badge"></span><button type="button" class="btn btn-slate btn-sm" onclick="resetFilter('tab10', renderTab10)">ரீசெட் &amp; மறை</button></div>
       </div>
 
@@ -817,6 +848,7 @@
 
       <form id="growthHarvestForm" onsubmit="addGrowthHarvestRecord(event)">
         <div class="form-group"><label for="ghCropSelect">பயிர்</label><div class="input-plus-row"><select id="ghCropSelect" required></select><button type="button" class="plus-btn" onclick="addCustomCrop()">+</button></div></div>
+        <div class="form-group"><label for="ghBedSelect">பாத்தி</label><div class="input-plus-row"><select id="ghBedSelect" required></select><button type="button" class="plus-btn" onclick="addCustomBed()">+</button></div></div>
         <div class="form-group"><label for="ghCategorySelect">வகை</label><div class="input-plus-row"><select id="ghCategorySelect" required></select><button type="button" class="plus-btn" onclick="addCustomGrowthCategory()">+</button></div></div>
         <div class="edit-grid">
           <div class="form-group"><label for="ghSproutDateInput">முளைச்ச தேதி</label><input type="date" id="ghSproutDateInput" /></div>
@@ -829,7 +861,7 @@
       </form>
 
       <h3 class="sub-title">பட்டியல்</h3>
-      <div class="table-wrap"><table><thead><tr><th>பயிர்</th><th>வகை</th><th>முளைச்ச தேதி</th><th>பூத்த தேதி</th><th>அறுவடை</th><th>குறிப்பு</th><th class="no-print-col">செயல்</th></tr></thead><tbody id="growthHarvestTableBody"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>பயிர்</th><th>பாத்தி</th><th>வகை</th><th>முளைச்ச தேதி</th><th>பூத்த தேதி</th><th>அறுவடை</th><th>குறிப்பு</th><th class="no-print-col">செயல்</th></tr></thead><tbody id="growthHarvestTableBody"></tbody></table></div>
     </section>
   </main>
 
@@ -849,45 +881,79 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const farmDocRef = doc(db, "skGreensFarmStore", "mainState");
+    const metaDocRef = doc(db, "skGreensFarmStore", "metaState");
     let isApplyingRemote = false;
+
+    const CHUNK_SIZE = 350000; // Safely under Firestore 1MB doc limit
+
+    function splitIntoChunks(str) {
+      const parts = [];
+      for (let i = 0; i < str.length; i += CHUNK_SIZE) parts.push(str.slice(i, i + CHUNK_SIZE));
+      return parts;
+    }
 
     window.pushStateToFirestore = async function(snapshotData) {
       if (isApplyingRemote || !navigator.onLine) return;
       try {
-        await setDoc(farmDocRef, { payload: JSON.stringify(snapshotData), updatedAt: snapshotData.updatedAt || Date.now() });
+        const serialized = JSON.stringify(snapshotData);
+        const chunks = splitIntoChunks(serialized);
+        const updatedAt = snapshotData.updatedAt || Date.now();
+
+        for (let i = 0; i < chunks.length; i++) {
+          const partRef = doc(db, "skGreensFarmStore", `part_${i}`);
+          await setDoc(partRef, { index: i, data: chunks[i], updatedAt });
+        }
+
+        await setDoc(metaDocRef, { totalParts: chunks.length, updatedAt });
         window.updateSyncStatus("Firestore Synced ✓");
-      } catch (e) { window.updateSyncStatus("Firestore Rules/Network சரிபார்க்கவும்"); }
+      } catch (e) {
+        window.updateSyncStatus("Firestore Rules/Network சரிபார்க்கவும்");
+      }
     };
 
     window.pullStateFromFirestore = async function() {
       if (!navigator.onLine) return;
       try {
-        const snap = await getDoc(farmDocRef);
-        if (snap.exists() && snap.data()?.payload) {
-          const remote = JSON.parse(snap.data().payload);
-          const local = window.getLocalSnapshot();
-          if ((remote.updatedAt || 0) > (local.updatedAt || 0)) {
-            isApplyingRemote = true;
-            window.applyRemoteState(remote);
-            isApplyingRemote = false;
-            window.updateSyncStatus("Firestore-லிருந்து லோட் ஆனது ✓");
-          }
+        const metaSnap = await getDoc(metaDocRef);
+        if (!metaSnap.exists()) return;
+        const meta = metaSnap.data();
+        const local = window.getLocalSnapshot();
+        if ((meta.updatedAt || 0) <= (local.updatedAt || 0)) return;
+
+        let combined = "";
+        for (let i = 0; i < (meta.totalParts || 0); i++) {
+          const pSnap = await getDoc(doc(db, "skGreensFarmStore", `part_${i}`));
+          if (!pSnap.exists()) return;
+          combined += pSnap.data().data || "";
         }
+        if (!combined) return;
+        const remote = JSON.parse(combined);
+        isApplyingRemote = true;
+        window.applyRemoteState(remote);
+        isApplyingRemote = false;
+        window.updateSyncStatus("Firestore-லிருந்து லோட் ஆனது ✓");
       } catch (e) {}
     };
 
-    onSnapshot(farmDocRef, (snap) => {
-      if (!snap.exists() || !snap.data()?.payload) return;
+    onSnapshot(metaDocRef, async (snap) => {
+      if (!snap.exists()) return;
+      const meta = snap.data();
+      const local = window.getLocalSnapshot();
+      // Guard against clock skew overwriting newer local edits
+      if ((meta.updatedAt || 0) <= (local.updatedAt || 0) + 1500) return;
       try {
-        const remote = JSON.parse(snap.data().payload);
-        const local = window.getLocalSnapshot();
-        if ((remote.updatedAt || 0) > (local.updatedAt || 0) + 500) {
-          isApplyingRemote = true;
-          window.applyRemoteState(remote);
-          isApplyingRemote = false;
-          window.updateSyncStatus("Live Cloud Sync ✓");
+        let combined = "";
+        for (let i = 0; i < (meta.totalParts || 0); i++) {
+          const pSnap = await getDoc(doc(db, "skGreensFarmStore", `part_${i}`));
+          if (!pSnap.exists()) return;
+          combined += pSnap.data().data || "";
         }
+        if (!combined) return;
+        const remote = JSON.parse(combined);
+        isApplyingRemote = true;
+        window.applyRemoteState(remote);
+        isApplyingRemote = false;
+        window.updateSyncStatus("Live Cloud Sync ✓");
       } catch (e) {}
     });
 
@@ -895,7 +961,7 @@
   </script>
 
   <script>
-    const LOCAL_KEY = "skGreensFarmFinalV25";
+    const LOCAL_KEY = "skGreensFarmFinalV26";
     const ALL_BEDS_OPTION = "எல்லா பாத்திகளும்";
 
     function getTodayISO() {
@@ -910,15 +976,41 @@
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
     }
 
-    function resolveNextDate(baseDate, daysVal, explicitDateVal) {
-      if (explicitDateVal && explicitDateVal.trim()) return explicitDateVal.trim();
+    function normalizeDateInput(val) {
+      const s = String(val || "").trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+      return "";
+    }
+
+    function syncDatePair(sourceId, targetId) {
+      const src = document.getElementById(sourceId);
+      const tgt = document.getElementById(targetId);
+      if (!src || !tgt) return;
+      if (src.type === "date") {
+        tgt.value = src.value || "";
+      } else {
+        const norm = normalizeDateInput(src.value);
+        if (norm) tgt.value = norm;
+      }
+    }
+
+    function resolveNextDate(baseDate, daysVal, explicitDateVal, textDateVal = "") {
+      const normExplicit = normalizeDateInput(explicitDateVal) || normalizeDateInput(textDateVal);
+      if (normExplicit) return normExplicit;
       const numDays = parseInt(daysVal, 10);
       if (baseDate && !isNaN(numDays) && numDays > 0) return addDaysISO(baseDate, numDays);
       return "";
     }
 
-    function resolvePlantingIntervalDate(plantDate, daysVal, explicitDateVal) {
-      return resolveNextDate(plantDate, daysVal, explicitDateVal);
+    function showToast(msg = "சேவ் ஆகிவிட்டது ✓") {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.remove("show"), 2000);
     }
 
     function updateLiveDateTime() {
@@ -934,7 +1026,7 @@
         motors: ["எலக்ட்ரிக் மோட்டார்", "கரண்ட் மோட்டார்", "டீசல் மோட்டார்"],
         sprayNames: ["வேப்ப எண்ணெய்", "பஞ்சகவ்யம்", "இயற்கை பூச்சிவிரட்டி"],
         basalNames: ["மண்புழு உரம்", "தொழு உரம்", "அடி உரம்"],
-        weedWorks: ["களை எடுத்தல்", "மண் அணைத்தல்", "பாத்தி சீரமைப்பு"],
+        weedWorks: ["மண் அணைப்பு", "களை எடுத்தல்", "பாத்தி சீரமைப்பு"],
         finCategories: ["நடவு / விதை", "தண்ணி / மின்சாரம்", "மருந்து / பூச்சிவிரட்டி", "உரம்", "கூலி / பராமரிப்பு", "விற்பனை / வரவு"],
         noteWorkTypes: ["தண்ணி பாசனம்", "மருந்து தெளிப்பு", "களை எடுத்தல்", "மண் அணைத்தல்", "அறுவடை", "உரம் இடுதல்"],
         growthCategories: ["செடி", "பூ", "காய்"],
@@ -976,7 +1068,15 @@
       };
     }
 
-    let state = (() => { try { return normalizeState(JSON.parse(localStorage.getItem(LOCAL_KEY) || "null")); } catch { return defaultState(); } })();
+    let state = (() => {
+      try {
+        const v26 = localStorage.getItem(LOCAL_KEY);
+        if (v26) return normalizeState(JSON.parse(v26));
+        const v25 = localStorage.getItem("skGreensFarmFinalV25");
+        return v25 ? normalizeState(JSON.parse(v25)) : defaultState();
+      } catch { return defaultState(); }
+    })();
+
     let undoStack = [], redoStack = [], pendingTaskAction = null, activeEditContext = null, activeHarvestSlotCount = 5;
     let isTomorrowTasksExpanded = false, isTab9ChartExpanded = false;
 
@@ -1004,22 +1104,23 @@
 
     const cloneDataOnly = (o) => { const c = JSON.parse(JSON.stringify(o)); delete c.updatedAt; return c; };
     function pushUndoSnapshot(prev) { if (!prev) return; undoStack.push(prev); if (undoStack.length > 40) undoStack.shift(); redoStack = []; }
-    function undoAction() { if (!undoStack.length) return window.updateSyncStatus("Undo இல்லை"); redoStack.push(cloneDataOnly(state)); state = normalizeState({ ...undoStack.pop(), updatedAt: Date.now() }); persistOnly(state); }
-    function redoAction() { if (!redoStack.length) return window.updateSyncStatus("Redo இல்லை"); undoStack.push(cloneDataOnly(state)); state = normalizeState({ ...redoStack.pop(), updatedAt: Date.now() }); persistOnly(state); }
+    function undoAction() { if (!undoStack.length) return window.updateSyncStatus("Undo இல்லை"); redoStack.push(cloneDataOnly(state)); state = normalizeState({ ...undoStack.pop(), updatedAt: Date.now() }); persistOnly(state, "Undo ஆனது ✓"); }
+    function redoAction() { if (!redoStack.length) return window.updateSyncStatus("Redo இல்லை"); undoStack.push(cloneDataOnly(state)); state = normalizeState({ ...redoStack.pop(), updatedAt: Date.now() }); persistOnly(state, "Redo ஆனது ✓"); }
 
-    function persistOnly(snapshotObj) {
+    function persistOnly(snapshotObj, toastMsg = "சேவ் ஆகிவிட்டது ✓") {
       snapshotObj.updatedAt = Date.now();
       localStorage.setItem(LOCAL_KEY, JSON.stringify(snapshotObj));
       renderAll();
+      showToast(toastMsg);
       window.pushStateToFirestore?.(window.getLocalSnapshot());
     }
 
     window.getLocalSnapshot = () => JSON.parse(JSON.stringify(state));
     window.applyRemoteState = (r) => { state = normalizeState(r); localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); renderAll(); };
     window.updateSyncStatus = (m) => { const el = document.getElementById("syncStatusText"); if (el) el.textContent = m; };
-    function saveState(prev = null) { if (prev) pushUndoSnapshot(prev); persistOnly(state); }
+    function saveState(prev = null, toastMsg = "சேவ் ஆகிவிட்டது ✓") { if (prev) pushUndoSnapshot(prev); persistOnly(state, toastMsg); }
     function updateOnlineBadge() { const on = navigator.onLine; document.getElementById("onlineDot")?.classList.toggle("offline", !on); const t = document.getElementById("onlineText"); if (t) t.textContent = on ? "Online" : "Offline"; }
-    async function syncNow() { updateOnlineBadge(); if (!navigator.onLine) return; await window.pullStateFromFirestore?.(); await window.pushStateToFirestore?.(window.getLocalSnapshot()); }
+    async function syncNow() { updateOnlineBadge(); if (!navigator.onLine) return; await window.pullStateFromFirestore?.(); await window.pushStateToFirestore?.(window.getLocalSnapshot()); showToast("Sync முடிந்தது ✓"); }
 
     function toggleTomorrowTasks(e) { isTomorrowTasksExpanded = Boolean(e); document.getElementById("tomorrowTasksContainer")?.classList.toggle("hidden", !isTomorrowTasksExpanded); document.getElementById("viewTomorrowBtn")?.classList.toggle("hidden", isTomorrowTasksExpanded); document.getElementById("minTomorrowBtn")?.classList.toggle("hidden", !isTomorrowTasksExpanded); }
     function toggleTab9Chart(e) { isTab9ChartExpanded = Boolean(e); document.getElementById("tab9ChartPrintArea")?.classList.toggle("hidden", !isTab9ChartExpanded); document.getElementById("viewTab9ChartBtn")?.classList.toggle("hidden", isTab9ChartExpanded); document.getElementById("minTab9ChartBtn")?.classList.toggle("hidden", !isTab9ChartExpanded); }
@@ -1044,7 +1145,7 @@
     const escapeHTML = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const renderStatusBadge = (st) => st === "ஆம்" ? `<span class="status-badge badge-yes">ஆம்</span>` : st === "நிலுவை" ? `<span class="status-badge badge-pending">நிலுவை</span>` : st === "இல்லை" ? `<span class="status-badge badge-no">இல்லை</span>` : `<strong>${escapeHTML(st)}</strong>`;
 
-    function addCustom(arrKey, msg) { const n = prompt(msg); if (!n?.trim()) return; const p = cloneDataOnly(state); if (!state[arrKey].includes(n.trim())) state[arrKey].push(n.trim()); saveState(p); }
+    function addCustom(arrKey, msg) { const n = prompt(msg); if (!n?.trim()) return; const p = cloneDataOnly(state); if (!state[arrKey].includes(n.trim())) state[arrKey].push(n.trim()); saveState(p, "புதியது சேர்க்கப்பட்டது ✓"); }
     const addCustomCrop = () => addCustom("crops", "புதிய பயிர் பெயர்:");
     const addCustomBed = () => addCustom("beds", "புதிய பாத்தி பெயர்:");
     const addCustomMotor = () => addCustom("motors", "புதிய மோட்டார் பெயர்:");
@@ -1056,13 +1157,29 @@
     const addCustomGrowthCategory = () => addCustom("growthCategories", "புதிய வகை:");
 
     function openEditRecord(type, id) {
-      const map = { planting: state.plantings, water: state.waterLogs, spray: state.sprayLogs, basal: state.basalLogs, weed: state.weedLogs, harvest: state.harvestLogs, finance: state.financeLogs, note: state.workNotes, taskHistory: state.taskHistory, growthHarvest: state.growthHarvestLogs };
+      const map = {
+        planting: state.plantings, water: state.waterLogs, spray: state.sprayLogs,
+        basal: state.basalLogs, weed: state.weedLogs, harvest: state.harvestLogs,
+        finance: state.financeLogs, note: state.workNotes, taskHistory: state.taskHistory,
+        growthHarvest: state.growthHarvestLogs
+      };
       const rec = (map[type] || []).find(x => x.id === id); if (!rec) return;
       activeEditContext = { type, id };
       const c = document.getElementById("editFieldsContainer");
+
       if (type === "water") {
         const opts = [...new Set([...state.motors, rec.motor].filter(Boolean))];
         c.innerHTML = `<div class="form-group"><label>பயிர் / பாத்தி</label><input id="edit_target" value="${escapeHTML(rec.target)}"/></div><div class="form-group"><label>மோட்டார்</label><select id="edit_motor">${opts.map(m => `<option value="${escapeHTML(m)}" ${rec.motor === m ? "selected" : ""}>${escapeHTML(m)}</option>`).join("")}</select></div><div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(rec.date)}"/></div><div class="form-group"><label>அடுத்த தேதி</label><input type="date" id="edit_nextDate" value="${escapeHTML(rec.nextDate || "")}"/></div><div class="form-group"><label>குறிப்பு</label><input id="edit_note" list="noteSuggestionsList" value="${escapeHTML(rec.note || "")}"/></div>`;
+      } else if (type === "spray") {
+        c.innerHTML = `<div class="form-group"><label>பயிர்</label><input id="edit_crop" value="${escapeHTML(rec.crop || "")}"/></div><div class="form-group"><label>பாத்தி</label><input id="edit_bed" value="${escapeHTML(rec.bed || "")}"/></div><div class="form-group"><label>மருந்து</label><input id="edit_sprayName" value="${escapeHTML(rec.sprayName || "")}"/></div><div class="form-group"><label>வளர்ச்சி</label><input id="edit_growth" value="${escapeHTML(rec.growth || "")}"/></div><div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(rec.date || "")}"/></div><div class="form-group"><label>அடுத்த தேதி</label><input type="date" id="edit_nextDate" value="${escapeHTML(rec.nextDate || "")}"/></div><div class="form-group"><label>குறிப்பு</label><input id="edit_note" value="${escapeHTML(rec.note || "")}"/></div>`;
+      } else if (type === "basal") {
+        c.innerHTML = `<div class="form-group"><label>பயிர்</label><input id="edit_crop" value="${escapeHTML(rec.crop || "")}"/></div><div class="form-group"><label>பாத்தி</label><input id="edit_bed" value="${escapeHTML(rec.bed || "")}"/></div><div class="form-group"><label>உரம்</label><input id="edit_basalName" value="${escapeHTML(rec.basalName || "")}"/></div><div class="form-group"><label>அளவு</label><input id="edit_level" value="${escapeHTML(rec.level || "")}"/></div><div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(rec.date || "")}"/></div><div class="form-group"><label>குறிப்பு</label><input id="edit_note" value="${escapeHTML(rec.note || "")}"/></div>`;
+      } else if (type === "weed") {
+        c.innerHTML = `<div class="form-group"><label>பயிர்</label><input id="edit_crop" value="${escapeHTML(rec.crop || "")}"/></div><div class="form-group"><label>பாத்தி</label><input id="edit_bed" value="${escapeHTML(rec.bed || "")}"/></div><div class="form-group"><label>வேலை வகை</label><input id="edit_workType" value="${escapeHTML(rec.workType || "")}"/></div><div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(rec.date || "")}"/></div><div class="form-group"><label>குறிப்பு</label><input id="edit_note" value="${escapeHTML(rec.note || "")}"/></div>`;
+      } else if (type === "harvest") {
+        c.innerHTML = `<div class="form-group"><label>பயிர்</label><input id="edit_crop" value="${escapeHTML(rec.crop || "")}"/></div><div class="form-group"><label>பாத்தி</label><input id="edit_bed" value="${escapeHTML(rec.bed || "")}"/></div><div class="form-group"><label>அளவு</label><input type="number" step="0.01" id="edit_qty" value="${escapeHTML(rec.qty || 0)}"/></div><div class="form-group"><label>அலகு</label><input id="edit_unit" value="${escapeHTML(rec.unit || "kg")}"/></div><div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(rec.date || "")}"/></div><div class="form-group"><label>குறிப்பு</label><input id="edit_note" value="${escapeHTML(rec.note || "")}"/></div>`;
+      } else if (type === "note") {
+        c.innerHTML = `<div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(rec.date || "")}"/></div><div class="form-group"><label>வேலை வகை</label><input id="edit_workType" value="${escapeHTML(rec.workType || "")}"/></div><div class="form-group"><label>பயிர் / பாத்தி</label><input id="edit_target" value="${escapeHTML(rec.target || "")}"/></div><div class="form-group"><label>குறிப்பு</label><input id="edit_note" value="${escapeHTML(rec.note || "")}"/></div>`;
       } else if (type === "taskHistory") {
         c.innerHTML = `<div class="form-group"><label>தேதி</label><input type="date" id="edit_date" value="${escapeHTML(rec.date)}"/></div><div class="form-group"><label>பயிர் / பாத்தி</label><input id="edit_target" value="${escapeHTML(rec.target)}"/></div><div class="form-group"><label>வேலை</label><input id="edit_workName" value="${escapeHTML(rec.workName)}"/></div><div class="form-group"><label>நிலை</label><select id="edit_status"><option value="ஆம்" ${rec.status === "ஆம்" ? "selected" : ""}>ஆம்</option><option value="நிலுவை" ${rec.status === "நிலுவை" ? "selected" : ""}>நிலுவை</option><option value="இல்லை" ${rec.status === "இல்லை" ? "selected" : ""}>இல்லை</option></select></div><div class="form-group"><label>காரணம்</label><input id="edit_reason" list="noteSuggestionsList" value="${escapeHTML(rec.reason || "")}"/></div>`;
       } else if (type === "finance") {
@@ -1075,35 +1192,96 @@
 
     function saveEditedRecord() {
       if (!activeEditContext) return;
-      const { type, id } = activeEditContext; const prev = cloneDataOnly(state);
-      if (type === "water") { const r = state.waterLogs.find(x => x.id === id); if (r) { r.target = document.getElementById("edit_target").value.trim() || r.target; r.motor = document.getElementById("edit_motor").value; r.date = document.getElementById("edit_date").value || r.date; r.nextDate = document.getElementById("edit_nextDate").value; r.note = document.getElementById("edit_note").value.trim(); recordSuggestion(r.note); } }
-      else if (type === "taskHistory") { const r = state.taskHistory.find(x => x.id === id); if (r) { r.date = document.getElementById("edit_date").value || r.date; r.target = document.getElementById("edit_target").value.trim() || r.target; r.workName = document.getElementById("edit_workName").value.trim() || r.workName; r.status = document.getElementById("edit_status").value; r.reason = document.getElementById("edit_reason").value.trim() || "-"; recordSuggestion(r.reason); } }
-      else if (type === "finance") { const r = state.financeLogs.find(x => x.id === id); if (r) { r.crop = document.getElementById("edit_crop").value.trim() || r.crop; r.type = document.getElementById("edit_type").value; r.category = document.getElementById("edit_category").value.trim() || r.category; r.amount = parseFloat(document.getElementById("edit_amount").value) || 0; r.date = document.getElementById("edit_date").value || r.date; r.note = document.getElementById("edit_note").value.trim(); } }
-      cancelEditRecord(); saveState(prev);
+      const { type, id } = activeEditContext;
+      const prev = cloneDataOnly(state);
+
+      if (type === "water") {
+        const r = state.waterLogs.find(x => x.id === id);
+        if (r) { r.target = document.getElementById("edit_target").value.trim() || r.target; r.motor = document.getElementById("edit_motor").value; r.date = document.getElementById("edit_date").value || r.date; r.nextDate = document.getElementById("edit_nextDate").value; r.note = document.getElementById("edit_note").value.trim(); }
+      } else if (type === "spray") {
+        const r = state.sprayLogs.find(x => x.id === id);
+        if (r) { r.crop = document.getElementById("edit_crop").value.trim() || r.crop; r.bed = document.getElementById("edit_bed").value.trim() || r.bed; r.target = `${r.crop} (${r.bed})`; r.sprayName = document.getElementById("edit_sprayName").value.trim() || r.sprayName; r.growth = document.getElementById("edit_growth").value.trim() || r.growth; r.date = document.getElementById("edit_date").value || r.date; r.nextDate = document.getElementById("edit_nextDate").value; r.note = document.getElementById("edit_note").value.trim(); recalculateOverSprayHistory(); }
+      } else if (type === "basal") {
+        const r = state.basalLogs.find(x => x.id === id);
+        if (r) { r.crop = document.getElementById("edit_crop").value.trim() || r.crop; r.bed = document.getElementById("edit_bed").value.trim() || r.bed; r.target = `${r.crop} (${r.bed})`; r.basalName = document.getElementById("edit_basalName").value.trim() || r.basalName; r.level = document.getElementById("edit_level").value.trim(); r.date = document.getElementById("edit_date").value || r.date; r.note = document.getElementById("edit_note").value.trim(); }
+      } else if (type === "weed") {
+        const r = state.weedLogs.find(x => x.id === id);
+        if (r) { r.crop = document.getElementById("edit_crop").value.trim() || r.crop; r.bed = document.getElementById("edit_bed").value.trim() || r.bed; r.target = `${r.crop} (${r.bed})`; r.workType = document.getElementById("edit_workType").value.trim() || r.workType; r.date = document.getElementById("edit_date").value || r.date; r.note = document.getElementById("edit_note").value.trim(); }
+      } else if (type === "harvest") {
+        const r = state.harvestLogs.find(x => x.id === id);
+        if (r) { r.crop = document.getElementById("edit_crop").value.trim() || r.crop; r.bed = document.getElementById("edit_bed").value.trim() || r.bed; r.qty = parseFloat(document.getElementById("edit_qty").value) || 0; r.unit = document.getElementById("edit_unit").value.trim() || "kg"; r.date = document.getElementById("edit_date").value || r.date; r.note = document.getElementById("edit_note").value.trim(); }
+      } else if (type === "note") {
+        const r = state.workNotes.find(x => x.id === id);
+        if (r) { r.date = document.getElementById("edit_date").value || r.date; r.workType = document.getElementById("edit_workType").value.trim() || r.workType; r.target = document.getElementById("edit_target").value.trim() || r.target; r.note = document.getElementById("edit_note").value.trim(); }
+      } else if (type === "taskHistory") {
+        const r = state.taskHistory.find(x => x.id === id);
+        if (r) { r.date = document.getElementById("edit_date").value || r.date; r.target = document.getElementById("edit_target").value.trim() || r.target; r.workName = document.getElementById("edit_workName").value.trim() || r.workName; r.status = document.getElementById("edit_status").value; r.reason = document.getElementById("edit_reason").value.trim() || "-"; }
+      } else if (type === "finance") {
+        const r = state.financeLogs.find(x => x.id === id);
+        if (r) { r.crop = document.getElementById("edit_crop").value.trim() || r.crop; r.type = document.getElementById("edit_type").value; r.category = document.getElementById("edit_category").value.trim() || r.category; r.amount = parseFloat(document.getElementById("edit_amount").value) || 0; r.date = document.getElementById("edit_date").value || r.date; r.note = document.getElementById("edit_note").value.trim(); }
+      }
+      cancelEditRecord();
+      saveState(prev, "மாற்றம் சேமிக்கப்பட்டது ✓");
     }
 
     function cancelEditRecord() { activeEditContext = null; document.getElementById("universalEditPanel").classList.add("hidden"); }
 
     function addPlanting(e) {
-      e.preventDefault(); const prev = cloneDataOnly(state);
-      const crop = document.getElementById("plantCropSelect").value, bed = document.getElementById("plantBedSelect").value, motor = document.getElementById("plantMotorSelect").value, date = document.getElementById("plantDateInput").value;
-      const waterDays = parseInt(document.getElementById("plantWaterDays").value, 10) || 0, waterDate = document.getElementById("plantWaterDate").value || "";
-      const sprayDays = parseInt(document.getElementById("plantSprayDays").value, 10) || 0, sprayDate = document.getElementById("plantSprayDate").value || "";
-      const basalDays = parseInt(document.getElementById("plantBasalDays").value, 10) || 0, basalDate = document.getElementById("plantBasalDate").value || "";
-      const note = document.getElementById("plantNoteInput").value.trim(); recordSuggestion(note);
+      e.preventDefault();
+      const prev = cloneDataOnly(state);
+      const crop = document.getElementById("plantCropSelect").value;
+      const bed = document.getElementById("plantBedSelect").value;
+      const motor = document.getElementById("plantMotorSelect").value;
+      const date = document.getElementById("plantDateInput").value;
+      const waterOpt = document.getElementById("plantWaterOptionSelect").value;
+
+      const waterNext = resolveNextDate(date, document.getElementById("plantWaterDays").value, document.getElementById("plantWaterDate").value, document.getElementById("plantWaterDateText").value);
+      const sprayNext = resolveNextDate(date, document.getElementById("plantSprayDays").value, document.getElementById("plantSprayDate").value, document.getElementById("plantSprayDateText").value);
+      const basalNext = resolveNextDate(date, document.getElementById("plantBasalDays").value, document.getElementById("plantBasalDate").value, document.getElementById("plantBasalDateText").value);
+      const earthNext = resolveNextDate(date, document.getElementById("plantEarthDays").value, document.getElementById("plantEarthDate").value, document.getElementById("plantEarthDateText").value);
+      const autoEarth = document.getElementById("plantAutoEarthCheck").checked;
+      const note = document.getElementById("plantNoteInput").value.trim();
+      recordSuggestion(note);
+
       const pid = "pl_" + Date.now();
-      state.plantings.push({ id: pid, crop, bed, motor, date, waterDays, waterDate, sprayDays, sprayDate, basalDays, basalDate, note, closed: false, closedDate: "" });
-      state.waterLogs.push({ id: "wt_init_" + pid, plantingId: pid, crop, bed, target: `${crop} (${bed})`, motor, date, nextDate: resolvePlantingIntervalDate(date, waterDays, waterDate), note: "முதல் நடவு — முதல் தண்ணி (Auto)" });
-      document.getElementById("plantingForm").reset(); document.getElementById("plantDateInput").value = getTodayISO(); saveState(prev);
+      state.plantings.push({
+        id: pid, crop, bed, motor, date, waterOpt,
+        waterDate: waterNext, sprayDate: sprayNext, basalDate: basalNext, earthDate: earthNext,
+        note, closed: false, closedDate: ""
+      });
+
+      if (waterOpt === "TODAY") {
+        state.waterLogs.push({ id: "wt_init_" + pid, plantingId: pid, crop, bed, target: `${crop} (${bed})`, motor, date, nextDate: waterNext, note: "முதல் நடவு — முதல் தண்ணி (Auto)" });
+      } else if (waterOpt === "TOMORROW") {
+        state.workNotes.push({ id: "nt_w_" + pid, date: addDaysISO(date, 1), workType: "தண்ணி பாசனம்", target: `${crop} (${bed})`, note: `நடவு மறுநாள் தண்ணி (${motor})` });
+      } else if (waterOpt === "LATER" && waterNext) {
+        state.workNotes.push({ id: "nt_wl_" + pid, date: waterNext, workType: "தண்ணி பாசனம்", target: `${crop} (${bed})`, note: `நடவு தண்ணி (${motor})` });
+      }
+
+      if (autoEarth) {
+        state.weedLogs.push({ id: "wd_init_" + pid, plantingId: pid, crop, bed, target: `${crop} (${bed})`, workType: "மண் அணைப்பு", date, nextDate: earthNext, note: "நடவு நேர மண் அணைப்பு (Auto)" });
+      }
+
+      if (sprayNext) {
+        state.workNotes.push({ id: "nt_sp_" + pid, date: sprayNext, workType: "மருந்து தெளிப்பு", target: `${crop} (${bed})`, note: "நடவு மருந்து ஷெட்யூல்" });
+      }
+      if (basalNext) {
+        state.workNotes.push({ id: "nt_bs_" + pid, date: basalNext, workType: "உரம் இடுதல்", target: `${crop} (${bed})`, note: "நடவு அடி உரம் ஷெட்யூல்" });
+      }
+
+      document.getElementById("plantingForm").reset();
+      document.getElementById("plantDateInput").value = getTodayISO();
+      document.getElementById("plantAutoEarthCheck").checked = true;
+      saveState(prev, "நடவு சேமிக்கப்பட்டது ✓");
     }
 
     function toggleClosePlanting(id) { const i = state.plantings.find(p => p.id === id); if (!i) return; const p = cloneDataOnly(state); i.closed = !i.closed; i.closedDate = i.closed ? getTodayISO() : ""; saveState(p); }
-    function deletePlantingRecord(id) { const p = cloneDataOnly(state); state.plantings = state.plantings.filter(x => x.id !== id); state.waterLogs = state.waterLogs.filter(w => w.plantingId !== id); saveState(p); }
+    function deletePlantingRecord(id) { const p = cloneDataOnly(state); state.plantings = state.plantings.filter(x => x.id !== id); state.waterLogs = state.waterLogs.filter(w => w.plantingId !== id); state.weedLogs = state.weedLogs.filter(w => w.plantingId !== id); saveState(p); }
 
-    function addWaterLog(e) { e.preventDefault(); const prev = cloneDataOnly(state); const crop = document.getElementById("waterCropSelect").value, selBed = document.getElementById("waterBedSelect").value, motor = document.getElementById("waterMotorSelect").value, date = document.getElementById("waterDateInput").value, nextDate = resolveNextDate(date, document.getElementById("waterNextDaysInput").value, document.getElementById("waterNextDateInput").value), note = document.getElementById("waterNoteInput").value.trim(); recordSuggestion(note); resolveBedsForCrop(crop, selBed).forEach((b, i) => state.waterLogs.push({ id: `wt_${Date.now()}_${i}`, crop, bed: b, target: `${crop} (${b})`, motor, date, nextDate, note })); document.getElementById("waterForm").reset(); document.getElementById("waterDateInput").value = getTodayISO(); saveState(prev); }
+    function addWaterLog(e) { e.preventDefault(); const prev = cloneDataOnly(state); const crop = document.getElementById("waterCropSelect").value, selBed = document.getElementById("waterBedSelect").value, motor = document.getElementById("waterMotorSelect").value, date = document.getElementById("waterDateInput").value, nextDate = resolveNextDate(date, document.getElementById("waterNextDaysInput").value, document.getElementById("waterNextDateInput").value, document.getElementById("waterNextDateText").value), note = document.getElementById("waterNoteInput").value.trim(); recordSuggestion(note); resolveBedsForCrop(crop, selBed).forEach((b, i) => state.waterLogs.push({ id: `wt_${Date.now()}_${i}`, crop, bed: b, target: `${crop} (${b})`, motor, date, nextDate, note })); document.getElementById("waterForm").reset(); document.getElementById("waterDateInput").value = getTodayISO(); saveState(prev); }
     function deleteWaterLog(id) { const p = cloneDataOnly(state); state.waterLogs = state.waterLogs.filter(x => x.id !== id); saveState(p); }
 
-    function addSprayLog(e) { e.preventDefault(); const prev = cloneDataOnly(state); const crop = document.getElementById("sprayCropSelect").value, selBed = document.getElementById("sprayBedSelect").value, sprayName = document.getElementById("sprayNameSelect").value, growth = document.getElementById("sprayGrowthSelect").value, date = document.getElementById("sprayDateInput").value, nextDate = resolveNextDate(date, document.getElementById("sprayNextDaysInput").value, document.getElementById("sprayNextDateInput").value), note = document.getElementById("sprayNoteInput").value.trim(); recordSuggestion(note); resolveBedsForCrop(crop, selBed).forEach((b, i) => state.sprayLogs.push({ id: `sp_${Date.now()}_${i}`, crop, bed: b, target: `${crop} (${b})`, sprayName, growth, date, nextDate, note })); recalculateOverSprayHistory(); document.getElementById("sprayForm").reset(); document.getElementById("sprayDateInput").value = getTodayISO(); saveState(prev); }
+    function addSprayLog(e) { e.preventDefault(); const prev = cloneDataOnly(state); const crop = document.getElementById("sprayCropSelect").value, selBed = document.getElementById("sprayBedSelect").value, sprayName = document.getElementById("sprayNameSelect").value, growth = document.getElementById("sprayGrowthSelect").value, date = document.getElementById("sprayDateInput").value, nextDate = resolveNextDate(date, document.getElementById("sprayNextDaysInput").value, document.getElementById("sprayNextDateInput").value, document.getElementById("sprayNextDateText").value), note = document.getElementById("sprayNoteInput").value.trim(); recordSuggestion(note); resolveBedsForCrop(crop, selBed).forEach((b, i) => state.sprayLogs.push({ id: `sp_${Date.now()}_${i}`, crop, bed: b, target: `${crop} (${b})`, sprayName, growth, date, nextDate, note })); recalculateOverSprayHistory(); document.getElementById("sprayForm").reset(); document.getElementById("sprayDateInput").value = getTodayISO(); saveState(prev); }
     function deleteSprayLog(id) { const p = cloneDataOnly(state); state.sprayLogs = state.sprayLogs.filter(x => x.id !== id); recalculateOverSprayHistory(); saveState(p); }
 
     function recalculateOverSprayHistory() {
@@ -1113,10 +1291,10 @@
     }
     function dismissOverSprayAlert(id) { const p = cloneDataOnly(state); if (!state.dismissedOverSprayIds.includes(id)) state.dismissedOverSprayIds.push(id); saveState(p); }
 
-    function addBasalLog(e) { e.preventDefault(); const prev = cloneDataOnly(state); const crop = document.getElementById("basalCropSelect").value, selBed = document.getElementById("basalBedSelect").value, basalName = document.getElementById("basalNameSelect").value, level = document.getElementById("basalLevelInput").value.trim(), date = document.getElementById("basalDateInput").value, nextDate = resolveNextDate(date, document.getElementById("basalNextDaysInput").value, document.getElementById("basalNextDateInput").value), note = document.getElementById("basalNoteInput").value.trim(); recordSuggestion(note); resolveBedsForCrop(crop, selBed).forEach((b, i) => state.basalLogs.push({ id: `bs_${Date.now()}_${i}`, crop, bed: b, target: `${crop} (${b})`, basalName, level, date, nextDate, note })); document.getElementById("basalForm").reset(); document.getElementById("basalDateInput").value = getTodayISO(); saveState(prev); }
+    function addBasalLog(e) { e.preventDefault(); const prev = cloneDataOnly(state); const crop = document.getElementById("basalCropSelect").value, selBed = document.getElementById("basalBedSelect").value, basalName = document.getElementById("basalNameSelect").value, level = document.getElementById("basalLevelInput").value.trim(), date = document.getElementById("basalDateInput").value, nextDate = resolveNextDate(date, document.getElementById("basalNextDaysInput").value, document.getElementById("basalNextDateInput").value, document.getElementById("basalNextDateText").value), note = document.getElementById("basalNoteInput").value.trim(); recordSuggestion(note); resolveBedsForCrop(crop, selBed).forEach((b, i) => state.basalLogs.push({ id: `bs_${Date.now()}_${i}`, crop, bed: b, target: `${crop} (${b})`, basalName, level, date, nextDate, note })); document.getElementById("basalForm").reset(); document.getElementById("basalDateInput").value = getTodayISO(); saveState(prev); }
     function deleteBasalLog(id) { const p = cloneDataOnly(state); state.basalLogs = state.basalLogs.filter(x => x.id !== id); saveState(p); }
 
-    function addWeedLog(e) { e.preventDefault(); const prev = cloneDataOnly(state); const crop = document.getElementById("weedCropSelect").value, selBed = document.getElementById("weedBedSelect").value, workType = document.getElementById("weedWorkSelect").value, date = document.getElementById("weedDateInput").value, nextDate = resolveNextDate(date, document.getElementById("weedNextDaysInput").value, document.getElementById("weedNextDateInput").value), note = document.getElementById("weedNoteInput").value.trim(); recordSuggestion(note); resolveBedsForCrop(crop, selBed).forEach((b, i) => state.weedLogs.push({ id: `wd_${Date.now()}_${i}`, crop, bed: b, target: `${crop} (${b})`, workType, date, nextDate, note })); document.getElementById("weedForm").reset(); document.getElementById("weedDateInput").value = getTodayISO(); saveState(prev); }
+    function addWeedLog(e) { e.preventDefault(); const prev = cloneDataOnly(state); const crop = document.getElementById("weedCropSelect").value, selBed = document.getElementById("weedBedSelect").value, workType = document.getElementById("weedWorkSelect").value, date = document.getElementById("weedDateInput").value, nextDate = resolveNextDate(date, document.getElementById("weedNextDaysInput").value, document.getElementById("weedNextDateInput").value, document.getElementById("weedNextDateText").value), note = document.getElementById("weedNoteInput").value.trim(); recordSuggestion(note); resolveBedsForCrop(crop, selBed).forEach((b, i) => state.weedLogs.push({ id: `wd_${Date.now()}_${i}`, crop, bed: b, target: `${crop} (${b})`, workType, date, nextDate, note })); document.getElementById("weedForm").reset(); document.getElementById("weedDateInput").value = getTodayISO(); saveState(prev); }
     function deleteWeedLog(id) { const p = cloneDataOnly(state); state.weedLogs = state.weedLogs.filter(x => x.id !== id); saveState(p); }
 
     function addHarvestLog(e) { e.preventDefault(); const prev = cloneDataOnly(state); const crop = document.getElementById("harvestCropSelect").value, selBed = document.getElementById("harvestBedSelect").value, qty = parseFloat(document.getElementById("harvestQtyInput").value) || 0, unit = document.getElementById("harvestUnitSelect").value, date = document.getElementById("harvestDateInput").value, note = document.getElementById("harvestNoteInput").value.trim(); recordSuggestion(note); resolveBedsForCrop(crop, selBed).forEach((b, i) => state.harvestLogs.push({ id: `hv_${Date.now()}_${i}`, crop, bed: b, qty, unit, date, note: `${b}${note ? " - " + note : ""}` })); document.getElementById("harvestForm").reset(); document.getElementById("harvestDateInput").value = getTodayISO(); saveState(prev); }
@@ -1141,20 +1319,20 @@
 
     function addGrowthHarvestRecord(e) {
       e.preventDefault(); const prev = cloneDataOnly(state);
-      const crop = document.getElementById("ghCropSelect").value, category = document.getElementById("ghCategorySelect").value, sproutDate = document.getElementById("ghSproutDateInput").value, flowerDate = document.getElementById("ghFlowerDateInput").value, note = document.getElementById("ghNoteInput").value.trim();
+      const crop = document.getElementById("ghCropSelect").value, bed = document.getElementById("ghBedSelect").value, category = document.getElementById("ghCategorySelect").value, sproutDate = document.getElementById("ghSproutDateInput").value, flowerDate = document.getElementById("ghFlowerDateInput").value, note = document.getElementById("ghNoteInput").value.trim();
       const harvests = [];
       for (let i = 1; i <= activeHarvestSlotCount; i++) {
         const d = document.getElementById(`ghHarvestDate_${i}`)?.value || "", q = parseFloat(document.getElementById(`ghHarvestQty_${i}`)?.value) || 0, u = document.getElementById(`ghHarvestUnit_${i}`)?.value || "kg";
-        if (d || q > 0) { harvests.push({ index: i, label: `${i}-வது அறுவடை`, date: d || getTodayISO(), qty: q, unit: u }); state.harvestLogs.push({ id: `hv_t11_${Date.now()}_${i}`, crop, qty: q, unit: u, date: d || getTodayISO(), note: `${i}-வது அறுவடை` }); }
+        if (d || q > 0) { harvests.push({ index: i, label: `${i}-வது அறுவடை`, date: d || getTodayISO(), qty: q, unit: u }); state.harvestLogs.push({ id: `hv_t11_${Date.now()}_${i}`, crop, bed, qty: q, unit: u, date: d || getTodayISO(), note: `${bed} - ${i}-வது அறுவடை` }); }
       }
-      state.growthHarvestLogs.push({ id: `gh_${Date.now()}`, crop, category, sproutDate, flowerDate, harvests, note });
+      state.growthHarvestLogs.push({ id: `gh_${Date.now()}`, crop, bed, category, sproutDate, flowerDate, harvests, note });
       document.getElementById("growthHarvestForm").reset(); activeHarvestSlotCount = 5; renderHarvestSlotRows(false); saveState(prev);
     }
     function deleteGrowthHarvestRecord(id) { const p = cloneDataOnly(state); state.growthHarvestLogs = state.growthHarvestLogs.filter(x => x.id !== id); saveState(p); }
 
     function buildScheduledTasksForDate(targetDate, includeOverdue = false) {
       const todayISO = getTodayISO(), tasks = [], isActioned = (k) => state.taskHistory.some(h => h.taskKey === k), matches = (d) => d && (d === targetDate || (includeOverdue && targetDate === todayISO && d < todayISO));
-      state.plantings.forEach(pl => { if (pl.closed || !pl.date) return; const w = resolvePlantingIntervalDate(pl.date, pl.waterDays, pl.waterDate); if (w && !isActioned(`pw_${pl.id}_${w}`) && matches(w)) tasks.push({ taskKey: `pw_${pl.id}_${w}`, scheduledDate: w, target: `${pl.crop} (${pl.bed})`, workName: "தண்ணி பாசனம்" }); });
+      state.plantings.forEach(pl => { if (pl.closed || !pl.date) return; const w = pl.waterDate; if (w && !isActioned(`pw_${pl.id}_${w}`) && matches(w)) tasks.push({ taskKey: `pw_${pl.id}_${w}`, scheduledDate: w, target: `${pl.crop} (${pl.bed})`, workName: "தண்ணி பாசனம்" }); });
       state.waterLogs.forEach(w => { if (w.nextDate && !isActioned(`lw_${w.id}_${w.nextDate}`) && matches(w.nextDate)) tasks.push({ taskKey: `lw_${w.id}_${w.nextDate}`, scheduledDate: w.nextDate, target: w.target, workName: `தண்ணி (${w.motor || ""})` }); });
       state.workNotes.forEach(nt => { if (nt.date && !isActioned(`nt_${nt.id}_${nt.date}`) && matches(nt.date)) tasks.push({ taskKey: `nt_${nt.id}_${nt.date}`, scheduledDate: nt.date, target: nt.target, workName: `${nt.workType} - ${nt.note}` }); });
       return tasks;
@@ -1175,7 +1353,7 @@
       document.getElementById("todayTasksContainer").innerHTML = tt.length ? tt.map(t => `<div class="task-card"><div class="task-info"><strong>${escapeHTML(t.workName)}</strong><br/>${escapeHTML(t.target)}</div><div class="task-btns"><button class="btn btn-green btn-sm" onclick="promptTaskAction('${escapeHTML(t.taskKey)}','${escapeHTML(t.scheduledDate)}','${escapeHTML(t.target)}','${escapeHTML(t.workName)}','ஆம்')">ஆம்</button><button class="btn btn-amber btn-sm" onclick="promptTaskAction('${escapeHTML(t.taskKey)}','${escapeHTML(t.scheduledDate)}','${escapeHTML(t.target)}','${escapeHTML(t.workName)}','நிலுவை')">நிலுவை</button><button class="btn btn-red btn-sm" onclick="promptTaskAction('${escapeHTML(t.taskKey)}','${escapeHTML(t.scheduledDate)}','${escapeHTML(t.target)}','${escapeHTML(t.workName)}','இல்லை')">இல்லை</button></div></div>`).join("") : `<div class="empty-note">இன்று வேலை இல்லை.</div>`;
       const tm = buildScheduledTasksForDate(tomorrowISO, false);
       document.getElementById("tomorrowTasksContainer").innerHTML = tm.length ? tm.map(t => `<div class="task-card"><div class="task-info"><strong>${escapeHTML(t.workName)}</strong><br/>${escapeHTML(t.target)}</div><div class="task-btns"><button class="btn btn-green btn-sm" onclick="promptTaskAction('${escapeHTML(t.taskKey)}','${escapeHTML(t.scheduledDate)}','${escapeHTML(t.target)}','${escapeHTML(t.workName)}','ஆம்')">உறுதி</button></div></div>`).join("") : `<div class="empty-note">நாளை வேலை இல்லை.</div>`;
-      const st = document.getElementById("filter_tab1_status")?.value || "ALL", txt = (document.getElementById("filter_tab1_text")?.value || "").trim().toLowerCase(), dt = document.getElementById("filter_tab1_date")?.value || "";
+      const st = document.getElementById("filter_tab1_status")?.value || "ALL", txt = (document.getElementById("filter_tab1_text")?.value || "").trim().toLowerCase(), dt = normalizeDateInput(document.getElementById("filter_tab1_date")?.value || "");
       const list = state.taskHistory.filter(h => (st === "ALL" || h.status === st) && (!dt || h.date === dt) && (!txt || `${h.target} ${h.workName} ${h.reason}`.toLowerCase().includes(txt)));
       if (document.getElementById("filterSummary_tab1")) document.getElementById("filterSummary_tab1").textContent = `காட்டப்படுவது: ${list.length} / ${state.taskHistory.length}`;
       document.getElementById("taskHistoryBody").innerHTML = list.length ? list.map((h, i) => `<tr><td>${i + 1}</td><td>${escapeHTML(h.date)}</td><td>${escapeHTML(h.target)}</td><td>${escapeHTML(h.workName)}</td><td>${renderStatusBadge(h.status)}</td><td>${escapeHTML(h.reason)}</td><td class="no-print-col"><div class="action-cell-group"><button class="btn btn-edit-color btn-sm" onclick="openEditRecord('taskHistory','${escapeHTML(h.id)}')">எடிட்</button><button class="btn btn-red btn-sm" onclick="deleteTaskHistoryItem('${escapeHTML(h.id)}')">நீக்கு</button></div></td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
@@ -1185,7 +1363,7 @@
       const cF = document.getElementById("filter_tab2_crop")?.value || "ALL", bF = document.getElementById("filter_tab2_bed")?.value || "ALL", sF = document.getElementById("filter_tab2_status")?.value || "ALL";
       const list = state.plantings.filter(p => (cF === "ALL" || p.crop === cF) && (bF === "ALL" || p.bed === bF) && (sF === "ALL" || (sF === "CLOSED" ? p.closed : !p.closed)));
       if (document.getElementById("filterSummary_tab2")) document.getElementById("filterSummary_tab2").textContent = `மொத்த நடவு: ${list.length}`;
-      document.getElementById("plantingsTableBody").innerHTML = list.length ? list.map(p => `<tr><td>${escapeHTML(p.crop)}</td><td>${escapeHTML(p.bed)}</td><td>${escapeHTML(p.date)}</td><td>த:${resolvePlantingIntervalDate(p.date, p.waterDays, p.waterDate) || "-"} | ம:${resolvePlantingIntervalDate(p.date, p.sprayDays, p.sprayDate) || "-"} | உ:${resolvePlantingIntervalDate(p.date, p.basalDays, p.basalDate) || "-"}</td><td>${p.closed ? "க்ளோஸ்" : "நடப்பில்"}</td><td>${p.closed ? (p.closedDate || "-") : "-"}</td><td class="no-print-col"><div class="action-cell-group"><button class="btn ${p.closed ? "btn-reopen-color" : "btn-close-color"} btn-sm" onclick="toggleClosePlanting('${escapeHTML(p.id)}')">${p.closed ? "திற" : "க்ளோஸ்"}</button><button class="btn btn-red btn-sm" onclick="deletePlantingRecord('${escapeHTML(p.id)}')">Delete</button></div></td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
+      document.getElementById("plantingsTableBody").innerHTML = list.length ? list.map(p => `<tr><td>${escapeHTML(p.crop)}</td><td>${escapeHTML(p.bed)}</td><td>${escapeHTML(p.date)}</td><td>த:${p.waterDate || "-"} | ம:${p.sprayDate || "-"} | உ:${p.basalDate || "-"} | மண்:${p.earthDate || "-"}</td><td>${p.closed ? "க்ளோஸ்" : "நடப்பில்"}</td><td>${p.closed ? (p.closedDate || "-") : "-"}</td><td class="no-print-col"><div class="action-cell-group"><button class="btn ${p.closed ? "btn-reopen-color" : "btn-close-color"} btn-sm" onclick="toggleClosePlanting('${escapeHTML(p.id)}')">${p.closed ? "திற" : "க்ளோஸ்"}</button><button class="btn btn-red btn-sm" onclick="deletePlantingRecord('${escapeHTML(p.id)}')">Delete</button></div></td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
     }
 
     function renderTab3() {
@@ -1201,21 +1379,21 @@
       const cF = document.getElementById("filter_tab4_crop")?.value || "ALL", bF = document.getElementById("filter_tab4_bed")?.value || "ALL", tF = (document.getElementById("filter_tab4_text")?.value || "").trim().toLowerCase();
       const list = [...state.sprayLogs].reverse().filter(s => (cF === "ALL" || s.crop === cF) && (bF === "ALL" || s.bed === bF) && (!tF || `${s.sprayName} ${s.growth} ${s.note}`.toLowerCase().includes(tF)));
       if (document.getElementById("filterSummary_tab4")) document.getElementById("filterSummary_tab4").textContent = `மருந்து: ${list.length}`;
-      document.getElementById("sprayTableBody").innerHTML = list.length ? list.map(s => `<tr><td>${escapeHTML(s.date)}</td><td>${escapeHTML(s.target)}</td><td>${escapeHTML(s.sprayName)}</td><td>${escapeHTML(s.growth || "-")}</td><td>${escapeHTML(s.nextDate || "-")}</td><td>${escapeHTML(s.note || "-")}</td><td class="no-print-col"><button class="btn btn-red btn-sm" onclick="deleteSprayLog('${escapeHTML(s.id)}')">நீக்கு</button></td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
+      document.getElementById("sprayTableBody").innerHTML = list.length ? list.map(s => `<tr><td>${escapeHTML(s.date)}</td><td>${escapeHTML(s.target)}</td><td>${escapeHTML(s.sprayName)}</td><td>${escapeHTML(s.growth || "-")}</td><td>${escapeHTML(s.nextDate || "-")}</td><td>${escapeHTML(s.note || "-")}</td><td class="no-print-col"><div class="action-cell-group"><button class="btn btn-edit-color btn-sm" onclick="openEditRecord('spray','${escapeHTML(s.id)}')">எடிட்</button><button class="btn btn-red btn-sm" onclick="deleteSprayLog('${escapeHTML(s.id)}')">நீக்கு</button></div></td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
     }
 
     function renderTab5() {
       const cF = document.getElementById("filter_tab5_crop")?.value || "ALL", bF = document.getElementById("filter_tab5_bed")?.value || "ALL", tF = (document.getElementById("filter_tab5_text")?.value || "").trim().toLowerCase();
       const list = [...state.basalLogs].reverse().filter(b => (cF === "ALL" || b.crop === cF) && (bF === "ALL" || b.bed === bF) && (!tF || `${b.basalName} ${b.level} ${b.note}`.toLowerCase().includes(tF)));
       if (document.getElementById("filterSummary_tab5")) document.getElementById("filterSummary_tab5").textContent = `உரம்: ${list.length}`;
-      document.getElementById("basalTableBody").innerHTML = list.length ? list.map(b => `<tr><td>${escapeHTML(b.date)}</td><td>${escapeHTML(b.target)}</td><td>${escapeHTML(b.basalName)}</td><td>${escapeHTML(b.level || "-")}</td><td>${escapeHTML(b.nextDate || "-")}</td><td>${escapeHTML(b.note || "-")}</td><td class="no-print-col"><button class="btn btn-red btn-sm" onclick="deleteBasalLog('${escapeHTML(b.id)}')">நீக்கு</button></td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
+      document.getElementById("basalTableBody").innerHTML = list.length ? list.map(b => `<tr><td>${escapeHTML(b.date)}</td><td>${escapeHTML(b.target)}</td><td>${escapeHTML(b.basalName)}</td><td>${escapeHTML(b.level || "-")}</td><td>${escapeHTML(b.nextDate || "-")}</td><td>${escapeHTML(b.note || "-")}</td><td class="no-print-col"><div class="action-cell-group"><button class="btn btn-edit-color btn-sm" onclick="openEditRecord('basal','${escapeHTML(b.id)}')">எடிட்</button><button class="btn btn-red btn-sm" onclick="deleteBasalLog('${escapeHTML(b.id)}')">நீக்கு</button></div></td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
     }
 
     function renderTab6() {
       const cF = document.getElementById("filter_tab6_crop")?.value || "ALL", bF = document.getElementById("filter_tab6_bed")?.value || "ALL", tF = (document.getElementById("filter_tab6_text")?.value || "").trim().toLowerCase();
       const list = [...state.weedLogs].reverse().filter(w => (cF === "ALL" || w.crop === cF) && (bF === "ALL" || w.bed === bF) && (!tF || `${w.workType} ${w.note}`.toLowerCase().includes(tF)));
       if (document.getElementById("filterSummary_tab6")) document.getElementById("filterSummary_tab6").textContent = `களை/பாத்தி: ${list.length}`;
-      document.getElementById("weedTableBody").innerHTML = list.length ? list.map(w => `<tr><td>${escapeHTML(w.date)}</td><td>${escapeHTML(w.target)}</td><td>${escapeHTML(w.workType)}</td><td>${escapeHTML(w.nextDate || "-")}</td><td>${escapeHTML(w.note || "-")}</td><td class="no-print-col"><button class="btn btn-red btn-sm" onclick="deleteWeedLog('${escapeHTML(w.id)}')">நீக்கு</button></td></tr>`).join("") : `<tr><td colspan="6" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
+      document.getElementById("weedTableBody").innerHTML = list.length ? list.map(w => `<tr><td>${escapeHTML(w.date)}</td><td>${escapeHTML(w.target)}</td><td>${escapeHTML(w.workType)}</td><td>${escapeHTML(w.nextDate || "-")}</td><td>${escapeHTML(w.note || "-")}</td><td class="no-print-col"><div class="action-cell-group"><button class="btn btn-edit-color btn-sm" onclick="openEditRecord('weed','${escapeHTML(w.id)}')">எடிட்</button><button class="btn btn-red btn-sm" onclick="deleteWeedLog('${escapeHTML(w.id)}')">நீக்கு</button></div></td></tr>`).join("") : `<tr><td colspan="6" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
     }
 
     function renderTab7() {
@@ -1224,7 +1402,7 @@
       const cF = document.getElementById("filter_tab7_crop")?.value || "ALL", tF = (document.getElementById("filter_tab7_text")?.value || "").trim().toLowerCase();
       const list = [...state.harvestLogs].reverse().filter(h => (cF === "ALL" || h.crop === cF) && (!tF || `${h.note}`.toLowerCase().includes(tF)));
       if (document.getElementById("filterSummary_tab7")) document.getElementById("filterSummary_tab7").textContent = `அறுவடை: ${list.length}`;
-      document.getElementById("harvestTableBody").innerHTML = list.length ? list.map(h => `<tr><td>${escapeHTML(h.date)}</td><td>${escapeHTML(h.crop)}</td><td>${escapeHTML(h.qty)} ${escapeHTML(h.unit)}</td><td>${escapeHTML(h.note || "-")}</td><td class="no-print-col"><button class="btn btn-red btn-sm" onclick="deleteHarvestLog('${escapeHTML(h.id)}')">நீக்கு</button></td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
+      document.getElementById("harvestTableBody").innerHTML = list.length ? list.map(h => `<tr><td>${escapeHTML(h.date)}</td><td>${escapeHTML(h.crop)}</td><td>${escapeHTML(h.qty)} ${escapeHTML(h.unit)}</td><td>${escapeHTML(h.note || "-")}</td><td class="no-print-col"><div class="action-cell-group"><button class="btn btn-edit-color btn-sm" onclick="openEditRecord('harvest','${escapeHTML(h.id)}')">எடிட்</button><button class="btn btn-red btn-sm" onclick="deleteHarvestLog('${escapeHTML(h.id)}')">நீக்கு</button></div></td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
     }
 
     function renderTab8() {
@@ -1239,16 +1417,16 @@
       const fBed = document.getElementById("filter_tab9_bed")?.value || "ALL";
       const fMotor = document.getElementById("filter_tab9_motor")?.value || "ALL";
 
-      const matchCrop = (v) => fCrop === "ALL" || v === fCrop || (v && v.startsWith(fCrop + " "));
-      const matchBed = (v) => fBed === "ALL" || (v && v.includes(`(${fBed})`)) || v === fBed;
+      const matchCrop = (item, v) => fCrop === "ALL" || item?.crop === fCrop || v === fCrop || (v && v.startsWith(fCrop + " "));
+      const matchBed = (item, v) => fBed === "ALL" || item?.bed === fBed || (v && v.includes(`(${fBed})`)) || v === fBed;
 
       const activePlantings = state.plantings.filter(p => !p.closed && (fCrop === "ALL" || p.crop === fCrop) && (fBed === "ALL" || p.bed === fBed)).length;
-      const waters = state.waterLogs.filter(w => matchCrop(w.target) && matchBed(w.target) && (fMotor === "ALL" || w.motor === fMotor));
-      const weeds = state.weedLogs.filter(w => matchCrop(w.target) && matchBed(w.target) && !(w.workType || "").includes("மண்"));
-      const earths = state.weedLogs.filter(w => matchCrop(w.target) && matchBed(w.target) && (w.workType || "").includes("மண்"));
-      const sprays = state.sprayLogs.filter(s => matchCrop(s.target) && matchBed(s.target));
-      const basals = state.basalLogs.filter(b => matchCrop(b.target) && matchBed(b.target));
-      const harvests = state.harvestLogs.filter(h => fCrop === "ALL" || h.crop === fCrop);
+      const waters = state.waterLogs.filter(w => matchCrop(w, w.target) && matchBed(w, w.target) && (fMotor === "ALL" || w.motor === fMotor));
+      const earths = state.weedLogs.filter(w => matchCrop(w, w.target) && matchBed(w, w.target) && (w.workType || "").includes("மண்"));
+      const weeds = state.weedLogs.filter(w => matchCrop(w, w.target) && matchBed(w, w.target) && !(w.workType || "").includes("மண்"));
+      const sprays = state.sprayLogs.filter(s => matchCrop(s, s.target) && matchBed(s, s.target));
+      const basals = state.basalLogs.filter(b => matchCrop(b, b.target) && matchBed(b, b.target));
+      const harvests = state.harvestLogs.filter(h => (fCrop === "ALL" || h.crop === fCrop) && (fBed === "ALL" || !h.bed || h.bed === fBed));
       const fin = state.financeLogs.filter(f => fCrop === "ALL" || f.crop === fCrop);
 
       const inc = fin.filter(f => f.type === "வரவு").reduce((s, f) => s + (Number(f.amount) || 0), 0);
@@ -1269,12 +1447,10 @@
 
       document.getElementById("summaryGridLeftContainer").innerHTML = leftCards.map(b => `<div class="stat-box-3d ${b.c}"><div class="stat-value">${escapeHTML(b.v)}</div><div class="stat-label">${escapeHTML(b.l)}</div><div class="stat-sub">${escapeHTML(b.s)}</div></div>`).join("");
       document.getElementById("summaryGridRightContainer").innerHTML = rightCards.map(b => `<div class="stat-box-3d ${b.c}"><div class="stat-value">${escapeHTML(b.v)}</div><div class="stat-label">${escapeHTML(b.l)}</div><div class="stat-sub">${escapeHTML(b.s)}</div></div>`).join("");
-
       if (document.getElementById("filterSummary_tab9")) document.getElementById("filterSummary_tab9").textContent = `பயிர்: ${fCrop} | பாத்தி: ${fBed} | மோட்டார்: ${fMotor}`;
 
-      // Build separate Excel-style rows (14 columns)
       const cropsToShow = fCrop === "ALL"
-        ? [...new Set([...state.plantings.map(p => p.crop), ...waters.map(w => w.crop), ...harvests.map(h => h.crop), ...fin.map(f => f.crop)].filter(Boolean))]
+        ? [...new Set([...state.plantings.map(p => p.crop), ...waters.map(w => w.crop), ...sprays.map(s => s.crop), ...basals.map(b => b.crop), ...harvests.map(h => h.crop), ...fin.map(f => f.crop)].filter(Boolean))]
         : [fCrop];
 
       const rows = [];
@@ -1282,11 +1458,11 @@
 
       cropsToShow.forEach(crop => {
         const cPlants = state.plantings.filter(p => p.crop === crop && (fBed === "ALL" || p.bed === fBed));
-        const cWaters = waters.filter(w => w.crop === crop || w.target?.startsWith(crop + " "));
-        const cEarths = earths.filter(w => w.crop === crop || w.target?.startsWith(crop + " "));
-        const cWeeds = weeds.filter(w => w.crop === crop || w.target?.startsWith(crop + " "));
-        const cSprays = sprays.filter(s => s.crop === crop || s.target?.startsWith(crop + " "));
-        const cBasals = basals.filter(b => b.crop === crop || b.target?.startsWith(crop + " "));
+        const cWaters = waters.filter(w => matchCrop(w, w.target) && (w.crop === crop || w.target?.startsWith(crop + " ")));
+        const cEarths = earths.filter(w => matchCrop(w, w.target) && (w.crop === crop || w.target?.startsWith(crop + " ")));
+        const cWeeds = weeds.filter(w => matchCrop(w, w.target) && (w.crop === crop || w.target?.startsWith(crop + " ")));
+        const cSprays = sprays.filter(s => matchCrop(s, s.target) && (s.crop === crop || s.target?.startsWith(crop + " ")));
+        const cBasals = basals.filter(b => matchCrop(b, b.target) && (b.crop === crop || b.target?.startsWith(crop + " ")));
         const cHarvests = harvests.filter(h => h.crop === crop);
         const cFin = fin.filter(f => f.crop === crop);
 
@@ -1306,12 +1482,14 @@
           const fInc = fn && fn.type === "வரவு" ? Number(fn.amount) || 0 : 0;
           const fExp = fn && fn.type === "செலவு" ? Number(fn.amount) || 0 : 0;
           const net = fInc - fExp;
+          const rowDate = pl?.date || wt?.date || sp?.date || bs?.date || hv?.date || fn?.date || "-";
 
           rows.push(`
             <tr>
               <td class="excel-td"><strong>${serial}</strong></td>
+              <td class="excel-td">${escapeHTML(rowDate)}</td>
+              <td class="excel-td"><strong>${escapeHTML(crop)}</strong></td>
               <td class="excel-td">${escapeHTML(pl?.date || "-")}</td>
-              <td class="excel-td"><strong>${escapeHTML(i === 0 ? crop : crop)}</strong></td>
               <td class="excel-td">${escapeHTML(pl?.bed || wt?.bed || "-")}</td>
               <td class="excel-td">${escapeHTML(er?.date || "-")}</td>
               <td class="excel-td">${escapeHTML(wd?.date || "-")}</td>
@@ -1334,36 +1512,26 @@
 
       document.getElementById("cropDetailedReportContainer").innerHTML = `
         <div class="single-statement-header">
-          <span>${escapeHTML(fCrop === "ALL" ? "ஓவர் ஆல்" : fCrop)} — 14 காலம் தனித்தனி Excel பட்டியல் (${rows.length} வரிசைகள்)</span>
+          <span>${escapeHTML(fCrop === "ALL" ? "ஓவர் ஆல்" : fCrop)} — 15 காலம் தனித்தனி Excel பட்டியல் (${rows.length} வரிசைகள்)</span>
           <button type="button" class="btn btn-edit-color btn-sm no-print" onclick="printTab9Part('table')">டேபிள் Print</button>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>எண்</th>
-                <th>நடவு தேதி</th>
-                <th>பயிர்</th>
-                <th>பாத்தி</th>
-                <th>மண் அணைப்பு</th>
-                <th>களை தேதி</th>
-                <th>தண்ணீர் தேதி</th>
-                <th>மோட்டார்</th>
-                <th>மருந்து தேதி</th>
-                <th>உரம் தேதி</th>
-                <th>அறுவடை</th>
-                <th>வரவு (₹)</th>
-                <th>செலவு (₹)</th>
-                <th>நிகரம் (₹)</th>
+                <th>எண்</th><th>தேதி</th><th>பயிர்</th><th>நடவு தேதி</th><th>பாத்தி</th>
+                <th>மண் அணைப்பு</th><th>களை தேதி</th><th>தண்ணீர் தேதி</th><th>மோட்டார்</th>
+                <th>மருந்து தேதி</th><th>உரம் தேதி</th><th>அறுவடை</th>
+                <th>வரவு (₹)</th><th>செலவு (₹)</th><th>நிகரம் (₹)</th>
               </tr>
             </thead>
             <tbody>
-              ${rows.length ? rows.join("") : `<tr><td colspan="14" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`}
+              ${rows.length ? rows.join("") : `<tr><td colspan="15" style="text-align:center;">-</td></tr>`}
               <tr class="statement-total-row">
-                <td colspan="11" class="excel-td">மொத்த வரவு / செலவு (TOTAL)</td>
-                <td class="excel-td excel-num">₹${totalInc.toLocaleString("en-IN")}</td>
-                <td class="excel-td excel-num">₹${totalExp.toLocaleString("en-IN")}</td>
-                <td class="excel-td excel-num">${totalNet >= 0 ? "₹" : "-₹"}${Math.abs(totalNet).toLocaleString("en-IN")}</td>
+                <td colspan="12" class="excel-td">மொத்த வரவு / செலவு (TOTAL)</td>
+                <td class="excel-td excel-num">${totalInc ? "₹" + totalInc.toLocaleString("en-IN") : "-"}</td>
+                <td class="excel-td excel-num">${totalExp ? "₹" + totalExp.toLocaleString("en-IN") : "-"}</td>
+                <td class="excel-td excel-num">${totalNet ? (totalNet >= 0 ? "₹" : "-₹") + Math.abs(totalNet).toLocaleString("en-IN") : "-"}</td>
               </tr>
             </tbody>
           </table>
@@ -1372,17 +1540,17 @@
     }
 
     function renderTab10() {
-      const tF = (document.getElementById("filter_tab10_text")?.value || "").trim().toLowerCase(), dF = document.getElementById("filter_tab10_date")?.value || "";
+      const tF = (document.getElementById("filter_tab10_text")?.value || "").trim().toLowerCase(), dF = normalizeDateInput(document.getElementById("filter_tab10_date")?.value || "");
       const list = [...state.workNotes].reverse().filter(n => (!dF || n.date === dF) && (!tF || `${n.workType} ${n.target} ${n.note}`.toLowerCase().includes(tF)));
       if (document.getElementById("filterSummary_tab10")) document.getElementById("filterSummary_tab10").textContent = `நோட்ஸ்: ${list.length}`;
-      document.getElementById("notesTableBody").innerHTML = list.length ? list.map(n => `<tr><td>${escapeHTML(n.date)}</td><td>${escapeHTML(n.workType)}</td><td>${escapeHTML(n.target)}</td><td>${escapeHTML(n.note)}</td><td class="no-print-col"><button class="btn btn-red btn-sm" onclick="deleteWorkNote('${escapeHTML(n.id)}')">நீக்கு</button></td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
+      document.getElementById("notesTableBody").innerHTML = list.length ? list.map(n => `<tr><td>${escapeHTML(n.date)}</td><td>${escapeHTML(n.workType)}</td><td>${escapeHTML(n.target)}</td><td>${escapeHTML(n.note)}</td><td class="no-print-col"><div class="action-cell-group"><button class="btn btn-edit-color btn-sm" onclick="openEditRecord('note','${escapeHTML(n.id)}')">எடிட்</button><button class="btn btn-red btn-sm" onclick="deleteWorkNote('${escapeHTML(n.id)}')">நீக்கு</button></div></td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
     }
 
     function renderTab11() {
       const cF = document.getElementById("filter_tab11_crop")?.value || "ALL", catF = document.getElementById("filter_tab11_cat")?.value || "ALL";
       const list = [...state.growthHarvestLogs].reverse().filter(g => (cF === "ALL" || g.crop === cF) && (catF === "ALL" || g.category === catF));
       if (document.getElementById("filterSummary_tab11")) document.getElementById("filterSummary_tab11").textContent = `பதிவுகள்: ${list.length}`;
-      document.getElementById("growthHarvestTableBody").innerHTML = list.length ? list.map(g => `<tr><td>${escapeHTML(g.crop)}</td><td>${escapeHTML(g.category)}</td><td>${escapeHTML(g.sproutDate || "-")}</td><td>${escapeHTML(g.flowerDate || "-")}</td><td>${(g.harvests || []).map(h => `${h.label}: ${h.date} (${h.qty}${h.unit})`).join("<br/>") || "-"}</td><td>${escapeHTML(g.note || "-")}</td><td class="no-print-col"><button class="btn btn-red btn-sm" onclick="deleteGrowthHarvestRecord('${escapeHTML(g.id)}')">நீக்கு</button></td></tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
+      document.getElementById("growthHarvestTableBody").innerHTML = list.length ? list.map(g => `<tr><td>${escapeHTML(g.crop)}</td><td>${escapeHTML(g.bed || "-")}</td><td>${escapeHTML(g.category)}</td><td>${escapeHTML(g.sproutDate || "-")}</td><td>${escapeHTML(g.flowerDate || "-")}</td><td>${(g.harvests || []).map(h => `${h.label}: ${h.date} (${h.qty}${h.unit})`).join("<br/>") || "-"}</td><td>${escapeHTML(g.note || "-")}</td><td class="no-print-col"><button class="btn btn-red btn-sm" onclick="deleteGrowthHarvestRecord('${escapeHTML(g.id)}')">நீக்கு</button></td></tr>`).join("") : `<tr><td colspan="8" style="text-align:center;">பதிவுகள் இல்லை.</td></tr>`;
     }
 
     function downloadCSV(filename, rows) { const csv = rows.map(r => r.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" })); a.download = filename; a.click(); }
@@ -1394,18 +1562,32 @@
     const exportWeedCSV = () => downloadCSV("weed.csv", [["தேதி", "பாத்தி/பயிர்", "வேலை"], ...state.weedLogs.map(w => [w.date, w.target, w.workType])]);
     const exportHarvestCSV = () => downloadCSV("harvest.csv", [["தேதி", "பயிர்", "அளவு", "அலகு"], ...state.harvestLogs.map(h => [h.date, h.crop, h.qty, h.unit])]);
     const exportFinanceCSV = () => downloadCSV("finance.csv", [["தேதி", "பயிர்", "வகை", "பிரிவு", "தொகை"], ...state.financeLogs.map(f => [f.date, f.crop, f.type, f.category, f.amount])]);
-    const exportSummaryCSV = () => downloadCSV("summary-14col.csv", [["பயிர்", "தண்ணீர் எண்ணிக்கை", "அறுவடை எண்ணிக்கை"], ...state.crops.map(c => [c, state.waterLogs.filter(w => w.crop === c).length, state.harvestLogs.filter(h => h.crop === c).length])]);
+    const exportSummaryCSV = () => downloadCSV("summary-15col.csv", [
+      ["எண்", "தேதி", "பயிர்", "நடவு தேதி", "பாத்தி", "மண் அணைப்பு", "களை தேதி", "தண்ணீர் தேதி", "மோட்டார்", "மருந்து தேதி", "உரம் தேதி", "அறுவடை", "வரவு", "செலவு", "நிகரம்"],
+      ...state.crops.map((c, idx) => {
+        const pl = state.plantings.find(p => p.crop === c);
+        const wt = state.waterLogs.find(w => w.crop === c);
+        const er = state.weedLogs.find(w => w.crop === c && (w.workType || "").includes("மண்"));
+        const wd = state.weedLogs.find(w => w.crop === c && !(w.workType || "").includes("மண்"));
+        const sp = state.sprayLogs.find(s => s.crop === c);
+        const bs = state.basalLogs.find(b => b.crop === c);
+        const hv = state.harvestLogs.find(h => h.crop === c);
+        const inc = state.financeLogs.filter(f => f.crop === c && f.type === "வரவு").reduce((s, f) => s + (Number(f.amount) || 0), 0);
+        const exp = state.financeLogs.filter(f => f.crop === c && f.type === "செலவு").reduce((s, f) => s + (Number(f.amount) || 0), 0);
+        return [idx + 1, pl?.date || wt?.date || "-", c, pl?.date || "-", pl?.bed || "-", er?.date || "-", wd?.date || "-", wt?.date || "-", wt?.motor || "-", sp?.date || "-", bs?.date || "-", hv ? `${hv.date} (${hv.qty}${hv.unit})` : "-", inc || "", exp || "", (inc - exp) || ""];
+      })
+    ]);
     const exportNotesCSV = () => downloadCSV("notes.csv", [["தேதி", "வேலை", "பயிர்/பாத்தி", "குறிப்பு"], ...state.workNotes.map(n => [n.date, n.workType, n.target, n.note])]);
-    const exportGrowthHarvestCSV = () => downloadCSV("growth.csv", [["பயிர்", "வகை", "முளைப்பு", "பூப்பு"], ...state.growthHarvestLogs.map(g => [g.crop, g.category, g.sproutDate, g.flowerDate])]);
+    const exportGrowthHarvestCSV = () => downloadCSV("growth.csv", [["பயிர்", "பாத்தி", "வகை", "முளைப்பு", "பூப்பு"], ...state.growthHarvestLogs.map(g => [g.crop, g.bed || "-", g.category, g.sproutDate, g.flowerDate])]);
 
     function exportFullBackupJSON() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(window.getLocalSnapshot(), null, 2)], { type: "application/json" })); a.download = `sk-greens-backup-${getTodayISO()}.json`; a.click(); }
-    function restoreBackupJSON(ev) { const f = ev.target.files?.[0]; if (!f) return; const prev = cloneDataOnly(state); const r = new FileReader(); r.onload = (e) => { try { state = normalizeState({ ...JSON.parse(e.target.result), updatedAt: Date.now() }); saveState(prev); alert("Backup ரீஸ்டோர் ஆனது!"); } catch { alert("சரியான JSON அல்ல."); } }; r.readAsText(f); ev.target.value = ""; }
+    function restoreBackupJSON(ev) { const f = ev.target.files?.[0]; if (!f) return; const prev = cloneDataOnly(state); const r = new FileReader(); r.onload = (e) => { try { state = normalizeState({ ...JSON.parse(e.target.result), updatedAt: Date.now() }); saveState(prev, "Backup ரீஸ்டோர் ஆனது ✓"); } catch { alert("சரியான JSON அல்ல."); } }; r.readAsText(f); ev.target.value = ""; }
 
     function renderAll() {
       const targets = [...new Set([...state.crops, ...state.beds])];
       const planted = [...new Set([...state.crops, ...state.plantings.map(p => p.crop).filter(Boolean)])];
       ["plantCropSelect", "waterCropSelect", "sprayCropSelect", "basalCropSelect", "weedCropSelect", "harvestCropSelect", "finCropSelect", "ghCropSelect"].forEach(id => populateSelect(id, state.crops));
-      ["plantBedSelect", "harvestBedSelect"].forEach(id => populateSelect(id, state.beds));
+      ["plantBedSelect", "harvestBedSelect", "ghBedSelect"].forEach(id => populateSelect(id, state.beds));
       ["waterBedSelect", "sprayBedSelect", "basalBedSelect", "weedBedSelect"].forEach(id => populateSelect(id, state.beds, false, true));
       populateSelect("plantMotorSelect", state.motors); populateSelect("waterMotorSelect", state.motors); populateSelect("sprayNameSelect", state.sprayNames); populateSelect("basalNameSelect", state.basalNames); populateSelect("weedWorkSelect", state.weedWorks); populateSelect("finCategorySelect", state.finCategories); populateSelect("noteWorkTypeSelect", state.noteWorkTypes); populateSelect("noteTargetSelect", targets); populateSelect("ghCategorySelect", state.growthCategories);
       populateSelect("summaryCropFilter", planted, true); populateSelect("filter_tab9_bed", state.beds, true); populateSelect("filter_tab9_motor", state.motors, true);
